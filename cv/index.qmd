@@ -101,13 +101,13 @@ by cv.lua (in this folder). Building blocks:
 ## Working Papers
 
 ::: {.cv-pubs}
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. (2026) 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
 
-**McLaren, L.** (2024) 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
+**McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
 
-**McLaren, L.** (2026) 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
+**McLaren, L.** 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
 
-**McLaren, L.** and Cross, J.P. (2026) 'Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland'. *Pre-registered survey experiment.*
+**McLaren, L.** and Cross, J.P. 'Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland'. *Pre-registered survey experiment.*
 :::
 
 ## Peer-Reviewed Publications
