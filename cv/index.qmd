@@ -16,7 +16,7 @@ format:
       - right=0.75in
       - bottom=0.75in
     fontsize: 10pt
-    linestretch: 1.15
+    linestretch: 1.05
     toc: false
     title: ""
     include-in-header:
@@ -101,7 +101,7 @@ by cv.lua (in this folder). Building blocks:
 ## Working Papers
 
 ::: {.cv-pubs}
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. (2026) 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Revise & resubmit, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. (2026) 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
 
 **McLaren, L.** (2024) 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
 
@@ -118,12 +118,14 @@ by cv.lua (in this folder). Building blocks:
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 83–88.
 :::
 
-## Software
+## Software & Teaching Materials {#software}
 
 ::: {.cv-pubs}
 **CodeBook Lab** (2026). Python package for benchmarking local LLM annotation pipelines against human labels across models, prompts and inference settings. [[PyPI](https://pypi.org/project/codebook-lab/) · [Docs](https://lorcanmclaren.com/codebook-lab/)]
 
 **CodeBook Studio** (2026). Browser-based tool for codebook development, human annotation and adjudication, with export to CodeBook Lab. [[App](https://codebook.streamlit.app/) · [Docs](https://lorcanmclaren.com/codebook-lab/studio.html)]
+
+**Online textbook** (in development). Materials for postgraduate teaching on large language models, expanding coverage to images, audio and video. [[Course materials](https://lorcanmclaren.com/llms-for-social-scientists/)]
 :::
 
 ## Presentations
@@ -133,7 +135,7 @@ by cv.lua (in this folder). Building blocks:
 ::: {.cv-rows .cv-presentations}
 | | |
 |:--|:--|
-| 2026 | EU Climate Politics and Policy Workshop, Dublin; European Consortium for Political Research Joint Sessions of Workshops, Innsbruck; COMPTEXT Conference, Birmingham; European Political Science Society Conference, Belfast; European Consortium for Political Research General Conference, Krakow |
+| 2026 | EU Climate Politics and Policy Workshop, Dublin; European Consortium for Political Research Joint Sessions of Workshops, Innsbruck; COMPTEXT Conference, Birmingham; European Political Science Society Conference, Belfast; European Consortium for Political Research General Conference, Krakow; Political Studies Association of Ireland Annual Conference, Cork |
 | 2025 | COMPTEXT Conference, Vienna; European Consortium for Political Research Joint Sessions of Workshops, Prague; Una Europa PhD Summer School on Artificial Intelligence and Creativity, Paris; Political Studies Association of Ireland Annual Conference, Galway |
 | 2024 | COMPTEXT Conference, Amsterdam; Political Studies Association of Ireland Annual Conference, Dublin; SPIRe PhD Workshop, Dublin; Political Studies Association of Ireland Postgraduate Conference, Dublin |
 :::
@@ -145,7 +147,7 @@ by cv.lua (in this folder). Building blocks:
 ::: {.cv-rows}
 | | |
 |:--|:--|
-| Spring 2025, 2026, 2027 | **AI and Large Language Models**, Postgraduate, Module Instructor |
+| Spring 2025, 2026, 2027 | **AI and Large Language Models**, Postgraduate, Module Instructor. Developed the module from scratch, including lectures, practical labs and assessments. Renamed **LLMs for Social Scientists: Analysing Text, Images, Audio and Video with AI** for 2027. |
 | Autumn 2023, 2024 | **Introduction to EU Politics**, Undergraduate, Teaching Assistant |
 | Spring 2024 | **Research Methods in Political Science**, Undergraduate, Teaching Assistant |
 :::
@@ -199,7 +201,8 @@ by cv.lua (in this folder). Building blocks:
 ::: {.cv-rows}
 | | |
 |:--|:--|
-| 2024 – 2026 | **Convenor**, PSAI Computational Methods Specialist Group |
+| 2024 – 2026 | **Convenor**, Computational Methods Specialist Group of the Political Studies Association of Ireland. Co-organised eleven panels comprising 36 papers across the 2025 and 2026 annual conferences and two pre-conference methods workshops. Secured €3,250 for the workshops. |
+| 2026 | **Co-organiser**, EU Climate Politics and Policy Workshop, University College Dublin |
 | 2017 – 2018 | **Student Convenor**, TCD School of Computer Science & Statistics |
 | | **Deputy Chair**, TCD Students' Union Lobby Group |
 | 2016 – 2017 | **Student Convenor**, TCD School of Linguistic, Speech & Communication Sciences |
@@ -211,7 +214,17 @@ by cv.lua (in this folder). Building blocks:
 | | |
 |:--|:--|
 | Journals | *Humanities and Social Sciences Communications* |
-| Workshops | MultiDems Workshop, EACL 2027 |
+| Workshops | MultiDems Workshop, EACL |
+:::
+
+### Summer Schools & Training
+
+::: {.cv-rows}
+| | |
+|:--|:--|
+| July 2026 | **Oxford LLMs Summer School**, Nuffield College, University of Oxford, 13–17 July |
+| 2025 | **Una Europa PhD Summer School on Artificial Intelligence and Creativity**, Université Paris 1 Panthéon-Sorbonne |
+| Completed | **Tutor training**, UCD College of Social Sciences and Law |
 :::
 
 ### Professional Memberships
