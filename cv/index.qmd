@@ -223,8 +223,8 @@ by cv.lua (in this folder). Building blocks:
 | | |
 |:--|:--|
 | July 2026 | **Oxford LLMs Summer School**, Nuffield College, University of Oxford, 13–17 July |
-| 2025 | **Una Europa PhD Summer School on Artificial Intelligence and Creativity**, Université Paris 1 Panthéon-Sorbonne |
-| Completed | **Tutor training**, UCD College of Social Sciences and Law |
+| July 2025 | **Una Europa PhD Summer School on Artificial Intelligence and Creativity**, Université Paris 1 Panthéon-Sorbonne |
+| Autumn 2023 | **Tutor training**, UCD College of Social Sciences and Law |
 :::
 
 ### Professional Memberships
