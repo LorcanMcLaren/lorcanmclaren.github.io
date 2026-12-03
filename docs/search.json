@@ -88,7 +88,7 @@
     "href": "cv/index.html#working-papers",
     "title": "Curriculum Vitae",
     "section": "Working Papers",
-    "text": "Working Papers\n\n  McLaren, L., Cross, J.P., Krakowska, Z., Rauner, R. and\nSchoonvelde, M. (2026) ‘What to Compare and When to Stop: LLM Pipelines\nfor Text Annotation in Political Science’. Revise & resubmit,\nPolitical Analysis. [Preprint, earlier version]\n  McLaren, L. (2024) ‘Here and Now or There and Then? The\nPsychological Distance of Climate Change in Parliamentary Speech’.\nUnder review.\n  McLaren, L. (2026) ‘When Climate Change Hits Home:\nExtreme Weather and Climate Rhetoric in the European Parliament’.\n  McLaren, L. and Cross, J.P. (2026) ‘Near or Distant?\nElite Climate Rhetoric and Public Opinion in Ireland’.\nPre-registered survey experiment."
+    "text": "Working Papers\n\n  McLaren, L., Cross, J.P., Krakowska, Z., Rauner, R. and\nSchoonvelde, M. (2026) ‘What to Compare and When to Stop: LLM Pipelines\nfor Text Annotation in Political Science’. Conditionally accepted,\nPolitical Analysis. [Preprint, earlier version]\n  McLaren, L. (2024) ‘Here and Now or There and Then? The\nPsychological Distance of Climate Change in Parliamentary Speech’.\nUnder review.\n  McLaren, L. (2026) ‘When Climate Change Hits Home:\nExtreme Weather and Climate Rhetoric in the European Parliament’.\n  McLaren, L. and Cross, J.P. (2026) ‘Near or Distant?\nElite Climate Rhetoric and Public Opinion in Ireland’.\nPre-registered survey experiment."
   },
   {
     "objectID": "cv/index.html#peer-reviewed-publications",
@@ -101,22 +101,22 @@
     "objectID": "cv/index.html#software",
     "href": "cv/index.html#software",
     "title": "Curriculum Vitae",
-    "section": "Software",
-    "text": "Software\n\n  CodeBook Lab (2026). Python package for benchmarking\nlocal LLM annotation pipelines against human labels across models,\nprompts and inference settings. [PyPI · Docs]\n  CodeBook Studio (2026). Browser-based tool for codebook\ndevelopment, human annotation and adjudication, with export to CodeBook\nLab. [App · Docs]"
+    "section": "Software & Teaching Materials",
+    "text": "Software & Teaching Materials\n\n  CodeBook Lab (2026). Python package for benchmarking\nlocal LLM annotation pipelines against human labels across models,\nprompts and inference settings. [PyPI · Docs]\n  CodeBook Studio (2026). Browser-based tool for codebook\ndevelopment, human annotation and adjudication, with export to CodeBook\nLab. [App · Docs]\n  Online textbook (in development). Materials for\npostgraduate teaching on large language models, expanding coverage to\nimages, audio and video. [Course\nmaterials]"
   },
   {
     "objectID": "cv/index.html#presentations",
     "href": "cv/index.html#presentations",
     "title": "Curriculum Vitae",
     "section": "Presentations",
-    "text": "Presentations\n\nConferences & Workshops\n\n  \n    2026\n    EU Climate Politics and Policy Workshop, Dublin; European Consortium for\nPolitical Research Joint Sessions of Workshops, Innsbruck; COMPTEXT\nConference, Birmingham; European Political Science Society Conference,\nBelfast; European Consortium for Political Research General Conference,\nKrakow\n  \n  \n    2025\n    COMPTEXT Conference, Vienna; European Consortium for Political Research\nJoint Sessions of Workshops, Prague; Una Europa PhD Summer School on\nArtificial Intelligence and Creativity, Paris; Political Studies\nAssociation of Ireland Annual Conference, Galway\n  \n  \n    2024\n    COMPTEXT Conference, Amsterdam; Political Studies Association of Ireland\nAnnual Conference, Dublin; SPIRe PhD Workshop, Dublin; Political Studies\nAssociation of Ireland Postgraduate Conference, Dublin"
+    "text": "Presentations\n\nConferences & Workshops\n\n  \n    2026\n    EU Climate Politics and Policy Workshop, Dublin; European Consortium for\nPolitical Research Joint Sessions of Workshops, Innsbruck; COMPTEXT\nConference, Birmingham; European Political Science Society Conference,\nBelfast; European Consortium for Political Research General Conference,\nKrakow; Political Studies Association of Ireland Annual Conference, Cork\n  \n  \n    2025\n    COMPTEXT Conference, Vienna; European Consortium for Political Research\nJoint Sessions of Workshops, Prague; Una Europa PhD Summer School on\nArtificial Intelligence and Creativity, Paris; Political Studies\nAssociation of Ireland Annual Conference, Galway\n  \n  \n    2024\n    COMPTEXT Conference, Amsterdam; Political Studies Association of Ireland\nAnnual Conference, Dublin; SPIRe PhD Workshop, Dublin; Political Studies\nAssociation of Ireland Postgraduate Conference, Dublin"
   },
   {
     "objectID": "cv/index.html#teaching",
     "href": "cv/index.html#teaching",
     "title": "Curriculum Vitae",
     "section": "Teaching",
-    "text": "Teaching\n\nModules\n\n  \n    Spring 2025, 2026, 2027\n    AI and Large Language Models, Postgraduate, Module\nInstructor\n  \n  \n    Autumn 2023, 2024\n    Introduction to EU Politics, Undergraduate, Teaching\nAssistant\n  \n  \n    Spring 2024\n    Research Methods in Political Science, Undergraduate,\nTeaching Assistant\n  \n\n\n\nWorkshops & Short Courses\n\n  \n    October 2026\n    LLMs for Text Annotation in Political Science,\nPolitical Studies Association of Ireland Annual Conference\npre-conference workshop, Cork, Instructor"
+    "text": "Teaching\n\nModules\n\n  \n    Spring 2025, 2026, 2027\n    AI and Large Language Models, Postgraduate, Module\nInstructor. Developed the module from scratch, including lectures,\npractical labs and assessments. Renamed LLMs for Social\nScientists: Analysing Text, Images, Audio and Video with AI for\n2027.\n  \n  \n    Autumn 2023, 2024\n    Introduction to EU Politics, Undergraduate, Teaching\nAssistant\n  \n  \n    Spring 2024\n    Research Methods in Political Science, Undergraduate,\nTeaching Assistant\n  \n\n\n\nWorkshops & Short Courses\n\n  \n    October 2026\n    LLMs for Text Annotation in Political Science,\nPolitical Studies Association of Ireland Annual Conference\npre-conference workshop, Cork, Instructor"
   },
   {
     "objectID": "cv/index.html#scholarships-grants",
@@ -137,7 +137,7 @@
     "href": "cv/index.html#service-leadership-professional-development",
     "title": "Curriculum Vitae",
     "section": "Service, Leadership & Professional Development",
-    "text": "Service, Leadership & Professional Development\n\nService & Leadership\n\n  \n    2024 – 2026\n    Convenor, PSAI Computational Methods Specialist Group\n  \n  \n    2017 – 2018\n    Student Convenor, TCD School of Computer Science &\nStatistics\n  \n  \n    \n    Deputy Chair, TCD Students’ Union Lobby Group\n  \n  \n    2016 – 2017\n    Student Convenor, TCD School of Linguistic, Speech\n& Communication Sciences\n  \n\n\n\nPeer Review\n\n  \n    Journals\n    Humanities and Social Sciences Communications\n  \n  \n    Workshops\n    MultiDems Workshop, EACL 2027\n  \n\n\n\nProfessional Memberships\nPolitical Studies Association of Ireland · American Political Science Association · European Consortium for Political Research · European Political Science Society"
+    "text": "Service, Leadership & Professional Development\n\nService & Leadership\n\n  \n    2024 – 2026\n    Convenor, Computational Methods Specialist Group of the\nPolitical Studies Association of Ireland. Co-organised eleven panels\ncomprising 36 papers across the 2025 and 2026 annual conferences and two\npre-conference methods workshops. Secured €3,250 for the workshops.\n  \n  \n    2026\n    Co-organiser, EU Climate Politics and Policy Workshop,\nUniversity College Dublin\n  \n  \n    2017 – 2018\n    Student Convenor, TCD School of Computer Science &\nStatistics\n  \n  \n    \n    Deputy Chair, TCD Students’ Union Lobby Group\n  \n  \n    2016 – 2017\n    Student Convenor, TCD School of Linguistic, Speech\n& Communication Sciences\n  \n\n\n\nPeer Review\n\n  \n    Journals\n    Humanities and Social Sciences Communications\n  \n  \n    Workshops\n    MultiDems Workshop, EACL\n  \n\n\n\nSummer Schools & Training\n\n  \n    July 2026\n    Oxford LLMs Summer School, Nuffield College, University\nof Oxford, 13–17 July\n  \n  \n    2025\n    Una Europa PhD Summer School on Artificial Intelligence and\nCreativity, Université Paris 1 Panthéon-Sorbonne\n  \n  \n    Completed\n    Tutor training, UCD College of Social Sciences and Law\n  \n\n\n\nProfessional Memberships\nPolitical Studies Association of Ireland · American Political Science Association · European Consortium for Political Research · European Political Science Society"
   },
   {
     "objectID": "projects/codebook-lab.html",
