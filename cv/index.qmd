@@ -10,6 +10,7 @@ format:
   pdf:
     pdf-engine: pdflatex
     documentclass: article
+    papersize: a4
     geometry:
       - left=0.75in
       - top=0.75in
@@ -72,32 +73,6 @@ by cv.lua (in this folder). Building blocks:
 - **Advisor:** Dr. Carl Vogel
 :::
 
-## Research Experience
-
-::: {.cv-entry title="Connected\_Politics Lab, University College Dublin" position="Research Assistant" date="since November 2024"}
-:::
-
-::: {.cv-entry title="University College Dublin, with Swiss National Science Foundation" position="Research Assistant" date="July 2023 – February 2024"}
-:::
-
-::: {.cv-entry title="Computational Linguistics Group, Trinity College Dublin" position="Research Assistant" date="May – August 2020"}
-:::
-
-## Industry Experience
-
-::: {.cv-entry title="Dataminr" position="Data Analyst, R&D" date="2022 – 2023"}
-- Built ingests to exploit new data sources via APIs and web scraping
-- Developed automated workflows for data extraction, transformation, and quality assurance in consultation with subject matter experts
-- Built, maintained, and updated visualisation dashboards and tools to monitor data health
-- Developed protocols to systematise processes for future work
-:::
-
-::: {.cv-entry position="Editor, Domain Expert" date="2021 – 2022"}
-- Monitored streams of potentially newsworthy content from around the globe and alerted clients on breaking news
-- Developed new techniques for discovering breaking news events using social media and other publicly available data
-- Tracked misinformation related to COVID-19 and election integrity across multiple jurisdictions in a variety of languages
-:::
-
 ## Working Papers
 
 ::: {.cv-pubs}
@@ -116,6 +91,37 @@ by cv.lua (in this folder). Building blocks:
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 55–60.
 
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 83–88.
+:::
+
+## Research Experience
+
+::: {.cv-entry title="Connected\_Politics Lab, University College Dublin" position="Research Assistant" date="since November 2024"}
+:::
+
+::: {.cv-entry title="University College Dublin, with Swiss National Science Foundation" position="Research Assistant" date="July 2023 – February 2024"}
+:::
+
+::: {.cv-entry title="Computational Linguistics Group, Trinity College Dublin" position="Research Assistant" date="May – August 2020"}
+:::
+
+## Teaching
+
+### Modules
+
+::: {.cv-rows}
+| | |
+|:--|:--|
+| Spring 2025, 2026, 2027 | **AI and Large Language Models**, Postgraduate, Module Instructor. Developed the module from scratch, including lectures, practical labs and assessments. Renamed **LLMs for Social Scientists: Analysing Text, Images, Audio and Video with AI** for 2027. |
+| Autumn 2023, 2024 | **Introduction to EU Politics**, Undergraduate, Teaching Assistant |
+| Spring 2024 | **Research Methods in Political Science**, Undergraduate, Teaching Assistant |
+:::
+
+### Workshops & Short Courses
+
+::: {.cv-rows}
+| | |
+|:--|:--|
+| October 2026 | **LLMs for Text Annotation in Political Science**, Political Studies Association of Ireland Annual Conference pre-conference workshop, Cork, Instructor |
 :::
 
 ## Software & Teaching Materials {#software}
@@ -140,26 +146,6 @@ by cv.lua (in this folder). Building blocks:
 | 2024 | COMPTEXT Conference, Amsterdam; Political Studies Association of Ireland Annual Conference, Dublin; SPIRe PhD Workshop, Dublin; Political Studies Association of Ireland Postgraduate Conference, Dublin |
 :::
 
-## Teaching
-
-### Modules
-
-::: {.cv-rows}
-| | |
-|:--|:--|
-| Spring 2025, 2026, 2027 | **AI and Large Language Models**, Postgraduate, Module Instructor. Developed the module from scratch, including lectures, practical labs and assessments. Renamed **LLMs for Social Scientists: Analysing Text, Images, Audio and Video with AI** for 2027. |
-| Autumn 2023, 2024 | **Introduction to EU Politics**, Undergraduate, Teaching Assistant |
-| Spring 2024 | **Research Methods in Political Science**, Undergraduate, Teaching Assistant |
-:::
-
-### Workshops & Short Courses
-
-::: {.cv-rows}
-| | |
-|:--|:--|
-| October 2026 | **LLMs for Text Annotation in Political Science**, Political Studies Association of Ireland Annual Conference pre-conference workshop, Cork, Instructor |
-:::
-
 ## Scholarships & Grants
 
 ::: {.cv-total label="Total funding attracted"}
@@ -171,7 +157,7 @@ by cv.lua (in this folder). Building blocks:
 | | | |
 |:--|:--|--:|
 | 2025 – 2027 | **Government of Ireland Scholarship**, Research Ireland | €68,000 |
-| 2024 – 2025 | **Climate Fellowship**, UCD Earth Institute | €1,000 |
+| 2024 – 2025 | **Climate Fellowship**, UCD Earth Institute. One of four early-career fellows across UCD; the only current PhD researcher. | €1,000 |
 | 2023 – 2027 | **Iseult Honohan Scholarship**, UCD School of Politics & International Relations | €124,190 |
 | 2020 | **Erasmus Mundus Scholarship**, European Commission | €17,250 |
 :::
@@ -230,3 +216,18 @@ by cv.lua (in this folder). Building blocks:
 ### Professional Memberships
 
 Political Studies Association of Ireland · American Political Science Association · European Consortium for Political Research · European Political Science Society
+
+## Industry Experience
+
+::: {.cv-entry title="Dataminr" position="Data Analyst, R&D" date="2022 – 2023"}
+- Built ingests to exploit new data sources via APIs and web scraping
+- Developed automated workflows for data extraction, transformation, and quality assurance in consultation with subject matter experts
+- Built, maintained, and updated visualisation dashboards and tools to monitor data health
+- Developed protocols to systematise processes for future work
+:::
+
+::: {.cv-entry position="Editor, Domain Expert" date="2021 – 2022"}
+- Monitored streams of potentially newsworthy content from around the globe and alerted clients on breaking news
+- Developed new techniques for discovering breaking news events using social media and other publicly available data
+- Tracked misinformation related to COVID-19 and election integrity across multiple jurisdictions in a variety of languages
+:::
