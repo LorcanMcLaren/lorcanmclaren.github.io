@@ -10,6 +10,7 @@ format:
   pdf:
     pdf-engine: pdflatex
     documentclass: article
+    papersize: a4
     geometry:
       - left=0.75in
       - top=0.75in
