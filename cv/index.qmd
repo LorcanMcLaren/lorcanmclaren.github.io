@@ -217,7 +217,7 @@ by cv.lua (in this folder). Building blocks:
 ::: {.cv-rows}
 | | |
 |:--|:--|
-| Journals | *Humanities and Social Sciences Communications* |
+| Journals | *Humanities and Social Sciences Communications*; *PS: Political Science & Politics* |
 | Workshops | MultiDems Workshop, EACL |
 :::
 
