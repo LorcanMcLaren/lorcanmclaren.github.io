@@ -1,7 +1,9 @@
 ---
 title: "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science"
-order: 1
-paper-status: "Revise & Resubmit, Political Analysis"
+date: "2026"
+date-format: "YYYY"
+paper-status: "Conditionally accepted"
+journ: "Political Analysis"
 wplink: "https://arxiv.org/abs/2603.26898"
 # codelink: "https://github.com/"
 coauthors:

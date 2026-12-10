@@ -3,7 +3,9 @@ toc: false
 # bibliography: assets/publications/publications.bib
 listing: # this determines different lists with respective options. These are accessed in the below with the :::{#id}::: syntax.
   - id: wp
-    contents: "wp/*.qmd" # from which folder to take the contents. Here, take all .qmd files from the wp folder.
+    contents:
+      - "wp/*.qmd"
+      - "!wp/magic-words.qmd"
     sort: "order" # manual order: set `order:` in each wp/*.qmd (1 = top)
     template: ejs/wp.ejs  # how to display contents. Here, use the customized wp.ejs in the ejs folder.
     fields: [title, date, order, abstract, coauthors, paper-status, wplink, slideslink, videolink, applink, packagelink, codelink, image, note]
@@ -11,7 +13,9 @@ listing: # this determines different lists with respective options. These are ac
     sort: 
       - "date desc"
       - "title"
-    contents: "pub/*.qmd"
+    contents:
+      - "pub/*.qmd"
+      - "wp/magic-words.qmd"
     template: ejs/pub.ejs
   - id: projects
     sort: 

@@ -98,11 +98,13 @@ by cv.lua (in this folder). Building blocks:
 - Tracked misinformation related to COVID-19 and election integrity across multiple jurisdictions in a variety of languages
 :::
 
+```{=latex}
+\newpage
+```
+
 ## Working Papers
 
 ::: {.cv-pubs}
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
-
 **McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
 
 **McLaren, L.** 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
@@ -113,6 +115,8 @@ by cv.lua (in this folder). Building blocks:
 ## Peer-Reviewed Publications
 
 ::: {.cv-pubs}
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 55–60.
 
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 83–88.
