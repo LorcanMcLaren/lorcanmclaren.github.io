@@ -166,5 +166,33 @@
     "title": "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science",
     "section": "",
     "text": "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science\n    \n            with\n                                    James P. Cross,\n                            Zuzanna Krakowska,\n                            Robin Rauner                                                and Martijn Schoonvelde\n                                            \n        \n    [Conditionally accepted, Political Analysis]\n    Preprint\n    \n    \n        \n    \n    \n    \n        Abstract\n        Political scientists increasingly use large language models (LLMs) to annotate text. Model, prompt, and inference choices can alter results and create researcher degrees of freedom. We ask how researchers can choose a defensible annotation pipeline without testing every configuration. We vary model choice and prompting condition across political science annotation tasks, using open-weight LLMs. Separate within-family comparisons examine model size. We hold hardware constant and freeze each task’s codebook. We then simulate selection strategies using human-coded validation data and evaluate selected pipelines on held-out texts. After the task itself, task–model interaction explains the largest share of performance variation. Overall model rankings are poor indicators of performance for a particular codebook. Prompting has little average effect but can substantially change performance for individual model–task combinations. Validation can screen out weak pipelines but often cannot identify a unique best one. Testing shortlisted models zero-shot yields nearly the same held-out performance as exhaustive search, with much less energy. We recommend screen-then-expand: stop when the study’s pre-set performance threshold is met, then select the most efficient configuration within a pre-set margin of the best validation score. We also propose annotation-specific reporting standards. Accompanying open-source tools support codebook development and pipeline benchmarking."
+  },
+  {
+    "objectID": "teaching.html",
+    "href": "teaching.html",
+    "title": "Teaching",
+    "section": "",
+    "text": "I teach computational methods for social science, combining conceptual discussion with practical work in Python. My teaching helps students understand how methods work, evaluate their limitations, and apply them to their own research questions."
+  },
+  {
+    "objectID": "teaching.html#ai-and-large-language-models",
+    "href": "teaching.html#ai-and-large-language-models",
+    "title": "Teaching",
+    "section": "AI and Large Language Models",
+    "text": "AI and Large Language Models\n\nUniversity College Dublin · Postgraduate · Module instructor, Spring 2025 and 2026\n\nI designed and teach AI and Large Language Models (POL42560) for postgraduate social science students. The module introduces embeddings, transformers and generative language models, alongside validation, bias, interpretability and the ethical use of AI. Students develop practical skills through weekly Python notebooks and a group research project.\nSyllabusCourse Website"
+  },
+  {
+    "objectID": "teaching.html#student-evaluations",
+    "href": "teaching.html#student-evaluations",
+    "title": "Teaching",
+    "section": "Student evaluations",
+    "text": "Student evaluations\n\nIn the 2025/26 student evaluations, 87.5% of respondents were satisfied with the module. Ratings of clear learning outcomes, assessment design and helpfulness of feedback were unanimously positive.\n\nSelected anonymous comments from the 2025/26 module and lecturer evaluations:\n\n\n“The Weekly codebooks felt one of the most interactive parts of any module that I have done.”\n\n\n“The labs were very well suited to a practical introduction to using AI and LLMs”\n\n\n“I am an auditing student, but I appreciated the showcasing of cutting-edge research and the exercises in the lab sessions as this is an emerging and fast-changing area of research”\n\n\n\nUnsolicited student feedback\n\n\n\n\n“the most helpful teaching tool for python that I’ve had since I started using it this term.”\n\n\n“I’ve spoken to other students in the class and we all agreed that they were extremely helpful and have helped us in our projects for [another module] and our thesis plans as well. Thank you for taking the time to make those.”\n\n\n\nStudent email, Spring 2026 — describing the weekly lab notebooks\n\n\n\n\n\n“Thank you very much for your teaching. I’ve learnt a lot!”\n\n\n\nAuditing student email, Spring 2025"
+  },
+  {
+    "objectID": "teaching.html#other-teaching-experience",
+    "href": "teaching.html#other-teaching-experience",
+    "title": "Teaching",
+    "section": "Other teaching experience",
+    "text": "Other teaching experience\nAs a teaching assistant at University College Dublin:\n\nIntroduction to EU Politics, undergraduate — Autumn 2023 and 2024\nResearch Methods in Political Science, undergraduate — Spring 2024"
   }
 ]

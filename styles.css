@@ -258,6 +258,51 @@ blockquote code {
   color: var(--code-block-color);
 }
 
+/* Teaching page */
+.teaching-course-meta {
+  color: var(--ink-muted);
+  font-size: 0.9em;
+  margin: -0.25rem 0 1.15rem;
+}
+
+.teaching-evaluation-summary {
+  border-left: 3px solid var(--link-underline);
+  background: var(--chip);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.teaching-evaluation-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.teaching-quotes blockquote {
+  border-left: 2px solid var(--rule);
+  color: inherit;
+  font-family: "Literata", serif;
+  font-size: 1em;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.teaching-quotes blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.teaching-testimonial {
+  margin: 1.5rem 0;
+}
+
+.teaching-testimonial blockquote {
+  margin-bottom: 0.5rem;
+}
+
+.teaching-testimonial figcaption {
+  color: var(--ink-muted);
+  font-size: 0.82em;
+  padding-left: 1.2rem;
+}
+
 /* ---- CV page styles ---- */
 
 .cv-header {

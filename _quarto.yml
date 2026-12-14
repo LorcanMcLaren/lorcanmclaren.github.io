@@ -27,7 +27,7 @@ website:
         text: Research 
       - href: "#projects"
         text: Projects
-      - href: "#teaching"
+      - href: teaching.qmd
         text: Teaching
       - href: ./cv
         text: CV
