@@ -3,7 +3,7 @@ title: Teaching
 toc: false
 ---
 
-I teach computational methods for social science, combining conceptual discussion with practical work in Python. My teaching helps students understand how methods work, evaluate their limitations, and apply them to their own research questions.
+I teach AI and computational methods at University College Dublin and have led tutorials in EU politics and political science research methods. My teaching interests extend to climate politics and political communication, both central to my research.
 
 ## AI and Large Language Models
 
@@ -18,10 +18,10 @@ I designed and teach **AI and Large Language Models (POL42560)** for postgraduat
 ### Student evaluations {#student-evaluations}
 
 ::: {.teaching-evaluation-summary}
-In the **2025/26 student evaluations, 87.5% of respondents were satisfied with the module**. Ratings of clear learning outcomes, assessment design and helpfulness of feedback were unanimously positive.
+In the **2025/26 student evaluations, 87.5% of respondents were satisfied with the module**. Ratings of clear learning outcomes, assessment design and helpfulness of feedback were **unanimously positive**.
 :::
 
-Selected anonymous comments from the 2025/26 module and lecturer evaluations:
+Selected anonymous comments from the 2025/26 module evaluation
 
 ::: {.teaching-quotes}
 > “The Weekly codebooks felt one of the most interactive parts of any module that I have done.”
