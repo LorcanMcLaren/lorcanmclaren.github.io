@@ -8,17 +8,17 @@ I teach computational methods at University College Dublin and have led tutorial
 ## AI and Large Language Models
 
 ::: {.teaching-course-meta}
-University College Dublin · Postgraduate · Module instructor, Spring 2025 and 2026
+POL42560 · Postgraduate · Module instructor, Spring 2025 and 2026
 :::
 
-I designed and teach **AI and Large Language Models (POL42560)** for postgraduate social science students. The module introduces embeddings, transformers and generative language models, alongside validation, bias, interpretability and the ethical use of AI. Students develop practical skills through weekly Python notebooks and a group research project.
+I designed this module for postgraduate social science students. It covers embeddings, transformers and generative language models, as well as model validation, bias, interpretability and the ethical use of AI. Students put the methods into practice through weekly Python labs and a group research project.
 
 <span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Course Website</a></span>
 
 ### Student evaluations {#student-evaluations}
 
 ::: {.teaching-evaluation-summary}
-In the **2025/26 student evaluations, 87.5% of respondents were satisfied with the module**. Ratings of clear learning outcomes, assessment design and helpfulness of feedback were **unanimously positive**.
+In 2025/26, **87.5% of respondents were satisfied with the module**. Ratings were **unanimously positive** on the clarity of learning outcomes, how well assessments supported those outcomes, and the helpfulness of feedback.
 :::
 
 Selected anonymous comments from the 2025/26 module evaluation
@@ -36,7 +36,7 @@ Selected anonymous comments from the 2025/26 module evaluation
 ::: {.teaching-quotes}
 <figure class="teaching-testimonial">
 <blockquote>
-<p>“the most helpful teaching tool for python that I've had since I started using it this term.”</p>
+<p>“the most helpful teaching tool for Python that I've had since I started using it this term.”</p>
 <p>“I've spoken to other students in the class and we all agreed that they were extremely helpful and have helped us in our projects for [another module] and our thesis plans as well. Thank you for taking the time to make those.”</p>
 </blockquote>
 <figcaption>Student email, Spring 2026 — describing the weekly lab notebooks</figcaption>
@@ -52,7 +52,7 @@ Selected anonymous comments from the 2025/26 module evaluation
 
 I led **LLMs for Text Annotation in Political Science**, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. [Workshop materials](workshop/)
 
-As a teaching assistant at University College Dublin:
+I was a teaching assistant for two undergraduate modules at University College Dublin.
 
-- **Introduction to EU Politics**, undergraduate — Autumn 2023 and 2024
-- **Research Methods in Political Science**, undergraduate — Spring 2024
+- **Introduction to EU Politics** — Autumn 2023 and 2024
+- **Research Methods in Political Science** — Spring 2024
