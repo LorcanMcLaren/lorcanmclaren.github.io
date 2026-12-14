@@ -1,6 +1,5 @@
 ---
 title: Teaching
-description: "Teaching computational methods and AI for social science at University College Dublin, with selected student evaluations."
 toc: false
 ---
 
