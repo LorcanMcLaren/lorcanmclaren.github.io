@@ -15,7 +15,7 @@ I designed and teach **AI and Large Language Models (POL42560)** for postgraduat
 
 <span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Course Website</a></span>
 
-## Student evaluations {#student-evaluations}
+### Student evaluations {#student-evaluations}
 
 ::: {.teaching-evaluation-summary}
 In the **2025/26 student evaluations, 87.5% of respondents were satisfied with the module**. Ratings of clear learning outcomes, assessment design and helpfulness of feedback were unanimously positive.
@@ -31,7 +31,7 @@ Selected anonymous comments from the 2025/26 module and lecturer evaluations:
 > “I am an auditing student, but I appreciated the showcasing of cutting-edge research and the exercises in the lab sessions as this is an emerging and fast-changing area of research”
 :::
 
-### Unsolicited student feedback
+#### Unsolicited student feedback
 
 ::: {.teaching-quotes}
 <figure class="teaching-testimonial">
@@ -49,6 +49,8 @@ Selected anonymous comments from the 2025/26 module and lecturer evaluations:
 :::
 
 ## Other teaching experience
+
+I led **LLMs for Text Annotation in Political Science**, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. [Workshop materials](workshop/)
 
 As a teaching assistant at University College Dublin:
 
