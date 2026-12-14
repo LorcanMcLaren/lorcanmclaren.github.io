@@ -3,7 +3,7 @@ title: Teaching
 toc: false
 ---
 
-I teach AI and computational methods at University College Dublin and have led tutorials in EU politics and political science research methods. My teaching interests extend to climate politics and political communication, both central to my research.
+I teach computational methods at University College Dublin and have led tutorials in EU politics and political science research methods. My teaching interests extend to climate politics and political communication, both central to my research.
 
 ## AI and Large Language Models
 
@@ -24,7 +24,7 @@ In the **2025/26 student evaluations, 87.5% of respondents were satisfied with t
 Selected anonymous comments from the 2025/26 module evaluation
 
 ::: {.teaching-quotes}
-> “The Weekly codebooks felt one of the most interactive parts of any module that I have done.”
+> “The weekly codebooks felt one of the most interactive parts of any module that I have done.”
 
 > “The labs were very well suited to a practical introduction to using AI and LLMs”
 
