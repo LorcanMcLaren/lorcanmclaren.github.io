@@ -102,7 +102,7 @@
     "href": "cv/index.html#software",
     "title": "Curriculum Vitae",
     "section": "Software & Teaching Materials",
-    "text": "Software & Teaching Materials\n\n  CodeBook Lab (2026). Python package for benchmarking\nlocal LLM annotation pipelines against human labels across models,\nprompts and inference settings. [PyPI · Docs]\n  CodeBook Studio (2026). Browser-based tool for codebook\ndevelopment, human annotation and adjudication, with export to CodeBook\nLab. [App · Docs]\n  Online textbook (in development). Materials for\npostgraduate teaching on large language models, expanding coverage to\nimages, audio and video. [Read\nonline]"
+    "text": "Software & Teaching Materials\n\n  CodeBook Lab (2026). Python package for benchmarking\nlocal LLM annotation pipelines against human labels across models,\nprompts and inference settings. [PyPI · Docs]\n  CodeBook Studio (2026). Browser-based tool for codebook\ndevelopment, human annotation and adjudication, with export to CodeBook\nLab. [App · Docs]\n  LLMs for Social Scientists (2026, version\n0.1). Open online textbook for postgraduate teaching on large language\nmodels, expanding coverage to images, audio and video. [Read\nonline · DOI]"
   },
   {
     "objectID": "cv/index.html#presentations",
