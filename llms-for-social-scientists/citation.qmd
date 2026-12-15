@@ -4,7 +4,7 @@ This book is a work in progress. Please include the version number when you cite
 
 APSR style:
 
-McLaren, Lorcan. {{< var year >}}. *LLMs for Social Scientists* (Version {{< var version >}}) [Online textbook]. Zenodo. [https://doi.org/{{< var doi >}}](https://doi.org/{{< var doi >}}).
+McLaren, Lorcan. {{< var year >}}. *LLMs for Social Scientists* (Version {{< var version >}}) [Online textbook]. [https://doi.org/{{< var doi-all >}}](https://doi.org/{{< var doi-all >}}).
 
 BibTeX:
 
@@ -14,14 +14,13 @@ BibTeX:
   title = {{LLMs} for Social Scientists},
   year = "{{< var year >}}",
   version = "{{< var version >}}",
-  publisher = {Zenodo},
-  doi = "{{< var doi >}}",
+  doi = "{{< var doi-all >}}",
   howpublished = {Online textbook},
   url = {https://lorcanmclaren.com/llms-for-social-scientists/}
 }
 ```
 
-The DOI leads to the archived copy of version {{< var version >}}. The latest version is online at <https://lorcanmclaren.com/llms-for-social-scientists/>.
+This DOI always leads to the latest archived version. To point readers to version {{< var version >}} specifically, use [https://doi.org/{{< var doi >}}](https://doi.org/{{< var doi >}}) instead. You can also read the latest version [online](https://lorcanmclaren.com/llms-for-social-scientists/).
 
 To cite a single chapter, add its title and web address to the reference above.
 
