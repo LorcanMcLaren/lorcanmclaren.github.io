@@ -1,0 +1,28 @@
+# How to Cite {.unnumbered}
+
+This book is a work in progress. Please include the version number when you cite it, since chapters may be revised or added in later versions. The current version is **{{< var version >}}** ({{< var year >}}).
+
+APSR style:
+
+McLaren, Lorcan. {{< var year >}}. *LLMs for Social Scientists* (Version {{< var version >}}) [Online textbook]. Zenodo. [https://doi.org/{{< var doi >}}](https://doi.org/{{< var doi >}}).
+
+BibTeX:
+
+```bibtex
+@misc{mclaren_llms_social_scientists_{{< var year >}},
+  author = {McLaren, Lorcan},
+  title = {{LLMs} for Social Scientists},
+  year = "{{< var year >}}",
+  version = "{{< var version >}}",
+  publisher = {Zenodo},
+  doi = "{{< var doi >}}",
+  howpublished = {Online textbook},
+  url = {https://lorcanmclaren.com/llms-for-social-scientists/}
+}
+```
+
+The DOI leads to the archived copy of version {{< var version >}}. The latest version is online at <https://lorcanmclaren.com/llms-for-social-scientists/>.
+
+To cite a single chapter, add its title and web address to the reference above.
+
+The book is shared under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may reuse and adapt it for non-commercial purposes if you credit the source and share your version under the same terms.

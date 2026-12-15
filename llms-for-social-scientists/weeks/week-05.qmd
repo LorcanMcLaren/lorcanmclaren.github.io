@@ -155,7 +155,294 @@ Reference managers such as Zotero, Mendeley, and BibTeX minimise citation format
 
 ## Lab
 
-*Content to be added.*
+In this lab we put the validation concepts from the lecture into practice. We first compare two simple text classifiers --- a dictionary-based approach and a machine learning model --- on a toy dataset, computing confusion matrices and the standard performance metrics. We then return to the Dáil corpus and evaluate a fine-tuned DistilBERT model on a multi-class policy area task, using per-class metrics and different averaging methods to understand its behaviour.
+
+### Setting up
+
+```{python}
+import numpy as np
+import pandas as pd
+import torch
+import datasets
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import LabelEncoder
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score, f1_score,
+    confusion_matrix, classification_report,
+)
+from transformers import (
+    AutoModelForSequenceClassification, AutoTokenizer,
+    Trainer, TrainingArguments,
+)
+```
+
+### Confusion matrices and performance metrics on a toy task
+
+Before fine-tuning a model, it pays to develop intuition on a small, controlled example. We construct a tiny dataset of ten short sentences. Five are health-related (label `1`), and five are not (label `0`). The labels here are our ground truth:
+
+```{python}
+texts = [
+    "New healthcare policy implemented in hospitals",
+    "Economic growth exceeded expectations",
+    "Medical research shows promising results",
+    "Climate change impacts worsen globally",
+    "Hospital staff shortage causing concerns",
+    "Infrastructure project announced today",
+    "Patient reported severe symptoms",
+    "Stock market shows recovery signs",
+    "Mental health awareness campaign",
+    "Political debates heat up",
+]
+
+true_labels = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+```
+
+The first classifier is a simple **dictionary lookup**. We label a sentence as health-related if it contains any of a small list of keywords:
+
+```{python}
+health_keywords = ['health']
+
+dict_predictions = [
+    1 if any(word in text.lower() for word in health_keywords) else 0
+    for text in texts
+]
+dict_predictions
+```
+
+The second classifier is a **TF-IDF + logistic regression** model. We vectorise the texts and fit a logistic regression on the same labels we are evaluating against. This is not a serious evaluation (we are training and testing on the same data), but it gives us a second set of predictions to compare against the dictionary approach:
+
+```{python}
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(texts)
+
+clf = LogisticRegression(random_state=42)
+clf.fit(X, true_labels)
+ml_predictions = clf.predict(X)
+ml_predictions
+```
+
+We can now visualise both classifiers' confusion matrices side by side:
+
+```{python}
+def plot_confusion_matrices(y_true, y_dict, y_ml):
+    cm_dict = confusion_matrix(y_true, y_dict)
+    cm_ml = confusion_matrix(y_true, y_ml)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+    sns.heatmap(cm_dict, annot=True, fmt='d', cmap='Blues',
+                xticklabels=['Non-Health', 'Health'],
+                yticklabels=['Non-Health', 'Health'], ax=ax1)
+    ax1.set_title('Dictionary-Based Classification')
+    ax1.set_ylabel('True Label')
+    ax1.set_xlabel('Predicted Label')
+
+    sns.heatmap(cm_ml, annot=True, fmt='d', cmap='Blues',
+                xticklabels=['Non-Health', 'Health'],
+                yticklabels=['Non-Health', 'Health'], ax=ax2)
+    ax2.set_title('ML-Based Classification')
+    ax2.set_ylabel('True Label')
+    ax2.set_xlabel('Predicted Label')
+
+    plt.tight_layout()
+    plt.show()
+
+plot_confusion_matrices(true_labels, dict_predictions, ml_predictions)
+```
+
+And compute the standard metrics --- accuracy, precision, recall, specificity, and F1 --- for each:
+
+```{python}
+def calculate_metrics(y_true, y_pred):
+    return {
+        'Accuracy': accuracy_score(y_true, y_pred),
+        'Precision': precision_score(y_true, y_pred),
+        'Recall': recall_score(y_true, y_pred),
+        'F1 Score': f1_score(y_true, y_pred),
+        'Specificity': recall_score(y_true, y_pred, pos_label=0),
+    }
+
+def print_performance_comparison(y_true, y_dict, y_ml):
+    dict_metrics = calculate_metrics(y_true, y_dict)
+    ml_metrics = calculate_metrics(y_true, y_ml)
+
+    print(f"\n{'Metric':<12} {'Dictionary':<15} {'ML':<15}")
+    print("-" * 42)
+    for metric in dict_metrics.keys():
+        print(
+            f"{metric:<12} {dict_metrics[metric]:<15.3f} {ml_metrics[metric]:<15.3f}"
+        )
+
+print_performance_comparison(true_labels, dict_predictions, ml_predictions)
+```
+
+The dictionary classifier is perfectly precise --- when it predicts health-related, it is always right --- but its recall is low because it only catches sentences containing the word "health" verbatim and misses ones using related vocabulary like "hospital", "medical", or "patient". The TF-IDF + logistic regression model, trained on the same data, achieves perfect scores. This is a useful illustration of how the metrics differ in what they emphasise: precision favours conservative predictors, recall favours liberal ones, and F1 captures the balance between them.
+
+A natural follow-up is to extend the dictionary classifier with more keywords (e.g., "hospital", "medical", "patient") and see how the metrics shift. Adding keywords typically raises recall (the classifier catches more true cases) but can hurt precision (it starts catching false positives too). Which side of this trade-off matters most depends on the application --- as discussed in the lecture.
+
+### Loading and preparing the Dáil dataset
+
+We now move to a more realistic setting. We return to the Dáil speeches dataset, filter to 2019, and label sentences with the Comparative Agendas Project policy area names. To keep the task focused and training fast, we reduce to three substantive categories:
+
+```{python}
+policyarea_mapping = {
+    1: "Macroeconomics", 2: "Civil Rights", 3: "Health", 4: "Agriculture",
+    5: "Labor", 6: "Education", 7: "Environment", 8: "Energy",
+    10: "Transportation", 12: "Law and Crime", 13: "Social Welfare",
+    14: "Housing", 15: "Domestic Commerce", 16: "Defense", 17: "Technology",
+    18: "Foreign Trade", 19: "International Affairs", 20: "Government Operations",
+    21: "Public Lands", 23: "Culture",
+}
+
+df = pd.read_csv("../data/dail-speeches.csv", low_memory=False)
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df = df[df['date'].dt.year == 2019]
+df["policy_label"] = df["policyarea"].map(policyarea_mapping)
+
+# Reduce to three categories
+selected_areas = {3: "Health", 12: "Law and Crime", 19: "International Affairs"}
+df = df[df['policy_label'].isin(selected_areas.values())].dropna(subset=["policy_label"])
+
+print(f"Sentences per category:\n{df['policy_label'].value_counts()}")
+```
+
+### Fine-tuning the model
+
+We encode the three class names as integers 0, 1, 2 using a label encoder. This gives the model sequential label IDs that match the expected `num_labels`:
+
+```{python}
+label_encoder = LabelEncoder()
+df['encoded_label'] = label_encoder.fit_transform(df['policy_label'])
+
+id2label = {i: name for i, name in enumerate(label_encoder.classes_)}
+label2id = {name: i for i, name in enumerate(label_encoder.classes_)}
+```
+
+Initialise the DistilBERT tokenizer and define a preprocessing function that tokenizes the text and attaches the encoded label:
+
+```{python}
+tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
+
+def preprocess(example):
+    encoding = tokenizer(
+        example["text"], truncation=True, padding="max_length", max_length=512,
+    )
+    encoding["labels"] = example["encoded_label"]
+    return encoding
+```
+
+We sample 500 rows, build a Hugging Face `Dataset`, and create a 70/30 train/test split:
+
+```{python}
+df_sample = df.sample(n=500, random_state=42)
+policy_dataset = datasets.Dataset.from_pandas(df_sample[["text", "encoded_label"]])
+policy_dataset = policy_dataset.map(preprocess, batched=True)
+policy_dataset = policy_dataset.train_test_split(test_size=0.3, seed=42)
+```
+
+Initialise the model and configure the training arguments:
+
+```{python}
+device = torch.device(
+    'cuda' if torch.cuda.is_available()
+    else 'mps' if torch.backends.mps.is_available()
+    else 'cpu'
+)
+print(f'Using device: {device}')
+
+num_labels = len(label_encoder.classes_)
+policy_model = AutoModelForSequenceClassification.from_pretrained(
+    "distilbert-base-uncased",
+    num_labels=num_labels,
+    id2label=id2label,
+    label2id=label2id,
+).to(device)
+
+training_args = TrainingArguments(
+    output_dir="policy-classifier",
+    learning_rate=2e-5,
+    per_device_train_batch_size=4,
+    per_device_eval_batch_size=4,
+    num_train_epochs=3,
+    weight_decay=0.01,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    metric_for_best_model="loss",
+    report_to="none",
+)
+
+def compute_metrics(pred):
+    labels = pred.label_ids
+    preds = pred.predictions.argmax(-1)
+    return {'accuracy': (preds == labels).mean()}
+
+trainer = Trainer(
+    model=policy_model,
+    args=training_args,
+    train_dataset=policy_dataset["train"],
+    eval_dataset=policy_dataset["test"],
+    compute_metrics=compute_metrics,
+)
+
+trainer.train()
+```
+
+### Performance evaluation
+
+With only three classes and 350 training sentences, the model should learn something meaningful (unlike the 20-class version in Week 4). We get predictions on the held-out test split and visualise the confusion matrix:
+
+```{python}
+predictions = trainer.predict(policy_dataset["test"])
+predicted_labels = np.argmax(predictions.predictions, axis=1)
+true_labels = np.array(policy_dataset["test"]["labels"])
+
+cm = confusion_matrix(true_labels, predicted_labels)
+class_names = list(label_encoder.classes_)
+
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=class_names, yticklabels=class_names)
+plt.title('Policy Area Classification Confusion Matrix')
+plt.ylabel('True Label')
+plt.xlabel('Predicted Label')
+plt.tight_layout()
+plt.show()
+```
+
+Where mistakes occur, they tend to reflect substantive overlap between categories rather than random noise. Speeches on cross-border crime might plausibly be classified as either "Law and Crime" or "International Affairs", and policy areas like "Health" can be touched on in discussions of justice or asylum. Inspecting the misclassified examples is often informative --- some "errors" are arguably reasonable alternative labels.
+
+The per-class precision, recall, and F1 break the model's performance down by category:
+
+```{python}
+report = classification_report(
+    true_labels, predicted_labels,
+    target_names=class_names, output_dict=True,
+)
+per_class = pd.DataFrame(report).T.drop(['accuracy', 'macro avg', 'weighted avg'])
+per_class = per_class[['precision', 'recall', 'f1-score', 'support']].round(3)
+per_class
+```
+
+Finally, the same metrics with different averaging methods give a single-number summary of the model:
+
+```{python}
+def averaging_methods(y_true, y_pred):
+    rows = {}
+    for method in ['macro', 'micro', 'weighted']:
+        rows[method] = {
+            'precision': precision_score(y_true, y_pred, average=method),
+            'recall': recall_score(y_true, y_pred, average=method),
+            'f1': f1_score(y_true, y_pred, average=method),
+        }
+    return pd.DataFrame(rows).round(3)
+
+averaging_methods(true_labels, predicted_labels)
+```
+
+The three averaging methods --- macro, micro, and weighted --- typically produce similar numbers when classes are roughly balanced, but they can diverge meaningfully when one class is much larger or smaller than the others. The lecture covers the trade-offs in detail; in practice, reporting at least one of these alongside per-class metrics gives a much fuller picture of model behaviour than accuracy alone.
 
 ## Readings
 

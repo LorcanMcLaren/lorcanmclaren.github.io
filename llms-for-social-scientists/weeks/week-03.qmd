@@ -104,7 +104,286 @@ Embedding techniques are not limited to text. Audio embeddings can be used for s
 
 ## Lab
 
-*Working with word embeddings in Python.*
+In this lab we move from theory to practice. We generate embeddings for a small set of example sentences, visualise the resulting vector space, measure semantic similarity, and use embeddings as features for clustering and classification. We then apply the same techniques to a real corpus of parliamentary speeches.
+
+### Setting up embeddings
+
+The [`sentence-transformers`](https://www.sbert.net/) library provides easy access to a range of pre-trained text and image embedding models. We import it alongside the other libraries we will use throughout the lab:
+
+```{python}
+import random
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sentence_transformers import SentenceTransformer
+from sklearn.decomposition import PCA
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
+from sklearn.manifold import TSNE
+from sklearn.cluster import KMeans
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+```
+
+We work with twenty short example sentences. Ten are about climate or the environment (label 1), and ten are about other political topics (label 0). This gives us a small dataset with a known ground truth to probe how well embeddings recover the underlying semantic structure:
+
+```{python}
+dataset = [
+    ("Climate change is a global issue.", 1),
+    ("European nations need to prioritize sustainability.", 1),
+    ("Global warming is a pressing issue.", 1),
+    ("Renewable energy is crucial for our future.", 1),
+    ("Carbon emissions must be reduced dramatically.", 1),
+    ("Biodiversity loss threatens ecological stability.", 1),
+    ("Ocean acidification endangers marine ecosystems.", 1),
+    ("Deforestation contributes to climate change.", 1),
+    ("Green technology investment is essential.", 1),
+    ("Climate refugees need international protection.", 1),
+    ("The EU faces challenges with misinformation.", 0),
+    ("Economic growth is key to progress.", 0),
+    ("Political debates often highlight ideological differences.", 0),
+    ("Trade agreements require careful negotiation.", 0),
+    ("Electoral reform remains a contentious issue.", 0),
+    ("Defense spending varies among NATO members.", 0),
+    ("Digital privacy concerns shape policy decisions.", 0),
+    ("Immigration policies need comprehensive reform.", 0),
+    ("Public healthcare systems face funding challenges.", 0),
+    ("Education reform requires stakeholder consensus.", 0),
+]
+
+texts, labels = zip(*dataset)
+```
+
+We load a small, fast sentence embedding model (`all-MiniLM-L6-v2`) and encode our example sentences:
+
+```{python}
+model = SentenceTransformer('all-MiniLM-L6-v2')
+embeddings = model.encode(texts)
+print("Shape of embeddings:", embeddings.shape)
+```
+
+Each of the twenty sentences has been mapped to a 384-dimensional vector. The dimensionality is a property of the model: `all-MiniLM-L6-v2` always produces 384-dimensional embeddings, regardless of input length.
+
+### Visualising embeddings
+
+384 dimensions are impossible to visualise directly, but we can project them down to 2D using dimensionality reduction techniques. **Principal Components Analysis (PCA)** finds the axes of greatest variance in the data and projects onto the top two. **t-SNE** is a non-linear technique that tends to preserve local structure (i.e. close points stay close) at the cost of global structure.
+
+We define a helper function that supports either method:
+
+```{python}
+def visualize_embeddings(embeddings, sentences, method='PCA'):
+    if method == 'PCA':
+        reducer = PCA(n_components=2)
+    elif method == 't-SNE':
+        reducer = TSNE(n_components=2, perplexity=5, max_iter=300, random_state=42)
+    reduced = reducer.fit_transform(embeddings)
+
+    plt.figure(figsize=(10, 7))
+    sns.scatterplot(x=reduced[:, 0], y=reduced[:, 1])
+    for i, sentence in enumerate(sentences):
+        plt.text(reduced[i, 0] + 0.01, reduced[i, 1], sentence, fontsize=9)
+    plt.title(f"Embeddings Visualization using {method}")
+    plt.tight_layout()
+    plt.show()
+```
+
+PCA first:
+
+```{python}
+visualize_embeddings(embeddings, texts, method='PCA')
+```
+
+Then t-SNE:
+
+```{python}
+visualize_embeddings(embeddings, texts, method='t-SNE')
+```
+
+Both methods recover broadly the same structure: climate-related sentences cluster together, distinct from the other political topics. t-SNE tends to produce tighter, more clearly separated clusters, while PCA preserves the relative magnitudes of variation. Neither is uniformly "better" --- they answer slightly different questions.
+
+### Semantic similarity
+
+Cosine similarity between embeddings is a natural measure of semantic similarity: vectors pointing in similar directions correspond to texts with similar meanings. We compute the full pairwise similarity matrix and visualise it as a heatmap. With twenty sentences the heatmap is hard to read, so we take a random sample of five:
+
+```{python}
+def compute_similarity(sentences, embeddings):
+    similarity_matrix = cosine_similarity(embeddings)
+    plt.figure(figsize=(8, 6))
+    sns.heatmap(
+        similarity_matrix, annot=True, fmt=".2f",
+        xticklabels=sentences, yticklabels=sentences,
+    )
+    plt.title("Cosine Similarity between Sentences")
+    plt.tight_layout()
+    plt.show()
+
+random.seed(42)
+sampled_texts, sampled_embeddings = zip(
+    *random.sample(list(zip(texts, embeddings)), 5)
+)
+
+compute_similarity(sampled_texts, sampled_embeddings)
+```
+
+The diagonal is always 1 (every sentence is identical to itself). Off-diagonal values capture pairwise similarity. Climate-themed sentences score highly against each other, while sentences from different topics score noticeably lower.
+
+### Clustering
+
+Because semantically similar texts have similar embeddings, we can cluster them with off-the-shelf algorithms such as KMeans. We ask for two clusters, which we hope will recover the climate/non-climate split:
+
+```{python}
+def perform_clustering(embeddings, sentences, n_clusters=2):
+    kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
+    cluster_labels = kmeans.fit_predict(embeddings)
+    for i in range(n_clusters):
+        print(f"\nCluster {i}:")
+        for j, label in enumerate(cluster_labels):
+            if label == i:
+                print(f"  - {sentences[j]}")
+
+perform_clustering(embeddings, texts, n_clusters=2)
+```
+
+KMeans recovers the climate/non-climate split exactly, without ever seeing the labels. This is an unusually easy case: the sentences are short, each is about a single topic, and we already knew to ask for two clusters. In a real corpus the number of clusters is unknown, documents mix topics, and a cluster may reflect tone or procedure as easily as policy content. Reading a sample of documents from each cluster is an essential step before interpreting the results.
+
+### Classification
+
+When we *do* have labels, we can train a supervised classifier on the embeddings. Embeddings work well as features for linear models even on small datasets:
+
+```{python}
+X_train, X_test, y_train, y_test = train_test_split(
+    embeddings, labels, test_size=0.33, random_state=42,
+)
+
+clf = LogisticRegression()
+clf.fit(X_train, y_train)
+
+y_pred = clf.predict(X_test)
+print("Classification Report:")
+print(classification_report(y_test, y_pred))
+```
+
+On this toy dataset the classifier achieves perfect accuracy. The same approach scales naturally to larger, more realistic datasets, as we will see in the weeks ahead.
+
+### Real-world application: party similarity in Dáil environmental speeches
+
+Let's apply these techniques to a real corpus. We return to the Dáil dataset from last week, filter to 2019 speeches on environmental policy (Comparative Agendas Project code 7), and reconstruct whole speeches from sentences. We also do some light preprocessing --- lower-casing and stripping punctuation:
+
+```{python}
+import pandas as pd
+import re
+
+df = pd.read_csv("../data/dail-speeches.csv", low_memory=False)
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df = df[df['date'].dt.year == 2019]
+df = df[df["policyarea"] == 7]
+df = df.sort_values(by=['instance_id'])
+
+df['speech_text'] = df.groupby(['date', 'speechnumber'])['text'].transform(' '.join)
+df = df.drop_duplicates(subset=['date', 'speechnumber'])
+df = df.reset_index(drop=True)
+df = df.drop(['instance_id', 'text', 'paragraphnumber', 'sentencenumber'], axis=1)
+
+def preprocess_text(text):
+    text = re.sub(r"[^\w\s]", "", text)
+    return text.lower().strip()
+
+df["cleaned_text"] = df["speech_text"].apply(preprocess_text)
+print(f"Number of environmental speeches in 2019: {len(df)}")
+```
+
+We embed all of these speeches with the same model:
+
+```{python}
+embeddings = model.encode(df["cleaned_text"].tolist(), convert_to_numpy=True)
+```
+
+Some speeches have no recorded party affiliation (the `party` column is `"-"`). We drop these, keeping the corresponding embedding rows in sync:
+
+```{python}
+mask = (df["party"] != "-").values
+df_filtered = df[mask].reset_index(drop=True)
+filtered_embeddings = embeddings[mask]
+```
+
+We compute the average cosine similarity between speeches from every pair of parties:
+
+```{python}
+similarity_matrix = cosine_similarity(filtered_embeddings)
+
+parties = df_filtered["party"].unique()
+party_similarities = pd.DataFrame(index=parties, columns=parties, dtype=float)
+
+for party1 in parties:
+    for party2 in parties:
+        indices1 = df_filtered[df_filtered["party"] == party1].index
+        indices2 = df_filtered[df_filtered["party"] == party2].index
+        avg_sim = similarity_matrix[np.ix_(indices1, indices2)].mean()
+        party_similarities.loc[party1, party2] = avg_sim
+
+party_similarities = party_similarities.astype(float)
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(party_similarities, annot=True, fmt=".2f", cmap="coolwarm")
+plt.title("Average Speech Similarity Between Political Parties")
+plt.xlabel("Party")
+plt.ylabel("Party")
+plt.tight_layout()
+plt.show()
+```
+
+The diagonal values are the within-party averages, the off-diagonal values the cross-party averages. The numbers are uniformly high, which reflects the fact that all of these speeches are on the same policy area and therefore draw from a shared vocabulary. Smaller differences nonetheless show through.
+
+We can also visualise the speeches in two dimensions. First with PCA:
+
+```{python}
+pca = PCA(n_components=2)
+reduced_embeddings = pca.fit_transform(filtered_embeddings)
+
+party_to_color = {
+    party: color
+    for party, color in zip(parties, sns.color_palette("tab10", len(parties)))
+}
+colors = df_filtered["party"].map(party_to_color)
+
+plt.figure(figsize=(10, 6))
+plt.scatter(reduced_embeddings[:, 0], reduced_embeddings[:, 1], c=colors, alpha=0.7)
+
+legend_elements = [
+    plt.Line2D([0], [0], marker='o', color='w',
+               markerfacecolor=party_to_color[party], markersize=8, label=party)
+    for party in parties
+]
+plt.legend(handles=legend_elements, title="Party",
+           bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.xlabel("PCA Dimension 1")
+plt.ylabel("PCA Dimension 2")
+plt.title("PCA Speech Embeddings Colored by Party")
+plt.tight_layout()
+plt.show()
+```
+
+PCA finds the axes that maximise total variance regardless of class label, so parties end up substantially overlapping. We can do better with **Linear Discriminant Analysis (LDA)**, which is a supervised dimensionality reduction technique that explicitly maximises between-class separation:
+
+```{python}
+lda = LDA(n_components=2)
+reduced_embeddings = lda.fit_transform(filtered_embeddings, df_filtered["party"])
+
+plt.figure(figsize=(10, 6))
+colors = df_filtered["party"].map(party_to_color)
+plt.scatter(reduced_embeddings[:, 0], reduced_embeddings[:, 1], c=colors, alpha=0.7)
+
+plt.legend(handles=legend_elements, title="Party",
+           bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.xlabel("LDA Dimension 1")
+plt.ylabel("LDA Dimension 2")
+plt.title("LDA Speech Embeddings Colored by Party")
+plt.tight_layout()
+plt.show()
+```
+
+LDA produces much cleaner separation between parties --- as expected, since it has access to the party labels and is optimising for exactly this. The trade-off is interpretability: the PCA axes correspond to directions of greatest variation in the data and have a clear geometric meaning, while the LDA axes are constructed specifically to separate parties and reflect only those dimensions of variation that distinguish them.
 
 ## Readings
 

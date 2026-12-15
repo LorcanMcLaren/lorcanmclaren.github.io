@@ -86,7 +86,191 @@ The techniques discussed this week rely on document-feature matrices as the nume
 
 ## Lab
 
-*Text preprocessing and document-feature matrices in Python.*
+In this lab we work with a corpus of speeches from the Dáil (the lower house of the Irish parliament) between 2009 and 2019. We start with simple descriptive analyses of who spoke and how often, then move to characterising individual speeches using keyword extraction, and finish by discovering latent themes across the corpus with topic modelling.
+
+### Loading the data
+
+`pandas` is a Python library for working with tabular data, such as spreadsheets or databases. We load the speech corpus from a CSV file:
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv('../data/dail-speeches.csv', low_memory=False)
+```
+
+The dataset contains every speech delivered in the Dáil between 2009 and 2019, with one row per sentence. We will work with a subset of it. The `date` column is stored as a string, so we first convert it to a proper datetime, then filter to 2019:
+
+```{python}
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df_2019 = df[df['date'].dt.year == 2019]
+df_2019.head()
+```
+
+Each row represents a single sentence. The `instance_id` orders sentences as they occurred; `speechnumber` numbers each speech within a sitting; and `paragraphnumber` and `sentencenumber` locate the sentence within the speech. The `policyarea` column carries a Comparative Agendas Project topic code that we will use in later weeks.
+
+### Visualising speaker activity
+
+Before any sophisticated analysis, it pays to look at the structure of the corpus. A natural first question is who spoke most. We count sentences by speaker and inspect the most prolific:
+
+```{python}
+speaker_counts = df_2019.groupby('speaker').size()
+speaker_counts.sort_values(ascending=False).head(10)
+```
+
+`matplotlib` is the standard library for creating static, animated, and interactive visualisations in Python. We can produce a quick bar chart of the twenty most prolific speakers:
+
+```{python}
+import matplotlib.pyplot as plt
+
+top_20_speakers = speaker_counts.nlargest(20)
+
+top_20_speakers.plot(kind='bar', figsize=(15, 7))
+plt.title('Top 20 Most Prolific Speakers in 2019')
+plt.xlabel('Speaker')
+plt.ylabel('Number of Sentences')
+plt.tight_layout()
+plt.show()
+```
+
+This is informative but visually crowded. We can make the chart easier to read by flipping the axes (so speaker names appear horizontally), and we can encode an additional dimension --- party membership --- via colour. First, build a dataframe with the speaker, party, and sentence count:
+
+```{python}
+speaker_counts = df_2019.groupby(['speaker', 'party']).size()
+top_20_speakers_df = speaker_counts.nlargest(20).reset_index()
+top_20_speakers_df.columns = ['speaker', 'party', 'count']
+top_20_speakers_df
+```
+
+Then plot a horizontal bar chart with bars coloured by party:
+
+```{python}
+party_colors = {
+    'Fine Gael': 'blue',
+    'Fianna Fáil': 'green',
+    'Independent': 'grey',
+    'Labour Party': 'red',
+    'Solidarity - People Before Profit': 'purple',
+    'Independents 4 Change': 'orange',
+    'Sinn Féin': 'yellow',
+}
+
+colors = top_20_speakers_df['party'].map(party_colors)
+
+ax = top_20_speakers_df.plot(
+    kind='barh', x='speaker', y='count', color=colors, figsize=(15, 7),
+)
+plt.title('Top 20 Most Prolific Speakers in 2019')
+plt.xlabel('Number of Sentences')
+plt.ylabel('Speaker')
+plt.gca().invert_yaxis()
+
+handles = [
+    plt.Line2D([0], [0], marker='o', color='w', markerfacecolor=color, markersize=10)
+    for color in party_colors.values()
+]
+plt.legend(handles, party_colors.keys(), title='Party')
+plt.tight_layout()
+plt.show()
+```
+
+The [31st Government of Ireland](https://en.wikipedia.org/wiki/Government_of_the_32nd_D%C3%A1il#31st) was led by Fine Gael, supported by a handful of independents. The chart suggests that governing-party TDs and the Ceann Comhairle (chair) account for a large share of speaking time, which is consistent with expectations: government ministers must respond to questions and lead debate, while the chair must intervene to manage proceedings.
+
+### Reshaping to whole speeches
+
+Each row in the dataset is a single sentence. Many analyses are more naturally conducted at the level of whole speeches. We reshape by grouping on `date` and `speechnumber`, joining the constituent sentences into a single `speech_text` field:
+
+```{python}
+df = df_2019.sort_values(by=['instance_id'])
+df['speech_text'] = df.groupby(['date', 'speechnumber'])['text'].transform(' '.join)
+
+df_speeches = df.drop_duplicates(subset=['date', 'speechnumber'])
+df_speeches = df_speeches.reset_index(drop=True)
+df_speeches = df_speeches.drop(
+    ['instance_id', 'text', 'paragraphnumber', 'sentencenumber'], axis=1,
+)
+df_speeches
+```
+
+The 2019 corpus now consists of approximately 44,000 individual speeches. Let's look at one specific example:
+
+```{python}
+print(df_speeches.iloc[23987])
+print("\n---\n")
+print(df_speeches.iloc[23987]['speech_text'])
+```
+
+### Extracting keywords with KeyBERT
+
+`keybert` is a minimal keyword extraction package that uses sentence embeddings (covered in detail next week) to identify the words in a document most semantically similar to the document as a whole. We extract the top keywords from the speech at index 23987:
+
+```{python}
+from keybert import KeyBERT
+
+doc = df_speeches.iloc[23987]['speech_text']
+kw_model = KeyBERT()
+keywords = kw_model.extract_keywords(doc)
+keywords
+```
+
+Sometimes specific phrases are more indicative of a document's contents than isolated words. If we look at the single-word keywords for a document about climate change, "global" and "warming" might both appear separately. The collocation "global warming" is, however, more informative. These multi-word sequences are called n-grams (bigrams, trigrams, and so on). We can ask KeyBERT for bigram phrases by setting `keyphrase_ngram_range`:
+
+```{python}
+kw_model.extract_keywords(doc, keyphrase_ngram_range=(1, 2))
+```
+
+KeyBERT can also highlight the identified keywords inline within the source text, which is useful for inspecting matches in context:
+
+```{python}
+kw_model.extract_keywords(doc, keyphrase_ngram_range=(1, 2), highlight=True);
+```
+
+### Topic modelling with BERTopic
+
+`bertopic` is a Python package that combines sentence embeddings with c-TF-IDF to produce dense clusters of documents and human-readable topic representations. We fit a basic topic model on the full set of 2019 speeches. This is a substantial computation --- expect a few minutes on a modern laptop:
+
+```{python}
+from bertopic import BERTopic
+
+topic_model = BERTopic()
+topics, probs = topic_model.fit_transform(df_speeches['speech_text'])
+```
+
+We inspect the most frequent topics. Topic `-1` is a catch-all for outlier documents that did not cluster cleanly and should generally be ignored:
+
+```{python}
+topic_model.get_topic_info().head(10)
+```
+
+Each topic has an associated set of representative words. Looking at topic 0 in more detail:
+
+```{python}
+topic_model.get_topic(0)
+```
+
+The values to the right of each word are c-TF-IDF scores: a measure of how distinctive the word is to this topic relative to all others. We can also ask which topic a particular document was assigned to. Returning to the speech at index 23987:
+
+```{python}
+topic_model.get_document_info(df_speeches['speech_text']).iloc[23987]
+```
+
+BERTopic also lets us query the topic space by free text. To find the topic most semantically relevant to "housing":
+
+```{python}
+similar_topics, similarity = topic_model.find_topics("housing", top_n=5)
+topic_model.get_topic_info(similar_topics[0])
+```
+
+Finally, we can visualise the topic space as an interactive scatter plot, in which similar topics are placed close to one another:
+
+```{python}
+topic_model.visualize_topics()
+```
+
+The largest topic clusters typically correspond to substantive policy areas that drove parliamentary debate over the year. Hovering over points in the visualisation lets you see the representative words for each topic; overlapping clusters often share thematic overlap (e.g. health and social welfare, or housing and planning).
+
+::: {.callout-note}
+KeyBERT and BERTopic both rely on a representation called *embeddings*. We turn to embeddings in detail next week.
+:::
 
 ## Readings
 

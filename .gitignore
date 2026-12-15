@@ -2,3 +2,18 @@
 /.quarto/
 blog*
 *.code-workspace
+
+# Course labs: local data, downloads and training output
+**/.quarto/
+**/.jupyter_cache/
+llms-for-social-scientists/data
+llms-for-social-scientists/weeks/policy-classifier/
+llms-for-social-scientists/weeks/emotion_adapter_output/
+llms-for-social-scientists/weeks/*_files/
+llms-for-social-scientists/weeks/emissions.csv
+llms-for-social-scientists/weeks/sample_image_0.jpg
+llms-for-social-scientists/weeks/sample_video.mp4
+llms-for-social-scientists/weeks/speech.flac
+
+# Figures made only for the PDF build; web pages do not use them
+docs/llms-for-social-scientists/**/figure-pdf/

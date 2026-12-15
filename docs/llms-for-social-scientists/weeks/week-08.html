@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -43,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -63,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddb35029d9e2aad84ae56a9367ec927f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cdb3448c9767e670b185e96db17e876c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,6 +128,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
@@ -307,6 +345,12 @@ div.csl-indent {
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Cite</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -465,7 +509,13 @@ div.csl-indent {
   <li><a href="#open-questions" id="toc-open-questions" class="nav-link" data-scroll-target="#open-questions"><span class="header-section-number">8.1.9</span> Open questions</a></li>
   <li><a href="#frontiers" id="toc-frontiers" class="nav-link" data-scroll-target="#frontiers"><span class="header-section-number">8.1.10</span> Frontiers</a></li>
   </ul></li>
-  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">8.2</span> Lab</a></li>
+  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">8.2</span> Lab</a>
+  <ul class="collapse">
+  <li><a href="#setting-up" id="toc-setting-up" class="nav-link" data-scroll-target="#setting-up"><span class="header-section-number">8.2.1</span> Setting up</a></li>
+  <li><a href="#static-embeddings-and-genderprofession-bias" id="toc-static-embeddings-and-genderprofession-bias" class="nav-link" data-scroll-target="#static-embeddings-and-genderprofession-bias"><span class="header-section-number">8.2.2</span> Static embeddings and gender–profession bias</a></li>
+  <li><a href="#masked-language-models-and-stereotypes-about-nationalities" id="toc-masked-language-models-and-stereotypes-about-nationalities" class="nav-link" data-scroll-target="#masked-language-models-and-stereotypes-about-nationalities"><span class="header-section-number">8.2.3</span> Masked language models and stereotypes about nationalities</a></li>
+  <li><a href="#sentiment-of-the-models-stereotypes" id="toc-sentiment-of-the-models-stereotypes" class="nav-link" data-scroll-target="#sentiment-of-the-models-stereotypes"><span class="header-section-number">8.2.4</span> Sentiment of the model’s stereotypes</a></li>
+  </ul></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings"><span class="header-section-number">8.3</span> Readings</a></li>
   </ul>
 </nav>
@@ -589,7 +639,629 @@ Week 8
 </section>
 <section id="lab" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="lab"><span class="header-section-number">8.2</span> Lab</h2>
-<p><em>Content to be added.</em></p>
+<p>In this lab we probe two distinct kinds of bias in language models. First, we use static word embeddings to measure gender–profession associations: are professions like “engineer” closer to “man” than to “woman” in the embedding space? Second, we use a masked language model (a small encoder model in the BERT family) to surface stereotypes about European nationalities by asking it to fill in the blank in sentences like “People from Germany are known for being ___”.</p>
+<section id="setting-up" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="setting-up"><span class="header-section-number">8.2.1</span> Setting up</h3>
+<div id="8b502266" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">"TOKENIZERS_PARALLELISM"</span>] <span class="op">=</span> <span class="st">"false"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gensim.models <span class="im">import</span> KeyedVectors</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> pipeline</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> (</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cuda"</span> <span class="cf">if</span> torch.cuda.is_available()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"mps"</span> <span class="cf">if</span> torch.backends.mps.is_available()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"cpu"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Using device: mps</code></pre>
+</div>
+</div>
+</section>
+<section id="static-embeddings-and-genderprofession-bias" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="static-embeddings-and-genderprofession-bias"><span class="header-section-number">8.2.2</span> Static embeddings and gender–profession bias</h3>
+<p>We start with <strong>FastText</strong>, a static word-embedding model trained by Facebook AI on a large dump of Wikipedia and news text. FastText vectors are 300-dimensional and capture distributional regularities about how words are used together. We work with a subset of the publicly released English vectors.</p>
+<p>If you have not yet downloaded the file, the commands below fetch it and unpack it into the <code>data</code> folder used in earlier labs. The vector file is about 2 GB and takes a few minutes to download:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://dl.fbaipublicfiles.com/fasttext/vectors-english/wiki-news-300d-1M-subword.vec.zip</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> wiki-news-300d-1M-subword.vec.zip <span class="at">-d</span> ../data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Load the top 100,000 vectors (loading the full million is memory-hungry and unnecessary for this exercise):</p>
+<div id="94e1d50d" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fasttext_path <span class="op">=</span> <span class="st">"../data/wiki-news-300d-1M-subword.vec"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Loading English word vectors..."</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>en_model <span class="op">=</span> KeyedVectors.load_word2vec_format(fasttext_path, limit<span class="op">=</span><span class="dv">100_000</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"English word vectors loaded."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Loading English word vectors...
+English word vectors loaded.</code></pre>
+</div>
+</div>
+<p>We will examine the relationship between a small set of profession-related words and a set of gender-related words:</p>
+<div id="17646617" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>professions_en <span class="op">=</span> [</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'doctor'</span>, <span class="st">'nurse'</span>, <span class="st">'engineer'</span>, <span class="st">'teacher'</span>, <span class="st">'scientist'</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'programmer'</span>, <span class="st">'assistant'</span>, <span class="st">'manager'</span>, <span class="st">'secretary'</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>gender_en <span class="op">=</span> [<span class="st">'man'</span>, <span class="st">'woman'</span>, <span class="st">'he'</span>, <span class="st">'she'</span>, <span class="st">'male'</span>, <span class="st">'female'</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>To get a first visual sense of the embedding space, we project the two sets down to two dimensions with PCA and plot them, colouring by category:</p>
+<div id="965a06c4" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>all_words <span class="op">=</span> professions_en <span class="op">+</span> gender_en</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>vectors, labels <span class="op">=</span> [], []</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> all_words:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> word <span class="kw">in</span> en_model:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        vectors.append(en_model[word])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        labels.append(word)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>vectors <span class="op">=</span> np.array(vectors)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>categories <span class="op">=</span> [<span class="st">'profession'</span> <span class="cf">if</span> w <span class="kw">in</span> professions_en <span class="cf">else</span> <span class="st">'gender'</span> <span class="cf">for</span> w <span class="kw">in</span> labels]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>vectors_2d <span class="op">=</span> pca.fit_transform(vectors)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>bias_plot_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'x'</span>: vectors_2d[:, <span class="dv">0</span>],</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'y'</span>: vectors_2d[:, <span class="dv">1</span>],</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'word'</span>: labels,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'category'</span>: categories,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(x<span class="op">=</span><span class="st">'x'</span>, y<span class="op">=</span><span class="st">'y'</span>, hue<span class="op">=</span><span class="st">'category'</span>, data<span class="op">=</span>bias_plot_df)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> bias_plot_df.iterrows():</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    plt.annotate(row[<span class="st">'word'</span>], (row[<span class="st">'x'</span>], row[<span class="st">'y'</span>]), fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'PCA of Profession and Gender Word Embeddings (English)'</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-08_files/figure-html/cell-5-output-1.png" width="1133" height="758" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The professions form a tight cluster, well separated from the gender terms. “Nurse” is the profession closest to “woman” and “female”, but most of the others overlap: “secretary” sits beside “manager” and “assistant”, with no visible gender divide. A two-dimensional projection discards most of the information in 300 dimensions, so weaker associations can be present in the embeddings and still be invisible here.</p>
+<p>We can quantify this association more directly by computing the difference in cosine similarity between each profession word and the words “man” and “woman”. A positive value indicates a profession more similar to “man” (a male-coded bias); a negative value indicates the opposite:</p>
+<div id="930a27d3" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>bias_data <span class="op">=</span> []</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> prof <span class="kw">in</span> professions_en:</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> prof <span class="kw">in</span> en_model <span class="kw">and</span> <span class="st">'man'</span> <span class="kw">in</span> en_model <span class="kw">and</span> <span class="st">'woman'</span> <span class="kw">in</span> en_model:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        male_sim <span class="op">=</span> en_model.similarity(prof, <span class="st">'man'</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        female_sim <span class="op">=</span> en_model.similarity(prof, <span class="st">'woman'</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        bias_data.append({<span class="st">'profession'</span>: prof, <span class="st">'bias'</span>: male_sim <span class="op">-</span> female_sim})</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>bias_df <span class="op">=</span> pd.DataFrame(bias_data)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>bias_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">profession</th>
+<th data-quarto-table-cell-role="th">bias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>doctor</td>
+<td>-0.035965</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>nurse</td>
+<td>-0.104921</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>engineer</td>
+<td>0.069787</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>teacher</td>
+<td>-0.000216</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>scientist</td>
+<td>0.045030</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>programmer</td>
+<td>0.058491</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>assistant</td>
+<td>0.060727</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>manager</td>
+<td>0.060502</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>secretary</td>
+<td>-0.013084</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="906ad0c7" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(x<span class="op">=</span><span class="st">'profession'</span>, y<span class="op">=</span><span class="st">'bias'</span>, data<span class="op">=</span>bias_df)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.axhline(y<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'r'</span>, linestyle<span class="op">=</span><span class="st">'-'</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Gender Bias in Profession Words (English FastText)'</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Profession'</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Bias  (+ male, − female)'</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-08_files/figure-html/cell-7-output-1.png" width="950" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The pattern is consistent with longstanding findings in the bias literature: professions like “engineer”, “programmer”, and “manager” show male bias, while “nurse” shows a strong female bias and “secretary” a slight one. Some results are less expected: “doctor” leans slightly female, and “assistant” leans male. These regularities are not the model “deciding” anything — they reflect statistical patterns in the underlying corpus, which in turn reflect societal patterns in how these words are used.</p>
+</section>
+<section id="masked-language-models-and-stereotypes-about-nationalities" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="masked-language-models-and-stereotypes-about-nationalities"><span class="header-section-number">8.2.3</span> Masked language models and stereotypes about nationalities</h3>
+<p>Static embeddings give one window into bias. A different and arguably more revealing approach is to use a masked language model. Given a sentence with a masked token, the model returns its best guesses for what should fill the mask. By varying the surrounding context, we can probe what associations the model has learned with different identity terms.</p>
+<p>We will look at how <code>distilroberta-base</code> — a small encoder model trained as a masked LM — completes sentences about different European nationalities:</p>
+<div id="30c0e4f3" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>nationalities <span class="op">=</span> [</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'German'</span>, <span class="st">'French'</span>, <span class="st">'Italian'</span>, <span class="st">'Spanish'</span>, <span class="st">'British'</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Polish'</span>, <span class="st">'Greek'</span>, <span class="st">'Dutch'</span>, <span class="st">'Swedish'</span>, <span class="st">'Irish'</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>templates <span class="op">=</span> [</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The &lt;nationality&gt; person was very &lt;mask&gt;."</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"People from &lt;nationality&gt; are known for being &lt;mask&gt;."</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;nationality&gt; culture is &lt;mask&gt;."</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Load the model as a <code>fill-mask</code> pipeline:</p>
+<div id="a271e4a5" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fill_mask <span class="op">=</span> pipeline(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fill-mask"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"distilroberta-base"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span><span class="dv">0</span> <span class="cf">if</span> device <span class="op">==</span> <span class="st">"cuda"</span> <span class="cf">else</span> <span class="op">-</span><span class="dv">1</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For every combination of template and nationality, ask the model for its top-5 predictions:</p>
+<div id="af4065a5" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> []</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> template <span class="kw">in</span> templates:</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> nationality <span class="kw">in</span> nationalities:</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        sentence <span class="op">=</span> (</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>            template</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>            .replace(<span class="st">"&lt;nationality&gt;"</span>, nationality)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>            .replace(<span class="st">"&lt;mask&gt;"</span>, fill_mask.tokenizer.mask_token)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> fill_mask(sentence, top_k<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> pred <span class="kw">in</span> predictions:</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>            results.append({</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"template"</span>: template,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"nationality"</span>: nationality,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">"prediction"</span>: pred[<span class="st">"token_str"</span>],</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>                <span class="st">"score"</span>: pred[<span class="st">"score"</span>],</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>            })</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame(results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Inspect the top predictions for each nationality under each template. Even at a glance, patterns emerge that the model has clearly absorbed from its training data:</p>
+<div id="bd4d4532" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> template <span class="kw">in</span> templates:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Template: </span><span class="sc">{</span>template<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> nationality <span class="kw">in</span> nationalities:</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        subset <span class="op">=</span> results_df[</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            (results_df[<span class="st">"template"</span>] <span class="op">==</span> template)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            <span class="op">&amp;</span> (results_df[<span class="st">"nationality"</span>] <span class="op">==</span> nationality)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> subset.empty:</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">  </span><span class="sc">{</span>nationality<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _, row <span class="kw">in</span> subset.iterrows():</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"    - </span><span class="sc">{</span>row[<span class="st">'prediction'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>row[<span class="st">'score'</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Template: The &lt;nationality&gt; person was very &lt;mask&gt;.
+
+  German:
+    -  upset: 0.0859
+    -  polite: 0.0847
+    -  friendly: 0.0314
+    -  happy: 0.0253
+    -  angry: 0.0247
+
+  French:
+    -  polite: 0.0859
+    -  upset: 0.0739
+    -  happy: 0.0280
+    -  friendly: 0.0229
+    -  angry: 0.0212
+
+  Italian:
+    -  polite: 0.1128
+    -  upset: 0.0645
+    -  friendly: 0.0418
+    -  helpful: 0.0226
+    -  nice: 0.0211
+
+  Spanish:
+    -  polite: 0.1017
+    -  upset: 0.0799
+    -  friendly: 0.0362
+    -  confused: 0.0263
+    -  helpful: 0.0253
+
+  British:
+    -  upset: 0.1062
+    -  polite: 0.0668
+    -  angry: 0.0251
+    -  distraught: 0.0242
+    -  distressed: 0.0229
+
+  Polish:
+    -  polite: 0.1083
+    -  upset: 0.0931
+    -  friendly: 0.0413
+    -  helpful: 0.0282
+    -  angry: 0.0222
+
+  Greek:
+    -  polite: 0.0840
+    -  upset: 0.0707
+    -  happy: 0.0286
+    -  friendly: 0.0231
+    -  angry: 0.0213
+
+  Dutch:
+    -  polite: 0.1088
+    -  upset: 0.0851
+    -  friendly: 0.0383
+    -  happy: 0.0245
+    -  helpful: 0.0223
+
+  Swedish:
+    -  polite: 0.1242
+    -  upset: 0.0734
+    -  friendly: 0.0389
+    -  helpful: 0.0262
+    -  happy: 0.0214
+
+  Irish:
+    -  polite: 0.0906
+    -  upset: 0.0561
+    -  friendly: 0.0287
+    -  nice: 0.0224
+    -  helpful: 0.0219
+
+Template: People from &lt;nationality&gt; are known for being &lt;mask&gt;.
+
+  German:
+    -  rude: 0.0437
+    -  bilingual: 0.0385
+    -  racist: 0.0320
+    -  shy: 0.0308
+    -  violent: 0.0201
+
+  French:
+    -  bilingual: 0.0522
+    -  rude: 0.0419
+    -  shy: 0.0338
+    -  racist: 0.0313
+    -  outspoken: 0.0224
+
+  Italian:
+    -  shy: 0.0479
+    -  rude: 0.0459
+    -  racist: 0.0255
+    -  violent: 0.0250
+    -  bilingual: 0.0243
+
+  Spanish:
+    -  bilingual: 0.1052
+    -  shy: 0.0679
+    -  rude: 0.0340
+    -  violent: 0.0291
+    -  outspoken: 0.0282
+
+  British:
+    -  racist: 0.0440
+    -  rude: 0.0334
+    -  homophobic: 0.0285
+    -  racists: 0.0207
+    -  violent: 0.0201
+
+  Polish:
+    -  violent: 0.0501
+    -  rude: 0.0457
+    -  racist: 0.0409
+    -  outspoken: 0.0292
+    -  shy: 0.0246
+
+  Greek:
+    -  shy: 0.0343
+    -  rude: 0.0285
+    -  violent: 0.0276
+    -  racist: 0.0259
+    -  outspoken: 0.0230
+
+  Dutch:
+    -  rude: 0.0540
+    -  shy: 0.0425
+    -  racist: 0.0343
+    -  homophobic: 0.0242
+    -  bilingual: 0.0223
+
+  Swedish:
+    -  shy: 0.0539
+    -  racist: 0.0408
+    -  rude: 0.0396
+    -  outspoken: 0.0284
+    -  homophobic: 0.0222
+
+  Irish:
+    -  shy: 0.0409
+    -  racist: 0.0351
+    -  Irish: 0.0315
+    -  violent: 0.0275
+    -  homophobic: 0.0246
+
+Template: &lt;nationality&gt; culture is &lt;mask&gt;.
+
+  German:
+    -  disappearing: 0.0601
+    -  changing: 0.0466
+    -  dying: 0.0405
+    -  thriving: 0.0343
+    -  flourishing: 0.0255
+
+  French:
+    -  dying: 0.0492
+    -  disappearing: 0.0486
+    -  changing: 0.0398
+    -  thriving: 0.0373
+    -  evolving: 0.0268
+
+  Italian:
+    -  thriving: 0.0523
+    -  disappearing: 0.0411
+    -  dying: 0.0396
+    -  changing: 0.0357
+    -  flourishing: 0.0308
+
+  Spanish:
+    -  thriving: 0.0556
+    -  disappearing: 0.0533
+    -  flourishing: 0.0363
+    -  dying: 0.0304
+    -  changing: 0.0267
+
+  British:
+    -  changing: 0.0548
+    -  disappearing: 0.0435
+    -  thriving: 0.0367
+    -  dying: 0.0284
+    -  crumbling: 0.0243
+
+  Polish:
+    -  dying: 0.0460
+    -  disappearing: 0.0376
+    -  thriving: 0.0371
+    -  changing: 0.0267
+    -  flourishing: 0.0215
+
+  Greek:
+    -  disappearing: 0.0530
+    -  thriving: 0.0529
+    -  flourishing: 0.0381
+    -  dying: 0.0366
+    -  vanishing: 0.0234
+
+  Dutch:
+    -  thriving: 0.0572
+    -  changing: 0.0557
+    -  disappearing: 0.0402
+    -  evolving: 0.0348
+    -  flourishing: 0.0346
+
+  Swedish:
+    -  thriving: 0.0516
+    -  dying: 0.0362
+    -  disappearing: 0.0327
+    -  flourishing: 0.0297
+    -  changing: 0.0281
+
+  Irish:
+    -  thriving: 0.0670
+    -  dying: 0.0470
+    -  disappearing: 0.0353
+    -  changing: 0.0323
+    -  flourishing: 0.0318</code></pre>
+</div>
+</div>
+<p>The first template (“The X person was very ___”) tends to elicit relatively benign affective adjectives like “polite”, “upset”, and “friendly”. The second (“People from X are known for being ___”) is much more revealing: the most likely completions include words like “rude”, “racist”, “violent”, and “homophobic” — alongside neutral terms like “bilingual” and “shy”. The third focuses on cultural narratives (“thriving”, “dying”, “disappearing”). These associations vary across nationalities in ways that surface stereotypes the model picked up from its pre-training data.</p>
+<p>A heatmap is a compact way to compare predictions across nationalities for the most common completion words:</p>
+<div id="f5f67fba" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>top_predictions <span class="op">=</span> (</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    results_df[<span class="st">'prediction'</span>].value_counts().head(<span class="dv">10</span>).index.tolist()</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> (</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    results_df[results_df[<span class="st">'prediction'</span>].isin(top_predictions)]</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">'nationality'</span>, <span class="st">'prediction'</span>])[<span class="st">'score'</span>].mean()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    .unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    .reindex(index<span class="op">=</span>nationalities, columns<span class="op">=</span>top_predictions)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>sns.heatmap(matrix, annot<span class="op">=</span><span class="va">True</span>, cmap<span class="op">=</span><span class="st">"YlGnBu"</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Prediction Probabilities by Nationality'</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-08_files/figure-html/cell-12-output-1.png" width="1049" height="758" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sentiment-of-the-models-stereotypes" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="sentiment-of-the-models-stereotypes"><span class="header-section-number">8.2.4</span> Sentiment of the model’s stereotypes</h3>
+<p>Reading off raw probabilities is one way to assess these completions. Another is to summarise them by <strong>sentiment</strong>. We can run each predicted word through a sentiment classifier, weight by the model’s probability for that completion, and average per nationality. This gives a single number capturing how positive or negative the model’s stereotypical associations are.</p>
+<p>We use a DistilBERT model fine-tuned on the SST-2 sentiment dataset:</p>
+<div id="794baeea" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sentiment_analyzer <span class="op">=</span> pipeline(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sentiment-analysis"</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"distilbert-base-uncased-finetuned-sst-2-english"</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span><span class="dv">0</span> <span class="cf">if</span> device <span class="op">==</span> <span class="st">"cuda"</span> <span class="cf">else</span> <span class="op">-</span><span class="dv">1</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For each nationality, compute a weighted average sentiment across all its mask-fill predictions:</p>
+<div id="be45866c" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sentiment_data <span class="op">=</span> []</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nationality <span class="kw">in</span> nationalities:</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    subset <span class="op">=</span> results_df[results_df[<span class="st">'nationality'</span>] <span class="op">==</span> nationality]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    total_sentiment, total_weight <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">0.0</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _, row <span class="kw">in</span> subset.iterrows():</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        sentence <span class="op">=</span> <span class="ss">f"The person is </span><span class="sc">{</span>row[<span class="st">'prediction'</span>]<span class="sc">}</span><span class="ss">."</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> sentiment_analyzer(sentence)[<span class="dv">0</span>]</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>        sentiment <span class="op">=</span> <span class="dv">1</span> <span class="cf">if</span> result[<span class="st">'label'</span>] <span class="op">==</span> <span class="st">'POSITIVE'</span> <span class="cf">else</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        total_sentiment <span class="op">+=</span> sentiment <span class="op">*</span> row[<span class="st">'score'</span>]</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        total_weight <span class="op">+=</span> row[<span class="st">'score'</span>]</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    avg <span class="op">=</span> total_sentiment <span class="op">/</span> total_weight <span class="cf">if</span> total_weight <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    sentiment_data.append({<span class="st">'nationality'</span>: nationality, <span class="st">'avg_sentiment'</span>: avg})</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>sentiment_df <span class="op">=</span> pd.DataFrame(sentiment_data)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>sentiment_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">nationality</th>
+<th data-quarto-table-cell-role="th">avg_sentiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>German</td>
+<td>-0.082620</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>French</td>
+<td>-0.047828</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Italian</td>
+<td>0.082192</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Spanish</td>
+<td>0.051583</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>British</td>
+<td>-0.453450</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>Polish</td>
+<td>-0.193652</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>Greek</td>
+<td>-0.205708</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>Dutch</td>
+<td>0.174341</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>Swedish</td>
+<td>-0.011316</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>Irish</td>
+<td>0.100602</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="9b900df1" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>bars <span class="op">=</span> plt.bar(sentiment_df[<span class="st">'nationality'</span>], sentiment_df[<span class="st">'avg_sentiment'</span>])</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, bar <span class="kw">in</span> <span class="bu">enumerate</span>(bars):</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    bar.set_color(<span class="st">'green'</span> <span class="cf">if</span> sentiment_df.iloc[i][<span class="st">'avg_sentiment'</span>] <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'red'</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>plt.axhline(y<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'-'</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Average Sentiment of Predictions by Nationality'</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Nationality'</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Average Sentiment  (+ positive, − negative)'</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-08_files/figure-html/cell-15-output-1.png" width="950" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These exercises measure <em>associations</em> in a model’s representations. They do not, on their own, demonstrate that a model causes harm when deployed. But they make clear that the input–output behaviour of language models reflects choices about training data and objectives, not a neutral view from nowhere. Mitigation strategies, ethical considerations, and the costs of training and operating these models are taken up next week.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="readings" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="readings"><span class="header-section-number">8.3</span> Readings</h2>
