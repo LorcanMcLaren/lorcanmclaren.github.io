@@ -6,8 +6,6 @@ paper-status: "In development, version 0.1"
 abstract: "An online textbook on using large language models in social science research, covering text-as-data, embeddings, transformers, validation, bias, interpretability and methods beyond text, with hands-on labs in Python."
 hide-abstract: true
 readlink: "/llms-for-social-scientists/"
-pdflink: "/llms-for-social-scientists/LLMs-for-Social-Scientists.pdf"
-doilink: "https://doi.org/10.5281/zenodo.25244885"
 format:
   html:
     page-layout: article
