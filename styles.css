@@ -618,6 +618,7 @@ body.nav-fixed {
   padding: 0.1rem 0.15rem !important;
   margin-left: 0.9rem;
   color: inherit !important;
+  white-space: nowrap;
 }
 
 .navbar-nav .nav-link .menu-text {

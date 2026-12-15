@@ -124,9 +124,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-abstract','listing-coauthors','listing-wplink','listing-slideslink','listing-videolink','listing-applink','listing-docslink','listing-packagelink','listing-codelink','listing-image','listing-note',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-abstract','listing-coauthors','listing-paper-status','listing-readlink','listing-pdflink','listing-doilink','listing-wplink','listing-slideslink','listing-videolink','listing-applink','listing-docslink','listing-packagelink','listing-codelink','listing-image','listing-note',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-title","listing-date","listing-date-format","listing-abstract","listing-hide-abstract","listing-packagelink","listing-docslink","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-applink"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-title","listing-date","listing-date-format","listing-abstract","listing-hide-abstract","listing-packagelink","listing-docslink","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-applink","listing-paper-status","listing-readlink","listing-pdflink","listing-doilink"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -383,7 +383,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./#projects"> 
-<span class="menu-text">Projects</span></a>
+<span class="menu-text">Software &amp; Resources</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./teaching.html"> 
@@ -534,8 +534,25 @@ window.Quarto = {
 </section>
 </section>
 <section id="projects" class="level2">
-<h2 class="anchored" data-anchor-id="projects">Projects</h2>
+<h2 class="anchored" data-anchor-id="projects">Software &amp; Resources</h2>
 <div id="listing-projects" class="quarto-listing quarto-listing-container-custom">
+
+    <div class="list grid" style="column-gap: 5px;">
+        <div class="g-col-12">
+        <b><a href="./projects/llms-for-social-scientists.html">LLMs for Social Scientists</a></b><br>
+        
+    <span class="paper-status">[In development, version 0.1]</span><br>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectsllmsforsocialscientistsqmd" role="button" aria-expanded="false">Abstract</a><a href="./llms-for-social-scientists/">Read Online</a><a href="./llms-for-social-scientists/LLMs-for-Social-Scientists.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25244885">DOI</a></span>
+    
+    <div class="collapse abstract-content" id="abstract-projectsllmsforsocialscientistsqmd">
+        <div class="abstract-text"><p>An online textbook on using large language models in social science research, covering text-as-data, embeddings, transformers, validation, bias, interpretability and methods beyond text, with hands-on labs in Python.</p></div>
+    </div>
+    
+    </div>
+    
+    <br>
+
+    </div>
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
