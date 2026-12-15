@@ -1,5 +1,7 @@
-# Edition details used on the citation page. Update these with each release.
-# Each version published on Zenodo has its own DOI, so the doi changes with the version.
+# Edition details used on the citation page. Update version, year and doi with each release.
 version: "0.1"
 year: "2026"
+# DOI for this version only
 doi: "10.5281/zenodo.25244886"
+# DOI for all versions; always leads to the latest one (used in the citation)
+doi-all: "10.5281/zenodo.25244885"
