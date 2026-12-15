@@ -1,3 +1,15 @@
+---
+format:
+  html:
+    include-in-header:
+      - text: |
+          <!-- Citation details for Google Scholar and reference managers -->
+          <meta name="citation_title" content="LLMs for Social Scientists">
+          <meta name="citation_author" content="McLaren, Lorcan">
+          <meta name="citation_publication_date" content="{{< var date >}}">
+          <meta name="citation_doi" content="{{< var doi-all >}}">
+---
+
 # Welcome {.unnumbered}
 
 This is the course website for **POL42560 AI and Large Language Models**, taught at University College Dublin in the Spring Trimester 2026.
