@@ -87,7 +87,420 @@ The convenience and scalability of LLMs for text classification does not ensure 
 
 ## Lab
 
-*Content to be added.*
+In this lab we move beyond default generation settings to control LLM outputs through hyperparameters and prompt engineering. We experiment with temperature, top-p, and repetition penalty; explore persona, chain-of-thought, and few-shot prompting; and finish with a research application: structured ideological classification of parliamentary speeches.
+
+### Setting up the model
+
+We reuse the gated `gemma-3-1b-it` model from Week 6. As before, you need to have accepted the licence on Hugging Face and authenticated locally with `huggingface-cli login`:
+
+```{python}
+import json
+import re
+import numpy as np
+import pandas as pd
+import torch
+import matplotlib.pyplot as plt
+from transformers import pipeline
+
+device = (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+print(f"Using device: {device}")
+
+pipe = pipeline(
+    "text-generation",
+    model="google/gemma-3-1b-it",
+    model_kwargs={"torch_dtype": torch.bfloat16},
+    device=device,
+)
+```
+
+We define a single text-generation helper that accepts keyword arguments for the hyperparameters we want to vary. We will pass different combinations of `temperature`, `top_p`, and `repetition_penalty` later in the lab:
+
+```{python}
+def generate_text(prompt, **kwargs):
+    """Generate text using the pipeline with optional parameter overrides."""
+    messages = [{"role": "user", "content": prompt}]
+    gen_kwargs = {
+        "max_new_tokens": 512,
+        "do_sample": True,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.1,
+    }
+    gen_kwargs.update(kwargs)
+    outputs = pipe(messages, **gen_kwargs)
+    return outputs[0]["generated_text"][-1]["content"].strip()
+```
+
+A quick sanity check:
+
+```{python}
+prompt = "What are the main political institutions in Ireland?"
+print(generate_text(prompt))
+```
+
+### Hyperparameters that shape generation
+
+Three hyperparameters most directly control the model's output:
+
+- **Temperature** rescales the model's probability distribution over the next token. Low values (e.g. 0.1) make the model more confident and deterministic --- it almost always picks the highest-probability token. High values (e.g. 1.0) flatten the distribution, allowing rarer tokens to be chosen and producing more varied or surprising output.
+- **Top-p (nucleus) sampling** restricts the model to the smallest set of tokens whose cumulative probability exceeds `p`. Lower `p` is more conservative; higher `p` is more permissive.
+- **Repetition penalty** penalises tokens already present in the generated text, discouraging the model from looping on the same phrase.
+
+We define a small helper to sweep one hyperparameter while holding the others fixed:
+
+```{python}
+def compare_temperatures(prompt, temperatures=(0.1, 0.5, 1.0)):
+    results = {}
+    for temp in temperatures:
+        results[temp] = generate_text(
+            prompt, max_new_tokens=200, temperature=temp,
+            top_p=0.9, repetition_penalty=1.1,
+        )
+    return results
+```
+
+First on a creative prompt where we might want some variation:
+
+```{python}
+creative_prompt = "Write a short poem about climate policy."
+for temp, result in compare_temperatures(creative_prompt).items():
+    print(f"\nTemperature: {temp}")
+    print("=" * 50)
+    print(result)
+    print("=" * 50)
+```
+
+Higher temperatures produce more diverse word choice, while at temperature 0.1 the model generates essentially the same poem each time. Now on a factual prompt where we likely prefer determinism:
+
+```{python}
+factual_prompt = (
+    "List the main political parties in Ireland and their general political orientations."
+)
+for temp, result in compare_temperatures(factual_prompt).items():
+    print(f"\nTemperature: {temp}")
+    print("=" * 50)
+    print(result)
+    print("=" * 50)
+```
+
+At higher temperatures, factual answers can become unreliable --- the model is more likely to invent details. A common rule of thumb in research applications is to use a low temperature (≤ 0.2) for any task where you want consistent, factual output.
+
+The same pattern applies to top-p:
+
+```{python}
+def compare_top_p(prompt, top_p_values=(0.5, 0.9, 1.0)):
+    results = {}
+    for top_p in top_p_values:
+        results[top_p] = generate_text(
+            prompt, max_new_tokens=200, temperature=0.7,
+            top_p=top_p, repetition_penalty=1.1,
+        )
+    return results
+
+top_p_prompt = "Discuss the key challenges in implementing effective climate policy."
+for top_p, result in compare_top_p(top_p_prompt).items():
+    print(f"\nTop-p: {top_p}")
+    print("=" * 50)
+    print(result)
+    print("=" * 50)
+```
+
+And to repetition penalty:
+
+```{python}
+def compare_repetition_penalty(prompt, penalty_values=(1.0, 1.2, 1.5)):
+    results = {}
+    for penalty in penalty_values:
+        results[penalty] = generate_text(
+            prompt, max_new_tokens=200, temperature=0.7,
+            top_p=0.9, repetition_penalty=penalty,
+        )
+    return results
+
+repetition_prompt = "Explain the concept of deliberative democracy and its advantages."
+for penalty, result in compare_repetition_penalty(repetition_prompt).items():
+    print(f"\nRepetition Penalty: {penalty}")
+    print("=" * 50)
+    print(result)
+    print("=" * 50)
+```
+
+Low repetition penalties can yield outputs that loop on the same phrase; very high penalties can hurt fluency, since the model is forced to avoid words it might naturally repeat. Moderate values (around 1.1--1.2) are usually a good default.
+
+### Prompting techniques
+
+Prompt structure matters as much as hyperparameter tuning. We explore three widely used patterns.
+
+#### Persona prompting
+
+Asking the model to respond from a specific perspective often produces more focused and stylistically consistent output. This is useful for exploring how different stakeholders might frame an issue, or simply for producing responses that take a clear point of view rather than hedging:
+
+```{python}
+def persona_prompt(persona, question):
+    template = (
+        f"Respond to the following question from the perspective of {persona}.\n\n"
+        f"Question: {question}\n\nResponse:"
+    )
+    return generate_text(template, max_new_tokens=300)
+
+policy_question = "What should be the government's approach to addressing climate change?"
+
+personas = [
+    "an environmental scientist",
+    "a conservative politician",
+    "a progressive activist",
+    "an economist",
+]
+
+for persona in personas:
+    response = persona_prompt(persona, policy_question)
+    print(f"\nPerspective: {persona}")
+    print("-" * 80)
+    print(response)
+    print("-" * 80)
+```
+
+#### Chain-of-thought prompting
+
+For tasks that require multiple steps of reasoning, breaking the prompt down into an explicit sequence of steps often produces better answers. This is called *chain-of-thought* prompting:
+
+```{python}
+def chain_of_thought(scenario):
+    template = (
+        "I need you to analyze the following policy scenario step by step. "
+        "First, identify the key stakeholders. Second, analyze the potential "
+        "costs and benefits. Third, consider ethical implications. "
+        f"Finally, provide a recommendation.\n\nScenario: {scenario}\n\n"
+        "Step 1: Key stakeholders\n"
+    )
+    return generate_text(template, max_new_tokens=500, temperature=0.3)
+
+scenario = (
+    "A government is considering implementing a carbon tax of €30 per ton on all "
+    "industries, with the revenue being used for a mix of public transportation "
+    "infrastructure and direct rebates to low-income households. Industry groups "
+    "argue it will hurt competitiveness, while environmental groups say the price "
+    "is too low to be effective."
+)
+
+print(chain_of_thought(scenario))
+```
+
+#### Few-shot prompting
+
+Few-shot prompting gives the model worked examples of the desired input--output behaviour before posing the actual question. This is especially useful for tasks where you want a specific format or analytical style. We demonstrate framing analysis:
+
+```{python}
+def few_shot_analysis(statement):
+    template = f"""Analyze the following political statement to identify the primary framing used (economic, moral, security, etc.) and explain how this framing shapes the message.
+
+Statement: "We must secure our borders to protect our communities from dangerous criminals and terrorists."
+Analysis: This statement uses a security frame. By focusing on "dangerous criminals and terrorists," it positions immigration primarily as a threat rather than discussing economic or humanitarian aspects. This framing appeals to fear and positions strict border control as the solution to a security problem.
+
+Statement: "Tax cuts for corporations will create jobs and boost economic growth for all Americans."
+Analysis: This statement uses an economic frame. It presents tax policy through the lens of economic outcomes (jobs, growth) rather than fairness or equality. By emphasizing benefits "for all Americans," it frames corporate tax cuts as universally beneficial rather than primarily benefiting corporations themselves.
+
+Statement: {statement}
+Analysis:"""
+    return generate_text(template, max_new_tokens=300, temperature=0.4)
+
+statements = [
+    "Every child deserves quality education regardless of their zip code or parents' income.",
+    "Our nation can't afford this reckless spending bill that will burden future generations with crushing debt.",
+    "Climate action isn't just about saving polar bears, it's about creating millions of good-paying green jobs.",
+]
+
+for statement in statements:
+    response = few_shot_analysis(statement)
+    print(f"\nStatement: {statement}")
+    print("-" * 80)
+    print(response)
+    print("-" * 80)
+```
+
+### Application: structured ideological classification
+
+We pull all of this together with a small research application. We ask the model to classify political speeches on a left--right spectrum, returning structured output in JSON so that the responses can be parsed programmatically.
+
+A small JSON-extraction helper handles the (frequent) case where the model returns prose around its JSON:
+
+```{python}
+def extract_json_from_text(text):
+    """Extract a JSON object from the model output, tolerating surrounding text."""
+    json_pattern = r'\{[^\{\}]*((\{[^\{\}]*\})[^\{\}]*)*\}'
+    match = re.search(json_pattern, text)
+    if not match:
+        return None
+    try:
+        return json.loads(match.group(0))
+    except json.JSONDecodeError:
+        cleaned = re.sub(r',\s*}', '}', match.group(0))
+        try:
+            return json.loads(cleaned)
+        except json.JSONDecodeError:
+            return None
+```
+
+The classification prompt embeds a clear schema, definitions for each ideological label, and an instruction to respond only with JSON:
+
+```{python}
+def create_classification_prompt(speech_text):
+    return f"""You are an expert political scientist specializing in ideological analysis of political speech.
+
+Please analyze the following speech and classify it on a left-right political spectrum. Consider the following guidelines:
+
+- Far Left (1): Advocates for radical wealth redistribution, extensive government control of the economy, social equality, and dramatic social change.
+- Left (2): Supports significant government intervention in the economy, strong welfare programs, and progressive social policies.
+- Center-Left (3): Favors moderate government intervention in the economy, social welfare programs with some market elements, and progressive social values.
+- Center (4): Balances government intervention with market solutions, moderate social welfare, and moderate views on social issues.
+- Center-Right (5): Emphasizes free markets with limited regulation, relatively modest social welfare, and traditional values with some progressive elements.
+- Right (6): Advocates for free markets with minimal government intervention, limited social welfare, and traditional social values.
+- Far Right (7): Supports minimal government economic intervention, significant cuts to social programs, and strongly traditional or nationalist values.
+
+Respond with a JSON object containing these fields:
+- left_right_score: an integer from 1-7 representing the position on the spectrum
+- primary_ideology: the main political ideology detected
+- rationale: brief explanation for why this classification was chosen
+
+Speech to analyze: {speech_text}
+
+Respond ONLY with a JSON object.
+"""
+```
+
+Putting the prompt and the parser together, with a low temperature for stability:
+
+```{python}
+def classify_speech(speech_text):
+    prompt = create_classification_prompt(speech_text)
+    messages = [{"role": "user", "content": prompt}]
+    outputs = pipe(
+        messages, max_new_tokens=500, temperature=0.2, repetition_penalty=1.2,
+    )
+    result_text = outputs[0]["generated_text"][-1]["content"].strip()
+    return extract_json_from_text(result_text)
+```
+
+We first test on three synthetic speeches representing distinct ideological positions:
+
+```{python}
+sample_speeches = [
+    (
+        "We must fundamentally transform our economic system to ensure the wealthy pay "
+        "their fair share. The government should guarantee healthcare, housing, and "
+        "education as basic human rights. Corporations have exploited workers for too "
+        "long, and it's time for radical change to create a more equal society for all."
+    ),
+    (
+        "While we support a mixed economy, our focus should be on reducing government "
+        "spending and lowering taxes to boost economic growth. Traditional family values "
+        "must be preserved, but we recognize the need for reasonable healthcare access. "
+        "The free market, with appropriate regulation, remains the best way to create "
+        "prosperity."
+    ),
+    (
+        "Our nation needs balanced solutions that draw from both progressive and "
+        "conservative ideas. We support a competitive market economy with sensible "
+        "regulations and a moderate social safety net. Both economic growth and social "
+        "equity are important, and we should find pragmatic policies that achieve both."
+    ),
+]
+
+for i, speech in enumerate(sample_speeches, 1):
+    print(f"\nSample Speech {i}:")
+    print("-" * 80)
+    classification = classify_speech(speech)
+    if classification:
+        print(json.dumps(classification, indent=2))
+    else:
+        print("Failed to parse a classification.")
+```
+
+Now to real parliamentary data. We sample 100 speeches of moderate length from 2019 and run them through the classifier:
+
+```{python}
+df = pd.read_csv('../data/dail-speeches.csv', low_memory=False)
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df = df[df['date'].dt.year == 2019]
+
+df = df.sort_values(by=['instance_id'])
+df['speech_text'] = df.groupby(['date', 'speechnumber'])['text'].transform(' '.join)
+df_speeches = df.drop_duplicates(subset=['date', 'speechnumber']).reset_index(drop=True)
+df_speeches = df_speeches.drop(
+    ['instance_id', 'text', 'paragraphnumber', 'sentencenumber'], axis=1,
+)
+
+filtered_speeches = df_speeches[
+    (df_speeches['speech_text'].str.len() > 300) &
+    (df_speeches['speech_text'].str.len() < 1000)
+]
+
+sample_real_speeches = filtered_speeches.sample(n=100, random_state=42)
+print(f"Classifying {len(sample_real_speeches)} sampled speeches...")
+```
+
+```{python}
+real_results = []
+for _, row in sample_real_speeches.iterrows():
+    classification = classify_speech(row['speech_text'])
+    if classification:
+        result = classification.copy()
+        result.update({
+            "speaker": row["speaker"],
+            "party": row["party"],
+            "date": row["date"].strftime("%Y-%m-%d"),
+        })
+        real_results.append(result)
+
+results_df = pd.DataFrame(real_results)
+print(f"Successfully parsed {len(results_df)} out of {len(sample_real_speeches)} classifications.")
+results_df.head()
+```
+
+### Analysing the results
+
+We aggregate the per-speech scores to the party level, comparing average ideological positions:
+
+```{python}
+results_df = results_df[pd.to_numeric(results_df['left_right_score'], errors='coerce').notna()].copy()
+results_df['left_right_score'] = results_df['left_right_score'].astype(int)
+results_df = results_df[results_df['party'] != '-']
+
+party_scores = results_df.groupby('party')['left_right_score'].mean().sort_values()
+
+plt.figure(figsize=(10, 6))
+ax = party_scores.plot(kind='barh', color='skyblue')
+plt.axvline(x=4, color='black', linestyle='--', alpha=0.7)
+plt.title('Average Left-Right Position by Party (LLM classification)')
+plt.xlabel('Left-Right Score (1 = Far Left, 7 = Far Right)')
+plt.xlim(1, 7)
+plt.grid(axis='x', alpha=0.3)
+for i, v in enumerate(party_scores):
+    ax.text(v + 0.1, i, f"{v:.1f}", va='center')
+plt.tight_layout()
+plt.show()
+```
+
+We also look at the distribution of primary ideologies the model identified:
+
+```{python}
+plt.figure(figsize=(12, 6))
+results_df['primary_ideology'].value_counts().head(15).plot(kind='bar', color='lightgreen')
+plt.title('Primary Ideologies Detected in Speeches')
+plt.xticks(rotation=45, ha='right')
+plt.ylabel('Count')
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-warning}
+## Validate, validate, validate
+This is a useful exercise but should not be taken as a substitute for a properly validated measure of party position. The 1B-parameter Gemma model used here has limited knowledge of Irish politics, makes inconsistent calls on procedural or short speeches, and (as discussed in @sec-week5) should be benchmarked against expert annotations before any substantive claim is made on the basis of its output.
+:::
 
 ## Readings
 

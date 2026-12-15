@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -43,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -63,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddb35029d9e2aad84ae56a9367ec927f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cdb3448c9767e670b185e96db17e876c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,6 +128,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
@@ -307,6 +345,12 @@ div.csl-indent {
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Cite</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -459,7 +503,14 @@ div.csl-indent {
   <li><a href="#hyperparameters" id="toc-hyperparameters" class="nav-link" data-scroll-target="#hyperparameters"><span class="header-section-number">7.1.3</span> Hyperparameters</a></li>
   <li><a href="#conceptual-clarity" id="toc-conceptual-clarity" class="nav-link" data-scroll-target="#conceptual-clarity"><span class="header-section-number">7.1.4</span> Conceptual clarity</a></li>
   </ul></li>
-  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">7.2</span> Lab</a></li>
+  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">7.2</span> Lab</a>
+  <ul class="collapse">
+  <li><a href="#setting-up-the-model" id="toc-setting-up-the-model" class="nav-link" data-scroll-target="#setting-up-the-model"><span class="header-section-number">7.2.1</span> Setting up the model</a></li>
+  <li><a href="#hyperparameters-that-shape-generation" id="toc-hyperparameters-that-shape-generation" class="nav-link" data-scroll-target="#hyperparameters-that-shape-generation"><span class="header-section-number">7.2.2</span> Hyperparameters that shape generation</a></li>
+  <li><a href="#prompting-techniques" id="toc-prompting-techniques" class="nav-link" data-scroll-target="#prompting-techniques"><span class="header-section-number">7.2.3</span> Prompting techniques</a></li>
+  <li><a href="#application-structured-ideological-classification" id="toc-application-structured-ideological-classification" class="nav-link" data-scroll-target="#application-structured-ideological-classification"><span class="header-section-number">7.2.4</span> Application: structured ideological classification</a></li>
+  <li><a href="#analysing-the-results" id="toc-analysing-the-results" class="nav-link" data-scroll-target="#analysing-the-results"><span class="header-section-number">7.2.5</span> Analysing the results</a></li>
+  </ul></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings"><span class="header-section-number">7.3</span> Readings</a></li>
   </ul>
 </nav>
@@ -572,7 +623,891 @@ Week 7
 </section>
 <section id="lab" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="lab"><span class="header-section-number">7.2</span> Lab</h2>
-<p><em>Content to be added.</em></p>
+<p>In this lab we move beyond default generation settings to control LLM outputs through hyperparameters and prompt engineering. We experiment with temperature, top-p, and repetition penalty; explore persona, chain-of-thought, and few-shot prompting; and finish with a research application: structured ideological classification of parliamentary speeches.</p>
+<section id="setting-up-the-model" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="setting-up-the-model"><span class="header-section-number">7.2.1</span> Setting up the model</h3>
+<p>We reuse the gated <code>gemma-3-1b-it</code> model from Week 6. As before, you need to have accepted the licence on Hugging Face and authenticated locally with <code>huggingface-cli login</code>:</p>
+<div id="81c30c1f" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> pipeline</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> (</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cuda"</span> <span class="cf">if</span> torch.cuda.is_available()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"mps"</span> <span class="cf">if</span> torch.backends.mps.is_available()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"cpu"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> pipeline(</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text-generation"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"google/gemma-3-1b-it"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    model_kwargs<span class="op">=</span>{<span class="st">"torch_dtype"</span>: torch.bfloat16},</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span>device,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Using device: mps</code></pre>
+</div>
+</div>
+<p>We define a single text-generation helper that accepts keyword arguments for the hyperparameters we want to vary. We will pass different combinations of <code>temperature</code>, <code>top_p</code>, and <code>repetition_penalty</code> later in the lab:</p>
+<div id="f3837db3" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_text(prompt, <span class="op">**</span>kwargs):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Generate text using the pipeline with optional parameter overrides."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    messages <span class="op">=</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    gen_kwargs <span class="op">=</span> {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"max_new_tokens"</span>: <span class="dv">512</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"do_sample"</span>: <span class="va">True</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"temperature"</span>: <span class="fl">0.7</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"top_p"</span>: <span class="fl">0.9</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"repetition_penalty"</span>: <span class="fl">1.1</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    gen_kwargs.update(kwargs)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> pipe(messages, <span class="op">**</span>gen_kwargs)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> outputs[<span class="dv">0</span>][<span class="st">"generated_text"</span>][<span class="op">-</span><span class="dv">1</span>][<span class="st">"content"</span>].strip()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>A quick sanity check:</p>
+<div id="d4bf5b93" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"What are the main political institutions in Ireland?"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generate_text(prompt))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Okay, let's break down the main political institutions in Ireland. It’s a fascinating and complex system! Here's a breakdown:
+
+**1. The Republic of Ireland (Republic of Tara)** – This is the overarching state, comprised of 36 counties across the island.
+
+* **Parliament:**  This is the supreme legislative body.
+    * **Dáil Éireann (Legislative Assembly):**  The lower house, elected every four years through a mixed-member proportional representation system. It debates and passes laws.
+    * **Senate:** The upper house, elected by regional assemblies (county/district). It provides a check on the Dáil and represents regional interests.
+* **Executive:**  Responsible for implementing laws.
+    * **Prime Minister:** The head of government, chosen from the leader of the party that holds the majority of seats in the Dáil. They lead the executive branch.
+    * **Cabinet:** A group of ministers who advise the Prime Minister and oversee specific policy areas. Cabinet members are appointed by the Prime Minister.
+
+
+**2. Regional Assemblies - The Core of Local Governance**
+
+Ireland has six regional assemblies, each responsible for governing a specific area of the country:
+
+* **Northern Ireland:** Governed by the Executive Council, which is a joint executive with the Secretary of State for Northern Ireland.
+* **Ulster (Down &amp; Northern Ireland):**  Governed by the Irish Parliament, which is a bicameral legislature consisting of the Dáil and the Senate.
+* **Connacht (Western Ireland):** Governed by the Irish Parliament.
+* **Munster (Southern Ireland):** Governed by the Irish Parliament.
+* **Glamorgan (West Cork &amp; Kerry):** Governed by the Irish Parliament.
+* ** Leinster (Dublin &amp; Wicklow &amp; County Galway):** Governed by the Irish Parliament.
+
+
+**3. Key Bodies and Institutions Related to Regional Assemblies:**
+
+* **Irish Civil Service:** A professional bureaucracy providing administrative support to regional assemblies.
+* **Regional Assemblies Committees:** These committees are formed to address specific issues within their regions.
+
+
+
+**4. Important Constitutional Bodies (Often Considered Essential for Stability):**
+
+* **The President of Ireland:**  A largely ceremonial role, but plays a vital role in upholding the constitution and representing Ireland internationally.  They have limited powers.
+* **The Taoiseach (Prime Minister):** As mentioned above, the Head of Government.
+* **The Attorney General:** Responsible for</code></pre>
+</div>
+</div>
+</section>
+<section id="hyperparameters-that-shape-generation" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="hyperparameters-that-shape-generation"><span class="header-section-number">7.2.2</span> Hyperparameters that shape generation</h3>
+<p>Three hyperparameters most directly control the model’s output:</p>
+<ul>
+<li><strong>Temperature</strong> rescales the model’s probability distribution over the next token. Low values (e.g.&nbsp;0.1) make the model more confident and deterministic — it almost always picks the highest-probability token. High values (e.g.&nbsp;1.0) flatten the distribution, allowing rarer tokens to be chosen and producing more varied or surprising output.</li>
+<li><strong>Top-p (nucleus) sampling</strong> restricts the model to the smallest set of tokens whose cumulative probability exceeds <code>p</code>. Lower <code>p</code> is more conservative; higher <code>p</code> is more permissive.</li>
+<li><strong>Repetition penalty</strong> penalises tokens already present in the generated text, discouraging the model from looping on the same phrase.</li>
+</ul>
+<p>We define a small helper to sweep one hyperparameter while holding the others fixed:</p>
+<div id="c231aa95" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_temperatures(prompt, temperatures<span class="op">=</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>)):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> {}</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> temp <span class="kw">in</span> temperatures:</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        results[temp] <span class="op">=</span> generate_text(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            prompt, max_new_tokens<span class="op">=</span><span class="dv">200</span>, temperature<span class="op">=</span>temp,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            top_p<span class="op">=</span><span class="fl">0.9</span>, repetition_penalty<span class="op">=</span><span class="fl">1.1</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>First on a creative prompt where we might want some variation:</p>
+<div id="90fc8491" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>creative_prompt <span class="op">=</span> <span class="st">"Write a short poem about climate policy."</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> temp, result <span class="kw">in</span> compare_temperatures(creative_prompt).items():</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Temperature: </span><span class="sc">{</span>temp<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Temperature: 0.1
+==================================================
+Okay, here's a short poem about climate policy, aiming for a thoughtful and slightly urgent tone:
+
+**The Turning Tide**
+
+The ice is melting, slow and deep,
+A warning whispered, secrets keep.
+Of warming winds and rising seas,
+A future shadowed by unease.
+
+Policy shifts, a fragile plea,
+To curb the damage, set it free.
+From carbon taxes to green design,
+A hopeful path, a future shine. 
+
+But action needed, swift and true,
+Before the world forgets what we do. 
+
+
+---
+
+Would you like me to try a different style or focus (e.g., more optimistic, more descriptive)?  Do you have any particular aspects of climate policy you’d like me to include?
+==================================================
+
+Temperature: 0.5
+==================================================
+Okay, here's a short poem about climate policy:
+
+The ice is melting, fast and deep,
+A warming world, secrets to keep.
+Regulations rise, a hopeful plea,
+To shift the course for you and me.
+
+Renewable winds and solar bright,
+Reducing waste with all our might.
+Investment planned, a future bold,
+For Earth’s survival, stories told. 
+
+It’s complex work, a challenge grand,
+Protecting life across the land. 
+Let’s strive for change, with steady hand,
+And heal this planet, understand?
+==================================================
+
+Temperature: 1.0
+==================================================
+Okay, here's a short poem about climate policy, aiming for a reflective and slightly urgent tone:
+
+**The Turning Tide**
+
+The ice melts slow, a whispered plea,
+For balance lost, for what should be.
+Policies rise, a hesitant hand,
+To mend the damage, understand.
+
+Carbon flows, a shadowed threat,
+A future hangs, we haven’t met
+The cost of change, the rising strain,
+A fragile world, demanding gain. 
+
+Let action bloom, with hope and grace,
+To shield our Earth, in time and space. 
+
+
+---
+
+Would you like me to try a different style or focus (e.g., more optimistic, more specific)?
+==================================================</code></pre>
+</div>
+</div>
+<p>Higher temperatures produce more diverse word choice, while at temperature 0.1 the model generates essentially the same poem each time. Now on a factual prompt where we likely prefer determinism:</p>
+<div id="dc8f4952" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>factual_prompt <span class="op">=</span> (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"List the main political parties in Ireland and their general political orientations."</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> temp, result <span class="kw">in</span> compare_temperatures(factual_prompt).items():</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Temperature: </span><span class="sc">{</span>temp<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Temperature: 0.1
+==================================================
+Okay, here's a breakdown of the main political parties in Ireland and their generally held political orientations. It’s important to remember that these are broad generalizations, and individual politicians within each party may hold differing views. Also, political landscapes can shift over time.
+
+**1. Fianna Fáil (Historically Dominant)**
+
+* **General Orientation:** Centre-Left – traditionally considered more socially conservative than the Greens, but with a strong emphasis on state intervention and social welfare programs. They often advocate for a more regulated economy and a stronger role for government in providing services like healthcare and education.
+* **Key Policies &amp; Positions:**
+    * Strong support for unionization and worker rights.
+    * Emphasis on fiscal responsibility and reducing national debt.
+    * Historically favored a more robust welfare system.
+    * Generally opposed to free market deregulation.
+
+
+**2. Fine Gael (Traditionally the Major Opposition)**
+
+* **General Orientation:** Centre-Right – Often described as more pragmatic
+==================================================
+
+Temperature: 0.5
+==================================================
+Okay, here's a breakdown of the main political parties in Ireland and their generally recognized political orientations. It’s important to note that party positions can shift over time, and these are snapshots reflecting current trends:
+
+**1. Fianna Fáil (Historically the Dominant Party)**
+
+* **General Orientation:** Centre-Left to Left-leaning. Historically associated with social democracy, worker rights, and a strong emphasis on public services. They often advocate for progressive taxation, robust social welfare programs, and a more regulated economy.
+* **Current Position:** While traditionally considered center-left, Fianna Fáil has shifted somewhat towards the centre in recent years.  They now tend to be more pragmatic and focused on economic stability. However, they still hold significant influence within the governing coalition.
+* **Key Policies/Positions (Recent):** Increased investment in infrastructure, strengthening the National Health Service (NHS), promoting renewable energy, supporting union negotiations.
+
+
+**2. Fine Gael (Traditionally
+==================================================
+
+Temperature: 1.0
+==================================================
+Okay, let's break down the main political parties in Ireland and their generally held positions. It’s important to remember that Irish politics is complex and often fluid, so these are broad generalizations as each party has internal divisions and evolving stances.
+
+Here’s a breakdown of the key players:
+
+**1. Fine Gael (Social Democracy/Center-Right)**
+
+* **Overall Orientation:** Traditionally considered the most center-right party in Ireland.  They lean towards social conservatism, emphasizing family values, traditional Catholic beliefs, and fiscal responsibility.
+* **Key Policies &amp; Positions:**
+    * **Economy:** Favored free markets with a focus on attracting foreign investment and reducing regulations. Historically have been pro-EU.
+    * **Healthcare:** Strong advocate for strengthening the publicly funded healthcare system.
+    * **Housing:** Generally supportive of affordable housing initiatives but wary of excessive regulation.
+    * **Social Welfare:** Relatively conservative approach to welfare, prioritizing individual responsibility.
+    *
+==================================================</code></pre>
+</div>
+</div>
+<p>At higher temperatures, factual answers can become unreliable — the model is more likely to invent details. A common rule of thumb in research applications is to use a low temperature (≤ 0.2) for any task where you want consistent, factual output.</p>
+<p>The same pattern applies to top-p:</p>
+<div id="b1014d1e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_top_p(prompt, top_p_values<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">1.0</span>)):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> {}</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> top_p <span class="kw">in</span> top_p_values:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        results[top_p] <span class="op">=</span> generate_text(</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            prompt, max_new_tokens<span class="op">=</span><span class="dv">200</span>, temperature<span class="op">=</span><span class="fl">0.7</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            top_p<span class="op">=</span>top_p, repetition_penalty<span class="op">=</span><span class="fl">1.1</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>top_p_prompt <span class="op">=</span> <span class="st">"Discuss the key challenges in implementing effective climate policy."</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> top_p, result <span class="kw">in</span> compare_top_p(top_p_prompt).items():</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Top-p: </span><span class="sc">{</span>top_p<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Top-p: 0.5
+==================================================
+Okay, let's delve into the key challenges in implementing effective climate policy. It’s a complex and multifaceted issue with significant hurdles across various sectors and levels of engagement. Here’s a breakdown of those challenges, categorized for clarity:
+
+**1. Political &amp; Institutional Barriers:**
+
+* **Short-Term vs. Long-Term Thinking:** Politicians often prioritize immediate political gains (election cycles) over long-term climate goals. This can lead to inconsistent policies and weakened commitments.
+* **Political Polarization:** Climate change has become a highly partisan issue, hindering bipartisan cooperation and consensus building. Different political ideologies have vastly different views on the urgency and solutions.
+* **Lobbying &amp; Special Interests:** Powerful industries (fossil fuels, agriculture, etc.) actively lobby against strong regulations and investments in clean energy, creating barriers to effective action. They often fund campaigns to discredit climate science or promote misinformation.
+* **Lack of Executive Leadership:**  A lack of consistent, ambitious leadership at the
+==================================================
+
+Top-p: 0.9
+==================================================
+Okay, let’s dive into the key challenges in implementing effective climate policy. It's a complex and multifaceted issue with no easy solutions – it’s a huge undertaking riddled with political, economic, social, and technological hurdles. Here's a breakdown of those challenges, grouped for clarity:
+
+**1. Political &amp; Institutional Challenges:**
+
+* **Short-Term vs. Long-Term Thinking:** Politicians often prioritize short-term gains (e.g., election cycles) over long-term climate action. This can lead to delayed commitments and insufficient investment.
+* **Political Polarization:** Climate change is increasingly politicized, leading to gridlock and resistance from those who oppose regulations or believe they are economically damaging.  This makes consensus building incredibly difficult.
+* **Lobbying &amp; Special Interests:** Powerful industries (fossil fuels, agriculture, etc.) actively lobby against strong climate policies, funding campaigns, and influencing legislation.
+* **Lack of Executive Leadership:** A lack of consistent
+==================================================
+
+Top-p: 1.0
+==================================================
+Okay, let's delve into the complex and multifaceted challenges involved in implementing effective climate policy. It’s a huge undertaking with significant hurdles at every stage – from initial planning to long-term monitoring and enforcement. Here’s a breakdown of the key issues, categorized for clarity:
+
+**1. Political &amp; Institutional Challenges:**
+
+* **Political Will &amp; Polarization:** This is arguably the biggest hurdle. Climate action often faces opposition from vested interests (fossil fuel industries), political ideologies that prioritize short-term economic gains over long-term sustainability, and public skepticism about the urgency or cost of change.  Polarization within countries exacerbates this issue.
+* **Lobbying &amp; Influence:** Powerful fossil fuel lobbies actively work to resist policies that threaten their profits, influencing politicians and regulations to obstruct progress. 
+* **Lack of Consistent National Policy Frameworks:** Many countries lack a unified, long-term national strategy for climate action, leading to inconsistent approaches and hindering coordinated efforts. The Paris
+==================================================</code></pre>
+</div>
+</div>
+<p>And to repetition penalty:</p>
+<div id="21fa04ff" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_repetition_penalty(prompt, penalty_values<span class="op">=</span>(<span class="fl">1.0</span>, <span class="fl">1.2</span>, <span class="fl">1.5</span>)):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> {}</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> penalty <span class="kw">in</span> penalty_values:</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        results[penalty] <span class="op">=</span> generate_text(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            prompt, max_new_tokens<span class="op">=</span><span class="dv">200</span>, temperature<span class="op">=</span><span class="fl">0.7</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            top_p<span class="op">=</span><span class="fl">0.9</span>, repetition_penalty<span class="op">=</span>penalty,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>repetition_prompt <span class="op">=</span> <span class="st">"Explain the concept of deliberative democracy and its advantages."</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> penalty, result <span class="kw">in</span> compare_repetition_penalty(repetition_prompt).items():</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Repetition Penalty: </span><span class="sc">{</span>penalty<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Repetition Penalty: 1.0
+==================================================
+Okay, let's break down deliberative democracy – a fascinating and increasingly popular approach to governance.
+
+**What is Deliberative Democracy?**
+
+Deliberative democracy isn't just about voting. It’s a fundamentally different way of thinking about how we make decisions, emphasizing *reasoned discussion* and *shared understanding* rather than simply majority rule. It’s rooted in the idea that complex problems require more than just a simple majority vote. Here’s a breakdown of its core principles:
+
+* **Focus on Understanding:** The central element is that participants actively engage in understanding each other’s perspectives, values, and concerns. It’s about *listening* and *asking clarifying questions* – not just formulating arguments.
+* **Reasoned Debate:**  Rather than simply presenting a case, participants are encouraged to articulate their reasoning, challenge assumptions, and build upon each other's ideas.
+* **Shared Understanding:** The goal isn’t to “win”
+==================================================
+
+Repetition Penalty: 1.2
+==================================================
+Okay, let's break down deliberative democracy – a fascinating and increasingly popular approach to governance. Here’s an explanation, followed by why it’s gaining traction:
+
+**What is Deliberative Democracy?**
+
+Deliberative democracy isn’t just about voting; it’s a fundamentally different way of engaging with political issues and decision-making. It emphasizes **active participation**, reasoned debate, and shared understanding among citizens as crucial for good policy outcomes.  It contrasts sharply with traditional representative democracies (like parliamentary systems) where representatives make decisions on behalf of their constituents. 
+
+Here are key elements that define deliberative democracy:
+
+* **Focus on Dialogue:** The core principle revolves around structured conversations – *deliberation*. This goes beyond simply voicing opinions; it involves carefully considering arguments from multiple perspectives.
+* **Reasoned Debate &amp; Argumentation:** Participants engage in respectful dialogue, challenging each other’s ideas rather than simply asserting their own views. They strive to understand
+==================================================
+
+Repetition Penalty: 1.5
+==================================================
+Okay, let's break down Deliberate Democracy – a fascinating idea that’s gaining traction in recent years as an alternative to traditional forms of voting systems like majority rule. Here’s what it is:
+
+**What is Deliberative Democracy? (In Simple Terms)**
+
+Deliberative democracies aren’t just about casting votes; they are fundamentally *about engaging* people directly with complex issues through reasoned discussion and debate. It emphasizes active participation rather than passive consumption or simply choosing between pre-packaged options.  Think less “vote for this” more "let's figure out how best to address X." 
+
+
+Here's a breakdown of key components:
+
+1. **Structured Dialogue:** The core involves facilitated conversations where participants have opportunities to share their perspectives respectfully while actively listening to others’. This isn’t one-way communication from expert/official figures but back-and-forth exchange fueled by questions &amp; reasoning.
+
+
+
+2. **Expert Input - But Not Domin
+==================================================</code></pre>
+</div>
+</div>
+<p>Low repetition penalties can yield outputs that loop on the same phrase; very high penalties can hurt fluency, since the model is forced to avoid words it might naturally repeat. Moderate values (around 1.1–1.2) are usually a good default.</p>
+</section>
+<section id="prompting-techniques" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="prompting-techniques"><span class="header-section-number">7.2.3</span> Prompting techniques</h3>
+<p>Prompt structure matters as much as hyperparameter tuning. We explore three widely used patterns.</p>
+<section id="persona-prompting" class="level4" data-number="7.2.3.1">
+<h4 data-number="7.2.3.1" class="anchored" data-anchor-id="persona-prompting"><span class="header-section-number">7.2.3.1</span> Persona prompting</h4>
+<p>Asking the model to respond from a specific perspective often produces more focused and stylistically consistent output. This is useful for exploring how different stakeholders might frame an issue, or simply for producing responses that take a clear point of view rather than hedging:</p>
+<div id="b4f9ab6a" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> persona_prompt(persona, question):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    template <span class="op">=</span> (</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"Respond to the following question from the perspective of </span><span class="sc">{</span>persona<span class="sc">}</span><span class="ss">.</span><span class="ch">\n\n</span><span class="ss">"</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"Question: </span><span class="sc">{</span>question<span class="sc">}</span><span class="ch">\n\n</span><span class="ss">Response:"</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> generate_text(template, max_new_tokens<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>policy_question <span class="op">=</span> <span class="st">"What should be the government's approach to addressing climate change?"</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>personas <span class="op">=</span> [</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"an environmental scientist"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a conservative politician"</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a progressive activist"</span>,</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"an economist"</span>,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> persona <span class="kw">in</span> personas:</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> persona_prompt(persona, policy_question)</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Perspective: </span><span class="sc">{</span>persona<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(response)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Perspective: an environmental scientist
+--------------------------------------------------------------------------------
+Okay, here’s a response to that question, written as if I were an environmental scientist responding – aiming for a balanced and nuanced perspective, acknowledging complexity and prioritizing long-term solutions. It’s approximately 400-500 words in length.
+
+---
+
+“Addressing climate change is undeniably one of the most pressing challenges facing humanity, and it demands a multifaceted and proactive governmental approach. As an environmental scientist, my primary focus isn’t just about mitigation – reducing emissions – but also about adaptation, resilience, and fostering sustainable systems. There’s no single silver bullet, and any effective strategy needs to be built on a foundation of scientific understanding and collaboration.
+
+My recommendation centers around a three-pronged approach, consistently prioritized and requiring significant investment:
+
+**1. Carbon Pricing &amp; Regulation – Driving Systemic Change:**  We need a robust carbon pricing mechanism, ideally through a combination of carbon taxes and cap-and-trade systems. This isn’t simply about making polluters pay; it’s about internalizing the true cost of carbon emissions – factoring in the damage already done and the future costs associated with inaction. Regulations are equally crucial. We must strengthen regulations regarding methane emissions from oil and gas production, phasing out coal-fired power plants where feasible, and setting ambitious targets for renewable energy deployment. These regulations shouldn’t stifle innovation but rather provide clear pathways and incentives for businesses and individuals to transition to cleaner technologies.
+
+**2. Investing in Renewable Energy
+--------------------------------------------------------------------------------
+
+Perspective: a conservative politician
+--------------------------------------------------------------------------------
+Okay, here’s a response reflecting a conservative political perspective on addressing climate change, aiming for a measured and pragmatic tone – remember this is a *representation* of a viewpoint, not necessarily my own:
+
+“Let’s be clear: climate change presents a genuine challenge, but it’s one that demands a realistic and responsible approach. We need to look at this not as a radical, sweeping overhaul of our economy, but as an opportunity to strengthen our nation’s energy independence and create long-term prosperity. 
+
+My position centers around three key pillars. First, we must prioritize American energy production.  We’ve consistently proven that a strong, independent energy sector – fueled by domestically sourced resources like oil, natural gas, and coal – is vital for economic growth and national security.  Reducing reliance on foreign sources of fuel is a smart strategic move. 
+
+Second, we need to focus on technological innovation. Investing in research and development – specifically in areas like carbon capture technologies and renewable energy advancements – will allow us to develop solutions without crippling our businesses or hindering progress. This isn’t about punishing anyone; it’s about ensuring we remain competitive globally. 
+
+Finally, and critically, we need to ensure that any regulations are carefully considered and economically sound. Overly burdensome mandates can stifle job creation and hurt our manufacturing base. We need to work with industry, scientists, and economists to implement policies that promote sustainability while protecting families and livelihoods. 
+
+I believe a
+--------------------------------------------------------------------------------
+
+Perspective: a progressive activist
+--------------------------------------------------------------------------------
+Okay, here’s a response crafted from the perspective of a progressive activist to the question “What should be the government’s approach to addressing climate change?” It aims for a nuanced and action-oriented tone, reflecting a commitment to systemic change rather than simply offering solutions.
+
+---
+
+“The urgency of climate change isn’t just about polar bears – it’s about *everyone*. It’s about dismantling systems that perpetuate inequality, exploit our planet, and leave future generations with a world fundamentally less livable.  And frankly, the current approach – largely driven by corporate interests and incremental policy – is failing us. We need a fundamental shift in how we think about and address this crisis. 
+
+My answer boils down to three key pillars, all interwoven and requiring radical investment:
+
+**1. A Green New Deal on Steroids:** This isn’t just about transitioning to renewable energy; it’s about a comprehensive economic transformation. That means massive investments in *just transition* programs for workers in fossil fuel industries. We need retraining, job creation in green sectors – building sustainable infrastructure, developing local food systems, and creating resilient communities. Importantly, these jobs *must* be unionized and pay a living wage.
+
+**2. Carbon Pricing – But Fairly &amp; Effectively:** While market mechanisms alone aren't enough, we need a carbon tax or cap-and-trade system that’s genuinely *revenue-neutral* or strategically designed to fund crucial social programs like
+--------------------------------------------------------------------------------
+
+Perspective: an economist
+--------------------------------------------------------------------------------
+Okay, here’s a response to the question “What should be the government’s approach to addressing climate change?” framed as an economist’s perspective, aiming for a nuanced and balanced argument rather than a simplistic one. It’s approximately 500-600 words in length.
+
+---
+
+“Addressing climate change is arguably the defining challenge of our time, and it demands a significant shift in how governments approach policy – moving beyond reactive measures and towards proactive, strategic interventions grounded in economic principles. As an economist, I believe a comprehensive strategy must prioritize several interconnected elements, recognizing that ‘solutions’ aren’t simply about mitigating emissions; they’re fundamentally about shifting the economy toward greater resilience and sustainable growth.”
+
+**1. The Economic Cost of Inaction – A Clear Baseline:**  Let’s be clear: the longer we delay decisive action, the higher the costs will escalate exponentially. We are already seeing increased frequency and intensity of extreme weather events (hurricanes, droughts, floods), rising sea levels, agricultural disruptions, and mass migrations driven by climate impacts. These costs – not just in dollars but also in human suffering, lost productivity, and geopolitical instability – are substantial and growing. Economically, inaction is not merely a moral failing; it’s a profound risk to long-term prosperity. Ignoring these realities risks destabilizing markets and hindering overall economic development.
+
+**2. A Multi-pronged Fiscal Approach - Beyond Carbon Taxes Alone:** While carbon pricing mechanisms
+--------------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+<section id="chain-of-thought-prompting-1" class="level4" data-number="7.2.3.2">
+<h4 data-number="7.2.3.2" class="anchored" data-anchor-id="chain-of-thought-prompting-1"><span class="header-section-number">7.2.3.2</span> Chain-of-thought prompting</h4>
+<p>For tasks that require multiple steps of reasoning, breaking the prompt down into an explicit sequence of steps often produces better answers. This is called <em>chain-of-thought</em> prompting:</p>
+<div id="4e0c166f" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chain_of_thought(scenario):</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    template <span class="op">=</span> (</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"I need you to analyze the following policy scenario step by step. "</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"First, identify the key stakeholders. Second, analyze the potential "</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"costs and benefits. Third, consider ethical implications. "</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"Finally, provide a recommendation.</span><span class="ch">\n\n</span><span class="ss">Scenario: </span><span class="sc">{</span>scenario<span class="sc">}</span><span class="ch">\n\n</span><span class="ss">"</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Step 1: Key stakeholders</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> generate_text(template, max_new_tokens<span class="op">=</span><span class="dv">500</span>, temperature<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>scenario <span class="op">=</span> (</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A government is considering implementing a carbon tax of €30 per ton on all "</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"industries, with the revenue being used for a mix of public transportation "</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"infrastructure and direct rebates to low-income households. Industry groups "</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"argue it will hurt competitiveness, while environmental groups say the price "</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"is too low to be effective."</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chain_of_thought(scenario))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Okay, let’s break down this policy scenario step-by-step.
+
+**Step 1: Identifying Key Stakeholders**
+
+Here's a breakdown of the key stakeholders involved in this policy scenario:
+
+* **Government:** This is the primary actor – the entity enacting and overseeing the carbon tax.  It includes policymakers (legislators, ministers), regulators, and potentially a central agency responsible for implementation.
+* **Industries:** These are the businesses that will directly be affected by the carbon tax. They include energy companies, manufacturing firms, transportation providers, agriculture, etc. Their perspectives are crucial.
+* **Consumers:** Individuals who ultimately bear the cost of the carbon tax through higher prices for goods and services. Their behavior will be influenced by the price signal.
+* **Environment Groups:** Organizations dedicated to protecting the environment. They advocate for the effectiveness of climate policies and often express concerns about the impact on economic growth.
+* **Low-Income Households:** Those most vulnerable to rising energy costs due to the carbon tax. They represent a significant segment of the population and could face increased financial hardship.
+* **Future Generations:** The long-term consequences of the policy for the planet and its inhabitants.
+* **Economic Analysts &amp; Researchers:** Experts providing data, modeling, and analysis to inform the decision-making process.
+
+
+**Step 2: Analyzing Potential Costs and Benefits**
+
+Let’s examine both sides of the equation:
+
+**Potential Costs:**
+
+* **Increased Energy Prices:** This is the most immediate and obvious cost. Consumers will pay more for electricity, heating, and transportation.
+* **Reduced Competitiveness:** Industries reliant on fossil fuels might struggle to compete globally if their production costs increase significantly. This could lead to job losses or relocation.
+* **Supply Chain Disruptions:** Businesses may adjust supply chains to mitigate increased costs, potentially leading to delays or shortages.
+* **Impact on Innovation:** Higher compliance costs could discourage investment in new, cleaner technologies.
+* **Administrative Costs:** Implementing and monitoring the carbon tax system will require administrative resources.
+* **Potential for Regressive Impacts:** Low-income households disproportionately bear the burden of higher energy costs, potentially exacerbating inequality.
+
+
+
+**Potential Benefits:**
+
+* **Reduced Greenhouse Gas Emissions:** The primary goal – lowering carbon emissions and mitigating climate change.
+* **Improved Air Quality:** Reduced reliance on fossil fuels can lead to better air quality, benefiting public health.
+* **</code></pre>
+</div>
+</div>
+</section>
+<section id="few-shot-prompting-1" class="level4" data-number="7.2.3.3">
+<h4 data-number="7.2.3.3" class="anchored" data-anchor-id="few-shot-prompting-1"><span class="header-section-number">7.2.3.3</span> Few-shot prompting</h4>
+<p>Few-shot prompting gives the model worked examples of the desired input–output behaviour before posing the actual question. This is especially useful for tasks where you want a specific format or analytical style. We demonstrate framing analysis:</p>
+<div id="f9165993" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> few_shot_analysis(statement):</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    template <span class="op">=</span> <span class="ss">f"""Analyze the following political statement to identify the primary framing used (economic, moral, security, etc.) and explain how this framing shapes the message.</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="ss">Statement: "We must secure our borders to protect our communities from dangerous criminals and terrorists."</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ss">Analysis: This statement uses a security frame. By focusing on "dangerous criminals and terrorists," it positions immigration primarily as a threat rather than discussing economic or humanitarian aspects. This framing appeals to fear and positions strict border control as the solution to a security problem.</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="ss">Statement: "Tax cuts for corporations will create jobs and boost economic growth for all Americans."</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="ss">Analysis: This statement uses an economic frame. It presents tax policy through the lens of economic outcomes (jobs, growth) rather than fairness or equality. By emphasizing benefits "for all Americans," it frames corporate tax cuts as universally beneficial rather than primarily benefiting corporations themselves.</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="ss">Statement: </span><span class="sc">{</span>statement<span class="sc">}</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="ss">Analysis:"""</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> generate_text(template, max_new_tokens<span class="op">=</span><span class="dv">300</span>, temperature<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>statements <span class="op">=</span> [</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Every child deserves quality education regardless of their zip code or parents' income."</span>,</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Our nation can't afford this reckless spending bill that will burden future generations with crushing debt."</span>,</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Climate action isn't just about saving polar bears, it's about creating millions of good-paying green jobs."</span>,</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> statement <span class="kw">in</span> statements:</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> few_shot_analysis(statement)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Statement: </span><span class="sc">{</span>statement<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(response)</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Statement: Every child deserves quality education regardless of their zip code or parents' income.
+--------------------------------------------------------------------------------
+Statement: “Every child deserves quality education regardless of their zip code or parents’ income.”
+Analysis: This statement utilizes a **moral** frame. It centers around values like equity, opportunity, and human dignity – the fundamental right to a good education. The phrase “every child deserves” explicitly highlights the inherent worth and potential of every individual, irrespective of their circumstances. Framing it as a moral imperative suggests that providing quality education is not just a practical necessity but a crucial responsibility towards fostering a just and compassionate society. 
+
+Essentially, it’s appealing to a sense of fairness and social justice by arguing that equal access to education is a moral obligation.  It moves beyond simply stating a policy and instead connects it to broader principles of human rights and societal well-being.
+--------------------------------------------------------------------------------
+
+Statement: Our nation can't afford this reckless spending bill that will burden future generations with crushing debt.
+--------------------------------------------------------------------------------
+This statement utilizes a **security** frame. While it touches upon economic concerns, its core focus is on the potential negative consequences of irresponsible spending – “crushing debt” – and the resulting burden on future generations. The language emphasizes risk, instability, and the potential for hardship, suggesting a need for protection against a potentially disastrous outcome. 
+
+Here’s a breakdown of *why* it leans into security:
+
+* **Focus on Risk:** “reckless spending bill” inherently implies a high level of risk – a gamble with the future.
+* **Future Generations as Vulnerable:**  The phrase “burdening future generations” directly links the spending to a negative consequence felt by those who come after us. This evokes a sense of responsibility and a desire to safeguard them from harm.
+* **Threat of Collapse/Instability:** The idea of “crushing debt” suggests a potential collapse of the economy, which is a significant security concern - the stability of society itself.
+
+
+Do you want me to elaborate further on any aspect of this analysis? For example, would you like me to explore how this framing might be used in specific contexts (e.g., a debate about immigration)?
+--------------------------------------------------------------------------------
+
+Statement: Climate action isn't just about saving polar bears, it's about creating millions of good-paying green jobs.
+--------------------------------------------------------------------------------
+This statement utilizes a **positive/environmental frame**. It focuses on the positive impacts of climate action – “millions of good-paying green jobs” – rather than dwelling on the negative consequences (like rising sea levels or extreme weather). The emphasis is on opportunity, prosperity, and a desirable future, rather than a purely utilitarian or risk-based approach. 
+
+Here’s a breakdown of how this framing works:
+
+*   **Positive Framing:** It immediately shifts the focus from a potential crisis to a promising outcome.
+*   **Benefit-Driven:** It highlights the tangible rewards – jobs, prosperity – appealing to people’s desires for a better life.
+*   **Visionary:** It paints a picture of a brighter future, inspiring action and optimism.
+
+Essentially, it’s designed to be attractive and motivating, encouraging support for climate action by connecting it to something people genuinely want.
+--------------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="application-structured-ideological-classification" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="application-structured-ideological-classification"><span class="header-section-number">7.2.4</span> Application: structured ideological classification</h3>
+<p>We pull all of this together with a small research application. We ask the model to classify political speeches on a left–right spectrum, returning structured output in JSON so that the responses can be parsed programmatically.</p>
+<p>A small JSON-extraction helper handles the (frequent) case where the model returns prose around its JSON:</p>
+<div id="b1a6855c" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> extract_json_from_text(text):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Extract a JSON object from the model output, tolerating surrounding text."""</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    json_pattern <span class="op">=</span> <span class="vs">r'</span><span class="ch">\{</span><span class="pp">[^</span><span class="ch">\{\}</span><span class="pp">]</span><span class="op">*</span><span class="kw">((</span><span class="ch">\{</span><span class="pp">[^</span><span class="ch">\{\}</span><span class="pp">]</span><span class="op">*</span><span class="ch">\}</span><span class="kw">)</span><span class="pp">[^</span><span class="ch">\{\}</span><span class="pp">]</span><span class="op">*</span><span class="kw">)</span><span class="op">*</span><span class="ch">\}</span><span class="vs">'</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    match <span class="op">=</span> re.search(json_pattern, text)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> match:</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> json.loads(match.group(<span class="dv">0</span>))</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> json.JSONDecodeError:</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        cleaned <span class="op">=</span> re.sub(<span class="vs">r',</span><span class="dv">\s</span><span class="op">*</span><span class="vs">}'</span>, <span class="st">'}'</span>, match.group(<span class="dv">0</span>))</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> json.loads(cleaned)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> json.JSONDecodeError:</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">None</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The classification prompt embeds a clear schema, definitions for each ideological label, and an instruction to respond only with JSON:</p>
+<div id="3fe1f403" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> create_classification_prompt(speech_text):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"""You are an expert political scientist specializing in ideological analysis of political speech.</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="ss">Please analyze the following speech and classify it on a left-right political spectrum. Consider the following guidelines:</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- Far Left (1): Advocates for radical wealth redistribution, extensive government control of the economy, social equality, and dramatic social change.</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- Left (2): Supports significant government intervention in the economy, strong welfare programs, and progressive social policies.</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- Center-Left (3): Favors moderate government intervention in the economy, social welfare programs with some market elements, and progressive social values.</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- Center (4): Balances government intervention with market solutions, moderate social welfare, and moderate views on social issues.</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- Center-Right (5): Emphasizes free markets with limited regulation, relatively modest social welfare, and traditional values with some progressive elements.</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- Right (6): Advocates for free markets with minimal government intervention, limited social welfare, and traditional social values.</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- Far Right (7): Supports minimal government economic intervention, significant cuts to social programs, and strongly traditional or nationalist values.</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="ss">Respond with a JSON object containing these fields:</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- left_right_score: an integer from 1-7 representing the position on the spectrum</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- primary_ideology: the main political ideology detected</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- rationale: brief explanation for why this classification was chosen</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="ss">Speech to analyze: </span><span class="sc">{</span>speech_text<span class="sc">}</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a><span class="ss">Respond ONLY with a JSON object.</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Putting the prompt and the parser together, with a low temperature for stability:</p>
+<div id="4d61aae1" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify_speech(speech_text):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    prompt <span class="op">=</span> create_classification_prompt(speech_text)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    messages <span class="op">=</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> pipe(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        messages, max_new_tokens<span class="op">=</span><span class="dv">500</span>, temperature<span class="op">=</span><span class="fl">0.2</span>, repetition_penalty<span class="op">=</span><span class="fl">1.2</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    result_text <span class="op">=</span> outputs[<span class="dv">0</span>][<span class="st">"generated_text"</span>][<span class="op">-</span><span class="dv">1</span>][<span class="st">"content"</span>].strip()</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extract_json_from_text(result_text)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We first test on three synthetic speeches representing distinct ideological positions:</p>
+<div id="2aeebe6b" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sample_speeches <span class="op">=</span> [</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"We must fundamentally transform our economic system to ensure the wealthy pay "</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"their fair share. The government should guarantee healthcare, housing, and "</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"education as basic human rights. Corporations have exploited workers for too "</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"long, and it's time for radical change to create a more equal society for all."</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"While we support a mixed economy, our focus should be on reducing government "</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"spending and lowering taxes to boost economic growth. Traditional family values "</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"must be preserved, but we recognize the need for reasonable healthcare access. "</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"The free market, with appropriate regulation, remains the best way to create "</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prosperity."</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Our nation needs balanced solutions that draw from both progressive and "</span></span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"conservative ideas. We support a competitive market economy with sensible "</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"regulations and a moderate social safety net. Both economic growth and social "</span></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"equity are important, and we should find pragmatic policies that achieve both."</span></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, speech <span class="kw">in</span> <span class="bu">enumerate</span>(sample_speeches, <span class="dv">1</span>):</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Sample Speech </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    classification <span class="op">=</span> classify_speech(speech)</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> classification:</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(json.dumps(classification, indent<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Failed to parse a classification."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Sample Speech 1:
+--------------------------------------------------------------------------------
+{
+  "left_right_score": 4,
+  "primary_ideology": "Center-Left",
+  "rationale": "The speech expresses support for fundamental societal changes \u2013 transforming the economic system \u2013 and advocates for crucial public services like healthcare and education. While advocating for \u201cradical change,\u201d it frames these proposals within a framework of ensuring fairness and addressing systemic inequalities. This aligns closely with the center-left\u2019s emphasis on social justice and government action while acknowledging the need for market mechanisms."
+}
+
+Sample Speech 2:
+--------------------------------------------------------------------------------
+{
+  "left_right_score": 2,
+  "primary_ideology": "Center-Left",
+  "rationale": "The speech demonstrates a preference for balanced approaches \u2013 acknowledging the benefits of a mixed economy while advocating for fiscal responsibility through reduced government spending and tax reductions. It explicitly supports market mechanisms alongside social safety nets, aligning with a middle ground between extreme left and right positions."
+}
+
+Sample Speech 3:
+--------------------------------------------------------------------------------
+{
+  "left_right_score": 2,
+  "primary_ideology": "Center-Left",
+  "rationale": "The speech explicitly advocates for \u2018balanced solutions\u2019 incorporating \u2018progressive and conservative ideas,\u2019 suggesting a willingness to engage with differing viewpoints while prioritizing both economic growth and social equity \u2013 hallmarks of a center-left perspective."
+}</code></pre>
+</div>
+</div>
+<p>Now to real parliamentary data. We sample 100 speeches of moderate length from 2019 and run them through the classifier:</p>
+<div id="d03a158a" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'../data/dail-speeches.csv'</span>, low_memory<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'date'</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">'date'</span>], <span class="bu">format</span><span class="op">=</span><span class="st">'</span><span class="sc">%d</span><span class="st">/%m/%Y'</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[df[<span class="st">'date'</span>].dt.year <span class="op">==</span> <span class="dv">2019</span>]</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.sort_values(by<span class="op">=</span>[<span class="st">'instance_id'</span>])</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'speech_text'</span>] <span class="op">=</span> df.groupby([<span class="st">'date'</span>, <span class="st">'speechnumber'</span>])[<span class="st">'text'</span>].transform(<span class="st">' '</span>.join)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>df_speeches <span class="op">=</span> df.drop_duplicates(subset<span class="op">=</span>[<span class="st">'date'</span>, <span class="st">'speechnumber'</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>df_speeches <span class="op">=</span> df_speeches.drop(</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    [<span class="st">'instance_id'</span>, <span class="st">'text'</span>, <span class="st">'paragraphnumber'</span>, <span class="st">'sentencenumber'</span>], axis<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>filtered_speeches <span class="op">=</span> df_speeches[</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    (df_speeches[<span class="st">'speech_text'</span>].<span class="bu">str</span>.<span class="bu">len</span>() <span class="op">&gt;</span> <span class="dv">300</span>) <span class="op">&amp;</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    (df_speeches[<span class="st">'speech_text'</span>].<span class="bu">str</span>.<span class="bu">len</span>() <span class="op">&lt;</span> <span class="dv">1000</span>)</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>sample_real_speeches <span class="op">=</span> filtered_speeches.sample(n<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Classifying </span><span class="sc">{</span><span class="bu">len</span>(sample_real_speeches)<span class="sc">}</span><span class="ss"> sampled speeches..."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Classifying 100 sampled speeches...</code></pre>
+</div>
+</div>
+<div id="b2e91fe9" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>real_results <span class="op">=</span> []</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> sample_real_speeches.iterrows():</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    classification <span class="op">=</span> classify_speech(row[<span class="st">'speech_text'</span>])</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> classification:</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> classification.copy()</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        result.update({</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"speaker"</span>: row[<span class="st">"speaker"</span>],</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"party"</span>: row[<span class="st">"party"</span>],</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">"date"</span>: row[<span class="st">"date"</span>].strftime(<span class="st">"%Y-%m-</span><span class="sc">%d</span><span class="st">"</span>),</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        real_results.append(result)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame(real_results)</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Successfully parsed </span><span class="sc">{</span><span class="bu">len</span>(results_df)<span class="sc">}</span><span class="ss"> out of </span><span class="sc">{</span><span class="bu">len</span>(sample_real_speeches)<span class="sc">}</span><span class="ss"> classifications."</span>)</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>results_df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Successfully parsed 90 out of 100 classifications.</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">left_right_score</th>
+<th data-quarto-table-cell-role="th">primary_ideology</th>
+<th data-quarto-table-cell-role="th">rationale</th>
+<th data-quarto-table-cell-role="th">speaker</th>
+<th data-quarto-table-cell-role="th">party</th>
+<th data-quarto-table-cell-role="th">date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>2</td>
+<td>Center-Left</td>
+<td>The speech exhibits characteristics associated...</td>
+<td>Jonathan O'Brien</td>
+<td>Sinn Féin</td>
+<td>2019-11-06</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>2</td>
+<td>Center-Left</td>
+<td>The speech exhibits characteristics associated...</td>
+<td>Leo Varadkar</td>
+<td>Fine Gael</td>
+<td>2019-03-27</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>Center-Left</td>
+<td>The speech exhibits characteristics of a cente...</td>
+<td>Richard Bruton</td>
+<td>Fine Gael</td>
+<td>2019-09-25</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>2</td>
+<td>Center-Left</td>
+<td>The speech expresses concern about a growing p...</td>
+<td>Michael Collins</td>
+<td>Independent</td>
+<td>2019-12-03</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>2</td>
+<td>Center-Left</td>
+<td>The speech exhibits characteristics of a cente...</td>
+<td>Kevin Boxer Moran</td>
+<td>Independent</td>
+<td>2019-04-02</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="analysing-the-results" class="level3" data-number="7.2.5">
+<h3 data-number="7.2.5" class="anchored" data-anchor-id="analysing-the-results"><span class="header-section-number">7.2.5</span> Analysing the results</h3>
+<p>We aggregate the per-speech scores to the party level, comparing average ideological positions:</p>
+<div id="62f3d7d8" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> results_df[pd.to_numeric(results_df[<span class="st">'left_right_score'</span>], errors<span class="op">=</span><span class="st">'coerce'</span>).notna()].copy()</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>results_df[<span class="st">'left_right_score'</span>] <span class="op">=</span> results_df[<span class="st">'left_right_score'</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> results_df[results_df[<span class="st">'party'</span>] <span class="op">!=</span> <span class="st">'-'</span>]</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>party_scores <span class="op">=</span> results_df.groupby(<span class="st">'party'</span>)[<span class="st">'left_right_score'</span>].mean().sort_values()</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> party_scores.plot(kind<span class="op">=</span><span class="st">'barh'</span>, color<span class="op">=</span><span class="st">'skyblue'</span>)</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>plt.axvline(x<span class="op">=</span><span class="dv">4</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Average Left-Right Position by Party (LLM classification)'</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Left-Right Score (1 = Far Left, 7 = Far Right)'</span>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'x'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(party_scores):</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    ax.text(v <span class="op">+</span> <span class="fl">0.1</span>, i, <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:.1f}</span><span class="ss">"</span>, va<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-07_files/figure-html/cell-19-output-1.png" width="948" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We also look at the distribution of primary ideologies the model identified:</p>
+<div id="94fc5e5c" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>results_df[<span class="st">'primary_ideology'</span>].value_counts().head(<span class="dv">15</span>).plot(kind<span class="op">=</span><span class="st">'bar'</span>, color<span class="op">=</span><span class="st">'lightgreen'</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Primary Ideologies Detected in Speeches'</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count'</span>)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-07_files/figure-html/cell-20-output-1.png" width="1142" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Validate, validate, validate
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is a useful exercise but should not be taken as a substitute for a properly validated measure of party position. The 1B-parameter Gemma model used here has limited knowledge of Irish politics, makes inconsistent calls on procedural or short speeches, and (as discussed in <a href="week-05.html" class="quarto-xref"><span>Chapter 5</span></a>) should be benchmarked against expert annotations before any substantive claim is made on the basis of its output.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="readings" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="readings"><span class="header-section-number">7.3</span> Readings</h2>

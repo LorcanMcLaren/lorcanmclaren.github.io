@@ -79,7 +79,247 @@ The broader point is that political scientists have been underutilising forms of
 
 ## Lab
 
-*Content to be added.*
+In this lab we move beyond text and work with audio, images, and video. We will use off-the-shelf Hugging Face models to transcribe a speech recording, classify and caption images, detect objects in a scene, and identify activities in a short video clip.
+
+### Setting up
+
+```{python}
+import os
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import warnings
+warnings.filterwarnings("ignore")
+
+import numpy as np
+import pandas as pd
+import requests
+import torch
+import matplotlib.pyplot as plt
+from PIL import Image, ImageDraw
+import cv2
+
+from transformers import (
+    pipeline,
+    DetrImageProcessor, DetrForObjectDetection,
+    VideoMAEImageProcessor, VideoMAEForVideoClassification,
+)
+
+device = (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+print(f"Using device: {device}")
+```
+
+We define a small helper for downloading files, since several of the examples below pull from URLs that can be flaky:
+
+```{python}
+def download(url, path, headers=None):
+    if not os.path.exists(path):
+        r = requests.get(url, headers=headers or {"User-Agent": "Mozilla/5.0"}, stream=True)
+        r.raise_for_status()
+        with open(path, 'wb') as f:
+            f.write(r.content)
+    return path
+```
+
+### Speech transcription with Whisper
+
+Automatic speech recognition (ASR) converts spoken language into written text. This has direct applications for political science: transcribing speeches, interviews, press conferences, debates. We use OpenAI's [Whisper](https://huggingface.co/openai/whisper-small) small model, which gives good quality on English audio with modest compute requirements.
+
+Download a public sample audio file --- an excerpt of an MLK speech --- and load Whisper as a transcription pipeline:
+
+```{python}
+audio_url = "https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac"
+audio_path = download(audio_url, "speech.flac")
+
+transcriber = pipeline(
+    "automatic-speech-recognition",
+    model="openai/whisper-small",
+    device=device,
+)
+
+print("Whisper loaded.")
+```
+
+Run transcription with timestamps. Whisper returns the full text plus a list of chunked segments tagged with start and end times:
+
+```{python}
+result = transcriber(audio_path, return_timestamps=True)
+print("Full transcription:\n")
+print(result["text"])
+print("\nChunks with timestamps:\n")
+for chunk in result["chunks"]:
+    start, end = chunk["timestamp"]
+    print(f"[{start:.2f}s - {end:.2f}s] {chunk['text']}")
+```
+
+### Image classification
+
+Image classification assigns an image to one of a fixed set of categories. We use Microsoft's ResNet-50, a classic CNN that has been a standard baseline for image recognition for years, via the same pipeline interface:
+
+```{python}
+classifier = pipeline(
+    "image-classification", model="microsoft/resnet-50", device=device,
+)
+
+image_url = "https://upload.wikimedia.org/wikipedia/commons/8/8d/President_Barack_Obama.jpg"
+image_path = download(image_url, "sample_image_0.jpg")
+
+image = Image.open(image_path)
+plt.figure(figsize=(8, 6))
+plt.imshow(image)
+plt.axis('off')
+plt.title('Sample Image')
+plt.show()
+```
+
+```{python}
+results = classifier(image_path)
+print("Top 5 predictions:")
+for r in results[:5]:
+    print(f"  {r['label']}: {r['score']:.4f}")
+```
+
+ResNet-50 was trained on ImageNet, which contains around 1,000 mostly generic object categories. It tends to recognise the *kind* of thing it is looking at (e.g. "suit", "Windsor tie") rather than identifying specific people. For research applications that require person identification or political-domain knowledge, a fine-tuned or specialised model is needed.
+
+### Object detection
+
+Object detection goes a step further: it identifies *multiple* objects in an image and locates each with a bounding box. We use Facebook's [DETR](https://huggingface.co/facebook/detr-resnet-50) (DEtection TRansformer):
+
+```{python}
+detr_name = "facebook/detr-resnet-50"
+processor = DetrImageProcessor.from_pretrained(detr_name)
+detr_model = DetrForObjectDetection.from_pretrained(detr_name).to(device)
+
+def detect_objects(image_path, confidence_threshold=0.7):
+    image = Image.open(image_path).convert("RGB")
+    inputs = processor(images=image, return_tensors="pt").to(device)
+
+    with torch.no_grad():
+        outputs = detr_model(**inputs)
+
+    target_sizes = torch.tensor([image.size[::-1]]).to(device)
+    results = processor.post_process_object_detection(
+        outputs, target_sizes=target_sizes, threshold=confidence_threshold,
+    )[0]
+
+    draw = ImageDraw.Draw(image)
+    detected_objects = []
+    for score, label, box in zip(results["scores"], results["labels"], results["boxes"]):
+        box = [round(i) for i in box.tolist()]
+        name = detr_model.config.id2label[label.item()]
+        confidence = round(score.item(), 3)
+        detected_objects.append({"label": name, "confidence": confidence, "box": box})
+        draw.rectangle(box, outline="red", width=3)
+        draw.text((box[0], box[1]), f"{name}: {confidence:.2f}", fill="white")
+
+    plt.figure(figsize=(12, 9))
+    plt.imshow(image)
+    plt.axis('off')
+    plt.title('Object Detection Results')
+    plt.show()
+
+    counts = {}
+    for o in detected_objects:
+        counts[o["label"]] = counts.get(o["label"], 0) + 1
+    print("Detected objects:")
+    for label, count in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"  {label}: {count}")
+
+    return detected_objects, counts
+```
+
+We run the detector on the Obama image:
+
+```{python}
+detect_objects("sample_image_0.jpg");
+```
+
+The detection results give us a structured representation of an image's contents that could feed downstream analysis --- counting protesters across images, identifying objects in campaign materials, or filtering image corpora by content.
+
+### Image captioning
+
+Image captioning models generate a natural-language description of an image, which is useful both for accessibility and for converting visual content into a format amenable to text analysis. We use [BLIP](https://huggingface.co/Salesforce/blip-image-captioning-base):
+
+```{python}
+captioner = pipeline(
+    "image-to-text", model="Salesforce/blip-image-captioning-base", device=device,
+)
+
+caption = captioner("sample_image_0.jpg")
+print(f"Caption: {caption[0]['generated_text']}")
+```
+
+Captions like these can be a useful intermediate representation: rather than analysing images directly, a researcher might caption a large corpus of images with BLIP and then apply text-based methods (topic modelling, classification, sentiment analysis) to the captions. This is a pragmatic way to bring visual content into a text-analysis workflow, though it does introduce the captioner's own biases and limitations.
+
+### Video classification
+
+Finally we look at video. The [VideoMAE](https://huggingface.co/MCG-NJU/videomae-base-finetuned-kinetics) model, fine-tuned on the Kinetics-400 activity dataset, classifies short clips into human-action categories. We download a sample clip:
+
+```{python}
+video_url = "https://assets.mixkit.co/videos/44468/44468-720.mp4"
+video_path = download(video_url, "sample_video.mp4")
+print(f"Downloaded video to {video_path}")
+```
+
+The classification function uses OpenCV to extract 16 evenly-spaced frames (which VideoMAE expects), runs them through the model, and returns the top predictions:
+
+```{python}
+def classify_video(video_path, model_name="MCG-NJU/videomae-base-finetuned-kinetics", top_k=5):
+    processor = VideoMAEImageProcessor.from_pretrained(model_name)
+    model = VideoMAEForVideoClassification.from_pretrained(model_name).to(device)
+
+    cap = cv2.VideoCapture(video_path)
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    indices = np.linspace(0, total_frames - 1, 16, dtype=int)
+
+    frames = []
+    for idx in indices:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(idx))
+        ret, frame = cap.read()
+        if ret:
+            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    cap.release()
+
+    while len(frames) < 16 and frames:
+        frames.append(frames[-1])
+
+    inputs = processor(frames, return_tensors="pt").to(device)
+    with torch.no_grad():
+        outputs = model(**inputs)
+        logits = outputs.logits
+
+    predicted_indices = torch.topk(logits, top_k).indices[0].cpu().numpy()
+    scores = torch.nn.functional.softmax(logits, dim=1)[0].cpu().numpy()
+    return [
+        {"label": model.config.id2label[int(idx)], "score": float(scores[int(idx)])}
+        for idx in predicted_indices
+    ]
+
+results = classify_video(video_path)
+
+print("Top predictions:")
+for i, r in enumerate(results, 1):
+    print(f"  {i}. {r['label']} ({r['score']:.4f})")
+
+plt.figure(figsize=(10, 6))
+labels = [r["label"] for r in results]
+scores = [r["score"] for r in results]
+plt.barh(range(len(labels)), scores, color='royalblue')
+plt.yticks(range(len(labels)), labels)
+plt.gca().invert_yaxis()
+plt.xlabel('Confidence Score')
+plt.title('Top Video Classification Predictions')
+plt.xlim(0, 1)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note}
+The pipelines and models used in this lab are general-purpose: trained on broad, web-scale datasets and not specifically tuned for political content. They are useful starting points and for many tasks (transcription, captioning, basic detection) they perform well out of the box. For more domain-specific applications --- identifying specific political figures, recognising campaign symbols, classifying types of political event --- you would typically fine-tune on labelled data of the kind discussed in @sec-week5.
+:::
 
 ## Readings
 

@@ -85,7 +85,216 @@ A critical challenge in explanation research is evaluation: how do we know if ex
 
 ## Lab
 
-*Content to be added.*
+In this lab we look under the hood of transformer-based classifiers using three interpretability libraries: [`transformers-interpret`](https://github.com/cdpierse/transformers-interpret) for word-level attribution, [`ferret`](https://github.com/g8a9/ferret) for benchmarking multiple explanation methods, and [`bertviz`](https://github.com/jessevig/bertviz) for visualising attention patterns. We work with sentiment, emotion, and image classifiers in turn.
+
+### Setting up
+
+```{python}
+import os
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import requests
+import numpy as np
+from PIL import Image
+
+from transformers import (
+    utils,
+    AutoModel,
+    AutoModelForSequenceClassification,
+    AutoModelForImageClassification,
+    AutoImageProcessor,
+    AutoTokenizer,
+)
+from transformers_interpret import (
+    SequenceClassificationExplainer,
+    MultiLabelClassificationExplainer,
+    ImageClassificationExplainer,
+)
+from bertviz import model_view, head_view
+```
+
+::: {.callout-note}
+Some of the libraries used in this lab --- particularly `bertviz` and `transformers-interpret` --- return rich HTML widgets that visualise attention or attribution scores in colour. These render nicely in the HTML version of the book; in the PDF you will see static placeholders or plain text. Where the visualisation is the point, the HTML version is the better way to engage with the material.
+:::
+
+### Feature attribution on text classification
+
+Feature attribution methods answer the question: which input tokens contributed most to the model's prediction? We start with a sentiment classifier from CardiffNLP, fine-tuned on Twitter:
+
+```{python}
+model_name = "cardiffnlp/twitter-roberta-base-sentiment-latest"
+sample_text = "I love you, I like you"
+
+model = AutoModelForSequenceClassification.from_pretrained(model_name)
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+cls_explainer = SequenceClassificationExplainer(model, tokenizer)
+```
+
+Running the explainer returns a list of `(token, attribution_score)` pairs:
+
+```{python}
+attributions = cls_explainer(sample_text)
+attributions
+```
+
+Each score tells us how strongly that token pushed the prediction towards the predicted class. We can check what the predicted class actually was:
+
+```{python}
+cls_explainer.predicted_class_name
+```
+
+The `.visualize()` method renders attribution as an HTML heatmap, with each token coloured by how much it contributed:
+
+```{python}
+cls_explainer.visualize();
+```
+
+#### Comparing explanation methods with Ferret
+
+Different attribution methods can give different answers about which tokens mattered. The [`ferret`](https://github.com/g8a9/ferret) library packages several methods (Integrated Gradients, SHAP, LIME, partition SHAP, gradient × input) and benchmarks them against each other.
+
+::: {.callout-warning}
+## Install note
+`ferret-xai` currently depends on `sentencepiece`, which does not build cleanly on Python 3.13. The code below is therefore not executed when the book is rendered. To run these cells yourself, use a Python 3.10 or 3.11 environment with `pip install ferret-xai`.
+:::
+
+```{python}
+#| eval: false
+from ferret import Benchmark
+
+sample_text = "You look stunning!"
+
+bench = Benchmark(model, tokenizer)
+explanations = bench.explain(sample_text, target=1)  # target=1: positive class
+bench.show_table(explanations)
+```
+
+The table would show the per-token attribution score given by each method. The same benchmark can evaluate the explanations themselves with faithfulness and plausibility metrics, helping us reason about *which* methods to trust for a given task:
+
+```{python}
+#| eval: false
+evaluations = bench.evaluate_explanations(explanations, target=1)
+bench.show_evaluation_table(evaluations)
+```
+
+#### Multi-label emotion attribution
+
+The same attribution machinery extends to multi-label classification. We use Jochen Hartmann's emotion detection model, which assigns probabilities to seven emotions:
+
+```{python}
+model_name = "j-hartmann/emotion-english-distilroberta-base"
+sample_text = (
+    "There were many aspects of the film I liked, but it was frightening and gross "
+    "in parts. My parents hated it."
+)
+
+model = AutoModelForSequenceClassification.from_pretrained(model_name)
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+cls_explainer = MultiLabelClassificationExplainer(model, tokenizer)
+
+cls_explainer(sample_text)
+```
+
+`.visualize()` now produces a separate heatmap per emotion, letting us inspect which words drove which prediction:
+
+```{python}
+cls_explainer.visualize();
+```
+
+This is particularly informative for ambiguous inputs: words like "frightening" and "gross" pull strongly towards fear and disgust respectively, while "hated" contributes to anger and disgust. The model is not picking a single label --- it is identifying multiple coexisting emotional signals.
+
+### Visualising transformer attention
+
+Attribution methods focus on the *inputs*. Attention visualisation lets us peer inside the model itself, looking at how tokens attend to each other across layers and heads. We use [`bertviz`](https://github.com/jessevig/bertviz) for this, on a small distilled BERT:
+
+```{python}
+model_name = "microsoft/xtremedistil-l12-h384-uncased"
+input_text = "The cat sat on the mat"
+
+utils.logging.set_verbosity_error()  # Silence routine warnings
+
+model = AutoModel.from_pretrained(model_name, output_attentions=True)
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+inputs = tokenizer.encode(input_text, return_tensors='pt')
+outputs = model(inputs)
+attention = outputs[-1]
+tokens = tokenizer.convert_ids_to_tokens(inputs[0])
+```
+
+The `model_view` provides a bird's-eye view of attention across all 12 layers and all attention heads:
+
+```{python}
+model_view(attention, tokens)
+```
+
+The `head_view` zooms into one or two layers at a time, showing how each token attends to every other for the heads in that layer:
+
+```{python}
+head_view(attention, tokens)
+```
+
+Both views are interactive, so they only work in the web version of this book.
+
+### Feature attribution on image classification
+
+Attribution methods also extend to vision transformers. We use Google's ViT model and the `transformers-interpret` `ImageClassificationExplainer`. The image is a photo of two cats lying on a sofa:
+
+```{python}
+model_name = "google/vit-base-patch16-224"
+image_link = (
+    "https://huggingface.co/datasets/huggingface/cats-image/resolve/main/cats_image.jpeg"
+)
+
+model = AutoModelForImageClassification.from_pretrained(model_name)
+feature_extractor = AutoImageProcessor.from_pretrained(model_name)
+
+response = requests.get(image_link, headers={"User-Agent": "Mozilla/5.0"}, stream=True)
+image = Image.open(response.raw).convert("RGB")
+image_array = np.array(image)
+
+image_classification_explainer = ImageClassificationExplainer(
+    model=model, feature_extractor=feature_extractor,
+)
+image_attributions = image_classification_explainer(image_array)
+```
+
+The explainer supports several visualisation modes. The **heatmap** shows raw attribution as a colour overlay:
+
+```{python}
+image_classification_explainer.visualize(
+    method="heatmap", side_by_side=True, outlier_threshold=0.03,
+);
+```
+
+The **overlay** plots attribution values directly on the original image:
+
+```{python}
+image_classification_explainer.visualize(
+    method="overlay", side_by_side=True, outlier_threshold=0.03,
+);
+```
+
+The **masked image** view blacks out parts of the image that did not contribute to the prediction:
+
+```{python}
+image_classification_explainer.visualize(
+    method="masked_image", side_by_side=True, outlier_threshold=0.03,
+);
+```
+
+The **alpha scaling** view varies transparency according to importance:
+
+```{python}
+image_classification_explainer.visualize(
+    method="alpha_scaling", side_by_side=True, outlier_threshold=0.03,
+);
+```
+
+::: {.callout-warning}
+## Plausibility ≠ faithfulness
+Attribution methods are useful but should not be treated as ground truth. Different methods give different rankings on the same input; visualisations can be misleadingly compelling without being a faithful account of the model's actual computation. As discussed in the lecture, faithfulness and plausibility are distinct criteria, and the methods that look most informative to a human are not always those that best reflect the model's internal process. Use multiple methods, prefer those with quantitative faithfulness evaluations (as in `ferret`), and treat single-method visualisations as exploratory.
+:::
 
 ## Readings
 

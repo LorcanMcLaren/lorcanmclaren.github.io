@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -43,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -63,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddb35029d9e2aad84ae56a9367ec927f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cdb3448c9767e670b185e96db17e876c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,6 +128,10 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="https://unpkg.com/@jupyter-widgets/html-manager@*/dist/embed-amd.js" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
@@ -307,6 +346,12 @@ div.csl-indent {
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Cite</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -464,7 +509,15 @@ div.csl-indent {
   <li><a href="#applications-in-political-science" id="toc-applications-in-political-science" class="nav-link" data-scroll-target="#applications-in-political-science"><span class="header-section-number">4.1.8</span> Applications in political science</a></li>
   <li><a href="#considerations" id="toc-considerations" class="nav-link" data-scroll-target="#considerations"><span class="header-section-number">4.1.9</span> Considerations</a></li>
   </ul></li>
-  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">4.2</span> Lab</a></li>
+  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">4.2</span> Lab</a>
+  <ul class="collapse">
+  <li><a href="#setting-up" id="toc-setting-up" class="nav-link" data-scroll-target="#setting-up"><span class="header-section-number">4.2.1</span> Setting up</a></li>
+  <li><a href="#using-pipelines" id="toc-using-pipelines" class="nav-link" data-scroll-target="#using-pipelines"><span class="header-section-number">4.2.2</span> Using pipelines</a></li>
+  <li><a href="#working-with-tokenizers" id="toc-working-with-tokenizers" class="nav-link" data-scroll-target="#working-with-tokenizers"><span class="header-section-number">4.2.3</span> Working with tokenizers</a></li>
+  <li><a href="#preparing-the-dataset" id="toc-preparing-the-dataset" class="nav-link" data-scroll-target="#preparing-the-dataset"><span class="header-section-number">4.2.4</span> Preparing the dataset</a></li>
+  <li><a href="#fine-tuning-the-model" id="toc-fine-tuning-the-model" class="nav-link" data-scroll-target="#fine-tuning-the-model"><span class="header-section-number">4.2.5</span> Fine-tuning the model</a></li>
+  <li><a href="#using-the-fine-tuned-model" id="toc-using-the-fine-tuned-model" class="nav-link" data-scroll-target="#using-the-fine-tuned-model"><span class="header-section-number">4.2.6</span> Using the fine-tuned model</a></li>
+  </ul></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings"><span class="header-section-number">4.3</span> Readings</a></li>
   </ul>
 </nav>
@@ -577,7 +630,438 @@ Week 4
 </section>
 <section id="lab" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="lab"><span class="header-section-number">4.2</span> Lab</h2>
-<p><em>Content to be added.</em></p>
+<p>The 🤗 Transformers library provides thousands of pretrained models for tasks ranging from classification and information extraction to question answering, summarisation, translation, and text generation. In this lab we work with three core capabilities: using off-the-shelf pipelines for inference, inspecting how tokenizers prepare text for the model, and fine-tuning a transformer on our own labelled data.</p>
+<section id="setting-up" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="setting-up"><span class="header-section-number">4.2.1</span> Setting up</h3>
+<p>We import the libraries we will use throughout. Most of the action is in the <code>transformers</code> library, supplemented by <code>datasets</code> for handling training data and the usual data-science stack:</p>
+<div id="a0cb92ea" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> datasets</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> (</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    pipeline,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    AutoTokenizer,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    AutoModelForSequenceClassification,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    TrainingArguments,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    Trainer,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Throughout this lab we will use a small set of example sentences spanning a few different policy areas, which will let us probe what models predict before we move to the full Dáil corpus:</p>
+<div id="00a616dd" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>texts <span class="op">=</span> [</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Climate change is destroying our planet."</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Workers deserve better pay and working conditions."</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The housing crisis is leaving many families homeless."</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Our military needs more funding to ensure national security."</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Educational reforms are creating brighter opportunities for students."</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Healthcare innovations are saving more lives than ever before."</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Scientific breakthroughs offer hope for disease treatment."</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Green technology investments are driving economic growth."</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Digital transformation is revolutionizing public services."</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="using-pipelines" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="using-pipelines"><span class="header-section-number">4.2.2</span> Using pipelines</h3>
+<p>The <code>pipeline()</code> abstraction in 🤗 Transformers wraps tokenisation, model inference, and post-processing into a single callable. It is the easiest way to apply a pre-trained model to a new task. We start with sentiment analysis. When no model name is given, the pipeline falls back to a sensible default (a DistilBERT model fine-tuned on the SST-2 movie review dataset):</p>
+<div id="e9692333" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'cuda'</span> <span class="cf">if</span> torch.cuda.is_available()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">'mps'</span> <span class="cf">if</span> torch.backends.mps.is_available()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">'cpu'</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sentiment_classifier <span class="op">=</span> pipeline(<span class="st">"sentiment-analysis"</span>, device<span class="op">=</span>device)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> sentiment_classifier(texts)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> text, result <span class="kw">in</span> <span class="bu">zip</span>(texts, results):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Text: </span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Sentiment: </span><span class="sc">{</span>result[<span class="st">'label'</span>]<span class="sc">}</span><span class="ss">, Score: </span><span class="sc">{</span>result[<span class="st">'score'</span>]<span class="sc">:.4f}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Using device: mps</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Text: Climate change is destroying our planet.
+  Sentiment: NEGATIVE, Score: 0.9996
+
+Text: Workers deserve better pay and working conditions.
+  Sentiment: NEGATIVE, Score: 0.9970
+
+Text: The housing crisis is leaving many families homeless.
+  Sentiment: NEGATIVE, Score: 0.9980
+
+Text: Our military needs more funding to ensure national security.
+  Sentiment: NEGATIVE, Score: 0.9985
+
+Text: Educational reforms are creating brighter opportunities for students.
+  Sentiment: POSITIVE, Score: 0.9994
+
+Text: Healthcare innovations are saving more lives than ever before.
+  Sentiment: POSITIVE, Score: 0.9996
+
+Text: Scientific breakthroughs offer hope for disease treatment.
+  Sentiment: POSITIVE, Score: 0.9906
+
+Text: Green technology investments are driving economic growth.
+  Sentiment: POSITIVE, Score: 0.9997
+
+Text: Digital transformation is revolutionizing public services.
+  Sentiment: POSITIVE, Score: 0.9989
+</code></pre>
+</div>
+</div>
+<p>The default model classifies texts as <code>POSITIVE</code> or <code>NEGATIVE</code> and returns a confidence score. The results are intuitively reasonable, though note that “sentiment” as defined by this model is closer to “valence” than to political stance: a sentence about the housing <em>crisis</em> is rated negative because of the negative connotation of “crisis”, not because the speaker is taking a critical position.</p>
+<p>Sentiment is a useful but limited signal. We often care about a more substantive distinction — for instance, which policy area a text concerns. We can ask the model to choose between candidate labels without any training data, using <em>zero-shot classification</em>. Behind the scenes this uses a model trained on natural language inference to score how plausibly each label “applies to” the text:</p>
+<div id="bf4c58f6" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>candidate_labels <span class="op">=</span> [<span class="st">'environment'</span>, <span class="st">'economy'</span>, <span class="st">'social policy'</span>, <span class="st">'education'</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>zero_shot_classifier <span class="op">=</span> pipeline(<span class="st">"zero-shot-classification"</span>, device<span class="op">=</span>device)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> text <span class="kw">in</span> texts:</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> zero_shot_classifier(text, candidate_labels)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Text: </span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, score <span class="kw">in</span> <span class="bu">zip</span>(result[<span class="st">'labels'</span>], result[<span class="st">'scores'</span>]):</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>score<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Text: Climate change is destroying our planet.
+  environment: 0.9902
+  social policy: 0.0040
+  economy: 0.0031
+  education: 0.0027
+
+Text: Workers deserve better pay and working conditions.
+  social policy: 0.5772
+  economy: 0.3754
+  environment: 0.0400
+  education: 0.0074
+
+Text: The housing crisis is leaving many families homeless.
+  social policy: 0.7477
+  environment: 0.1125
+  economy: 0.1098
+  education: 0.0299
+
+Text: Our military needs more funding to ensure national security.
+  environment: 0.3445
+  economy: 0.3222
+  social policy: 0.1959
+  education: 0.1375
+
+Text: Educational reforms are creating brighter opportunities for students.
+  education: 0.9863
+  environment: 0.0057
+  economy: 0.0054
+  social policy: 0.0026
+
+Text: Healthcare innovations are saving more lives than ever before.
+  economy: 0.4199
+  social policy: 0.3009
+  environment: 0.1715
+  education: 0.1078
+
+Text: Scientific breakthroughs offer hope for disease treatment.
+  environment: 0.3293
+  economy: 0.2948
+  social policy: 0.2075
+  education: 0.1685
+
+Text: Green technology investments are driving economic growth.
+  economy: 0.8638
+  environment: 0.1303
+  social policy: 0.0037
+  education: 0.0022
+
+Text: Digital transformation is revolutionizing public services.
+  environment: 0.2992
+  economy: 0.2861
+  social policy: 0.2627
+  education: 0.1520</code></pre>
+</div>
+</div>
+<p>The model performs well on texts that map clearly onto one label (“Climate change is destroying our planet” → environment), but struggles on texts that straddle categories or do not fit any of the candidates well (“Digital transformation is revolutionizing public services”). Zero-shot classification is powerful because it requires no labelled data, but its quality depends heavily on how well your candidate labels carve up the space.</p>
+</section>
+<section id="working-with-tokenizers" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="working-with-tokenizers"><span class="header-section-number">4.2.3</span> Working with tokenizers</h3>
+<p>Before a transformer can process text, the text must be converted into a sequence of integer token IDs. The <em>tokenizer</em> is the component that does this. Different model families use different tokenization schemes, so the tokenizer must match the model.</p>
+<p>DistilBERT uses a subword tokenizer called WordPiece. We can load the tokenizer separately from the model and inspect what it produces:</p>
+<div id="f90cafb8" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Climate change requires urgent global action."</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>tokenizer <span class="op">=</span> AutoTokenizer.from_pretrained(<span class="st">"distilbert/distilbert-base-uncased"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>encoded <span class="op">=</span> tokenizer(text)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> tokenizer.convert_ids_to_tokens(encoded[<span class="st">'input_ids'</span>])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Input IDs:"</span>, encoded[<span class="st">'input_ids'</span>])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tokens:"</span>, tokens)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Input IDs: [101, 4785, 2689, 5942, 13661, 3795, 2895, 1012, 102]
+Tokens: ['[CLS]', 'climate', 'change', 'requires', 'urgent', 'global', 'action', '.', '[SEP]']</code></pre>
+</div>
+</div>
+<p>Three things to notice:</p>
+<ul>
+<li>The text has been lowercased (<code>Climate</code> → <code>climate</code>). This particular model is “uncased”.</li>
+<li>Punctuation is treated as a separate token.</li>
+<li>The sequence is wrapped in special tokens <code>[CLS]</code> (start) and <code>[SEP]</code> (end). These are model-specific markers that BERT-family models expect.</li>
+</ul>
+<p>Tokenizers can struggle with anything they didn’t see during training. The next text mixes numbers, an unusual capitalisation pattern, and an emoji:</p>
+<div id="c3237819" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>special_text <span class="op">=</span> <span class="st">"In 2023, CO2 emissions reached 36.8Gt 😢"</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>encoded <span class="op">=</span> tokenizer(special_text)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> tokenizer.convert_ids_to_tokens(encoded[<span class="st">'input_ids'</span>])</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tokens:"</span>, tokens)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Tokens: ['[CLS]', 'in', '202', '##3', ',', 'co', '##2', 'emissions', 'reached', '36', '.', '8', '##gt', '[UNK]', '[SEP]']</code></pre>
+</div>
+</div>
+<p>The number <code>2023</code> is split into <code>202</code> and <code>##3</code>, where the <code>##</code> prefix indicates a subword continuation. <code>36.8Gt</code> is broken down into several pieces. The emoji becomes <code>[UNK]</code> (unknown token) because DistilBERT was not trained on emoji. Modern multilingual tokenizers handle emoji and unusual scripts more gracefully, but <code>[UNK]</code> tokens still arise in practice and are worth checking for.</p>
+</section>
+<section id="preparing-the-dataset" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="preparing-the-dataset"><span class="header-section-number">4.2.4</span> Preparing the dataset</h3>
+<p>To fine-tune a model we need labelled training data. We return to the Dáil speeches dataset and use the Comparative Agendas Project policy area codes as labels. First, load and filter to 2019:</p>
+<div id="e7c52cf8" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>policyarea_mapping <span class="op">=</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>: <span class="st">"Macroeconomics"</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span>: <span class="st">"Civil Rights"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">3</span>: <span class="st">"Health"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="dv">4</span>: <span class="st">"Agriculture"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">5</span>: <span class="st">"Labor"</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="dv">6</span>: <span class="st">"Education"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">7</span>: <span class="st">"Environment"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="dv">8</span>: <span class="st">"Energy"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="dv">9</span>: <span class="st">"Immigration"</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="dv">10</span>: <span class="st">"Transportation"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="dv">12</span>: <span class="st">"Law and Crime"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="dv">13</span>: <span class="st">"Social Welfare"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="dv">14</span>: <span class="st">"Housing"</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="dv">15</span>: <span class="st">"Domestic Commerce"</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="dv">16</span>: <span class="st">"Defense"</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="dv">17</span>: <span class="st">"Technology"</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="dv">18</span>: <span class="st">"Foreign Trade"</span>,</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="dv">19</span>: <span class="st">"International Affairs"</span>,</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="dv">20</span>: <span class="st">"Government Operations"</span>,</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="dv">21</span>: <span class="st">"Public Lands"</span>,</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    <span class="dv">23</span>: <span class="st">"Culture"</span>,</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../data/dail-speeches.csv"</span>, low_memory<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'date'</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">'date'</span>], <span class="bu">format</span><span class="op">=</span><span class="st">'</span><span class="sc">%d</span><span class="st">/%m/%Y'</span>)</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[df[<span class="st">'date'</span>].dt.year <span class="op">==</span> <span class="dv">2019</span>]</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"policy_label"</span>] <span class="op">=</span> df[<span class="st">"policyarea"</span>].<span class="bu">map</span>(policyarea_mapping)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">"policy_label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The Comparative Agendas Project policy area codes form a fixed taxonomy. Let’s see how 2019 Dáil sentences are distributed across these areas:</p>
+<div id="ee15224b" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sns.countplot(y<span class="op">=</span><span class="st">"policy_label"</span>, data<span class="op">=</span>df, order<span class="op">=</span>df[<span class="st">"policy_label"</span>].value_counts().index)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Distribution of Policy Areas"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-04_files/figure-html/cell-9-output-1.png" width="1141" height="758" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The most populous category by a wide margin is “Government Operations”. Inspecting a sample of these sentences:</p>
+<div id="f37fd35b" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df[df[<span class="st">'policy_label'</span>] <span class="op">==</span> <span class="st">'Government Operations'</span>][<span class="st">'text'</span>].head(<span class="dv">10</span>).tolist()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>['I want Deputies to listen carefully.',
+ "Before we begin Leaders' Questions, I remind Members of the time limits for this item set out in Standing Order 29.",
+ 'As the Members are well aware, the Standing Order allows three minutes for the initial question and response and one minute for each supplementary question and response.',
+ 'There was quite a bit of criticism at the meeting of the Business Committee on Thursday last, which I chaired.',
+ 'Before we come to the Order of Business, I remind other speakers that I will try to ensure that we deal with it as set out in Standing Orders so that we do not have Second Stage speeches or questions about constituency matters.',
+ 'Members should remember that in the past it was two minutes and a minute and it was extended then to provide additional time.',
+ 'Thank you, a Leas-Cheann Comhairle.',
+ 'I will get to all Members.',
+ 'Yes.',
+ "Was the Government's response due to ignorance or gross incompetence?"]</code></pre>
+</div>
+</div>
+<p>These are largely procedural utterances — chairing the chamber, reminders about Standing Orders, motions to adjourn — rather than substantive policy content. Including them in a classifier would teach the model to predict “Government Operations” whenever it sees procedural language, which is not particularly useful for studying policy. We drop them:</p>
+<div id="d916255b" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[df[<span class="st">'policy_label'</span>] <span class="op">!=</span> <span class="st">'Government Operations'</span>]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>policyarea_mapping_active <span class="op">=</span> {k: v <span class="cf">for</span> k, v <span class="kw">in</span> policyarea_mapping.items() <span class="cf">if</span> k <span class="op">!=</span> <span class="dv">20</span>}</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sns.countplot(y<span class="op">=</span><span class="st">"policy_label"</span>, data<span class="op">=</span>df, order<span class="op">=</span>df[<span class="st">"policy_label"</span>].value_counts().index)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Distribution of Policy Areas (excluding Government Operations)"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-04_files/figure-html/cell-11-output-1.png" width="1141" height="758" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="fine-tuning-the-model" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="fine-tuning-the-model"><span class="header-section-number">4.2.5</span> Fine-tuning the model</h3>
+<p>Fine-tuning adjusts the weights of a pre-trained transformer on our labelled data. We use DistilBERT, a smaller, faster version of BERT that retains most of its performance and trains comfortably on consumer hardware.</p>
+<p>We first build a clean mapping between policy-area names and integer label IDs. The model needs sequential integers in <code>[0, num_labels)</code>; the integer codes in our <code>policyarea_mapping</code> (which skip 11 and 22) won’t work directly. We construct <code>id2label</code> and <code>label2id</code> from the policy-area names:</p>
+<div id="1a33f1d2" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>label_list <span class="op">=</span> <span class="bu">list</span>(policyarea_mapping_active.values())</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>id2label <span class="op">=</span> {i: name <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(label_list)}</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>label2id <span class="op">=</span> {name: i <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(label_list)}</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>num_labels <span class="op">=</span> <span class="bu">len</span>(label_list)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.assign(label_id<span class="op">=</span>df[<span class="st">"policy_label"</span>].<span class="bu">map</span>(label2id).astype(<span class="st">"int64"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We then sample 500 rows for fast demonstration, build a Hugging Face <code>Dataset</code>, tokenize, and split into train/test:</p>
+<div id="d776ab80" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> preprocess(example):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    encoding <span class="op">=</span> tokenizer(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        example[<span class="st">"text"</span>], truncation<span class="op">=</span><span class="va">True</span>, padding<span class="op">=</span><span class="st">"max_length"</span>, max_length<span class="op">=</span><span class="dv">512</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    encoding[<span class="st">"labels"</span>] <span class="op">=</span> example[<span class="st">"label_id"</span>]</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> encoding</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>df_sample <span class="op">=</span> df.sample(n<span class="op">=</span><span class="dv">500</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>policy_dataset <span class="op">=</span> datasets.Dataset.from_pandas(df_sample[[<span class="st">"text"</span>, <span class="st">"label_id"</span>]])</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>policy_dataset <span class="op">=</span> policy_dataset.<span class="bu">map</span>(preprocess, batched<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>policy_dataset <span class="op">=</span> policy_dataset.train_test_split(test_size<span class="op">=</span><span class="fl">0.2</span>, seed<span class="op">=</span><span class="dv">42</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<script type="application/vnd.jupyter.widget-view+json">
+{"model_id":"71a65e05bfbd44fcb75658959a086cd9","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+</script>
+</div>
+</div>
+<p>We initialise a <code>distilbert-base-uncased</code> model with a fresh classification head sized to our number of policy areas, and move it to whichever accelerator is available:</p>
+<div id="48915dc7" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>policy_model <span class="op">=</span> AutoModelForSequenceClassification.from_pretrained(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"distilbert/distilbert-base-uncased"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    num_labels<span class="op">=</span>num_labels,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    id2label<span class="op">=</span>id2label,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    label2id<span class="op">=</span>label2id,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>).to(device)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The <code>Trainer</code> API takes care of the training loop. We set up training arguments with conservative hyperparameters: a learning rate of <code>2e-5</code>, a small batch size of 4, three epochs, with evaluation after each epoch:</p>
+<div id="d3c32478" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>training_args <span class="op">=</span> TrainingArguments(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    output_dir<span class="op">=</span><span class="st">"policy-classifier"</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    learning_rate<span class="op">=</span><span class="fl">2e-5</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    per_device_train_batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    per_device_eval_batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    num_train_epochs<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    weight_decay<span class="op">=</span><span class="fl">0.01</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    eval_strategy<span class="op">=</span><span class="st">"epoch"</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    save_strategy<span class="op">=</span><span class="st">"epoch"</span>,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    load_best_model_at_end<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    report_to<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>trainer <span class="op">=</span> Trainer(</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span>policy_model,</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    args<span class="op">=</span>training_args,</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    train_dataset<span class="op">=</span>policy_dataset[<span class="st">"train"</span>],</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    eval_dataset<span class="op">=</span>policy_dataset[<span class="st">"test"</span>],</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>trainer.train()</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>eval_results <span class="op">=</span> trainer.evaluate()</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Evaluation Results:"</span>, eval_results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+      
+      <progress value="300" max="300" style="width:300px; height:20px; vertical-align: middle;"></progress>
+      [300/300 05:46, Epoch 3/3]
+    </div>
+    
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Epoch</th>
+<th data-quarto-table-cell-role="th">Training Loss</th>
+<th data-quarto-table-cell-role="th">Validation Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>No log</td>
+<td>2.770473</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>No log</td>
+<td>2.571649</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>No log</td>
+<td>2.492831</td>
+</tr>
+</tbody>
+</table>
+<p>
+</p></div>
+<div class="cell-output cell-output-display">
+
+    <div>
+      
+      <progress value="25" max="25" style="width:300px; height:20px; vertical-align: middle;"></progress>
+      [25/25 00:07]
+    </div>
+    
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Evaluation Results: {'eval_loss': 2.492830991744995, 'eval_runtime': 7.8342, 'eval_samples_per_second': 12.765, 'eval_steps_per_second': 3.191, 'epoch': 3.0}</code></pre>
+</div>
+</div>
+<p>A short word on each of these hyperparameters: the <em>learning rate</em> controls how much the model’s weights change at each step — too high and training is unstable, too low and the model fails to learn. <em>Batch size</em> is the number of examples processed in one forward/backward pass; larger batches give more stable gradient estimates at the cost of memory. An <em>epoch</em> is one full pass over the training data; more epochs generally improve performance up to a point, beyond which the model starts overfitting (memorising rather than generalising). Evaluating after each epoch lets us track the model’s performance on held-out data during training, and <code>load_best_model_at_end=True</code> ensures we keep the checkpoint with the best evaluation loss rather than the most recent one.</p>
+</section>
+<section id="using-the-fine-tuned-model" class="level3" data-number="4.2.6">
+<h3 data-number="4.2.6" class="anchored" data-anchor-id="using-the-fine-tuned-model"><span class="header-section-number">4.2.6</span> Using the fine-tuned model</h3>
+<p>We define a small prediction function that takes a new piece of text, runs it through the tokenizer and model, and returns the predicted policy area:</p>
+<div id="5b67b267" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_policy(text):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    inputs <span class="op">=</span> tokenizer(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>        text, return_tensors<span class="op">=</span><span class="st">"pt"</span>, truncation<span class="op">=</span><span class="va">True</span>, padding<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    ).to(device)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        outputs <span class="op">=</span> policy_model(<span class="op">**</span>inputs)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>        probs <span class="op">=</span> torch.nn.functional.softmax(outputs.logits, dim<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        predicted_id <span class="op">=</span> torch.argmax(probs).item()</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    predicted_policy <span class="op">=</span> policy_model.config.id2label[predicted_id]</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    confidence <span class="op">=</span> probs[<span class="dv">0</span>][predicted_id].item()</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> predicted_policy, confidence</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>test_texts <span class="op">=</span> df_sample[<span class="st">'text'</span>].sample(n<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">42</span>).tolist()</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> text <span class="kw">in</span> test_texts:</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    policy, confidence <span class="op">=</span> predict_policy(text)</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Text: </span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Predicted Policy Area: </span><span class="sc">{</span>policy<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Confidence: </span><span class="sc">{</span>confidence<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Text: Now they have been given another cod of a promise and it has been put off until 2022.
+Predicted Policy Area: Housing
+Confidence: 0.1374
+
+Text: The credit unions provide the change for the pubs and shops and they provide all the various facilities required.
+Predicted Policy Area: Housing
+Confidence: 0.1462
+
+Text: The comprehensive anti-tobacco legislation of 2002, coupled with the smoking ban of 2004, helped to de-normalise smoking and allowed for worker safety, while also preventing younger generations from engaging in a killer habit.
+Predicted Policy Area: Health
+Confidence: 0.1377</code></pre>
+</div>
+</div>
+<p>With only 500 training examples spread across roughly twenty classes, the fine-tuned model has very little to learn from — and the confidence scores it returns are correspondingly low. Despite this, predictions on individual sentences are often plausible. Scaling up the training set (and the number of epochs) typically improves performance substantially, at the cost of compute time. We return to questions of validation and performance measurement next week.</p>
+</section>
 </section>
 <section id="readings" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="readings"><span class="header-section-number">4.3</span> Readings</h2>
@@ -607,6 +1091,9 @@ Widmann, Tobias, and Maximilian Wich. 2023. <span>“Creating and <span>Comparin
 </section>
 
 </main> <!-- /main -->
+<script type="application/vnd.jupyter.widget-state+json">
+{"state":{"08b806e5d99c4bbca7c180a8a92de283":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"118196010c31455a9695e33ca685066f":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"16cb062ba76a4ed892373d6ad2bce74e":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"302b1508ef254f82ba26ff18d6ae1327":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_ce97245b4e594144b6e627f50e57a3c1","placeholder":"​","style":"IPY_MODEL_16cb062ba76a4ed892373d6ad2bce74e","tabbable":null,"tooltip":null,"value":"Map: 100%"}},"5927b8ff591c44c1b8504a3da3700db9":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"5e321688410a49d08b8b961ddf3d84c7":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"success","description":"","description_allow_html":false,"layout":"IPY_MODEL_e886ac36801749b59e94bac5d903bd5d","max":500,"min":0,"orientation":"horizontal","style":"IPY_MODEL_08b806e5d99c4bbca7c180a8a92de283","tabbable":null,"tooltip":null,"value":500}},"71a65e05bfbd44fcb75658959a086cd9":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_302b1508ef254f82ba26ff18d6ae1327","IPY_MODEL_5e321688410a49d08b8b961ddf3d84c7","IPY_MODEL_9a0c87a17ee24de59e774de3f0d32ae3"],"layout":"IPY_MODEL_5927b8ff591c44c1b8504a3da3700db9","tabbable":null,"tooltip":null}},"8648edd509334f6b8c74248a25998f5d":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"9a0c87a17ee24de59e774de3f0d32ae3":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_118196010c31455a9695e33ca685066f","placeholder":"​","style":"IPY_MODEL_8648edd509334f6b8c74248a25998f5d","tabbable":null,"tooltip":null,"value":" 500/500 [00:00&lt;00:00, 4944.18 examples/s]"}},"ce97245b4e594144b6e627f50e57a3c1":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"e886ac36801749b59e94bac5d903bd5d":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}}},"version_major":2,"version_minor":0}
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

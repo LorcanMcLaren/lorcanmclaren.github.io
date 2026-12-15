@@ -94,7 +94,240 @@ Beyond synthetic data generation, generative models can assist with classificati
 
 ## Lab
 
-*Content to be added.*
+In this lab we make first contact with generative language models through the 🤗 Transformers library. We start with a small open model that runs on any machine, then move to a gated, larger model accessed through the Hugging Face Hub. We finish with a practical application: using a generative model to assign descriptive labels to topics extracted by BERTopic from the Dáil corpus.
+
+### Setting up
+
+We import the libraries we will use. The `transformers` library hides most of the complexity behind a `pipeline` abstraction, and we reuse `BERTopic` from Week 2:
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+from transformers import pipeline
+from bertopic import BERTopic
+```
+
+The first thing to figure out is what device to run on. Generative models are noticeably slow on CPU, so picking up a GPU (CUDA on NVIDIA cards, MPS on Apple Silicon) makes a meaningful difference:
+
+```{python}
+device = (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+print(f"Using device: {device}")
+```
+
+### Working with the Hugging Face pipeline API
+
+The `pipeline()` function is the easiest way to use a pre-trained generative model. We start with `distilgpt2`, a small, distilled version of GPT-2 that is fast enough to play with on any machine:
+
+```{python}
+generator = pipeline('text-generation', model='distilgpt2', device=device)
+
+prompt = "Climate change is a major challenge that"
+result = generator(prompt, max_new_tokens=50, num_return_sequences=1)
+print(result[0]['generated_text'])
+```
+
+`distilgpt2` is a *base* generative model: it was trained only to predict the next token, not to follow instructions or hold a conversation. Its output reads like a plausible continuation of the prompt but rarely answers anything meaningfully. Instruction-tuned models (which we move to shortly) behave very differently.
+
+The pipeline abstraction also supports specialised tasks like question answering. Given a piece of text (the *context*) and a question, the model returns a span from the context as the answer:
+
+```{python}
+context = """
+The Dáil is the lower house of the Oireachtas (Irish parliament). It consists of 160 members,
+known as Teachta Dála (TD). TDs represent 39 constituencies and are directly elected
+for at least once every five years under the system of proportional representation by
+means of the single transferable vote. The Dáil's powers consist primarily of passing laws
+and nominating the Taoiseach (head of government).
+"""
+
+question = "How many members are in the Dáil?"
+
+qa_pipeline = pipeline('question-answering', device=device)
+answer = qa_pipeline(question=question, context=context)
+print(f"Answer: {answer['answer']}")
+```
+
+When no model is specified, the pipeline picks a sensible default for the task --- here a DistilBERT model fine-tuned on the SQuAD question-answering dataset. Worth noting that this is *extractive* QA: the model selects a span from the context rather than generating a free-form answer.
+
+### Working with gated generative models
+
+Most state-of-the-art open-source LLMs --- including Meta's Llama family and Google's Gemma family --- are *gated* on Hugging Face. To use them you must accept the model's licence on the Hub and authenticate locally with `huggingface-cli login`. Once you have done so, loading a gated model with the pipeline API is no different from loading a public one. We use `gemma-3-1b-it`, the 1 billion parameter instruction-tuned variant of Google's Gemma 3:
+
+```{python}
+pipe = pipeline(
+    "text-generation",
+    model="google/gemma-3-1b-it",
+    model_kwargs={"torch_dtype": torch.bfloat16},
+    device=device,
+)
+```
+
+Instruction-tuned chat models expect input in a *chat template* format: a list of message dicts with `role` and `content` fields. We wrap the pipeline call in a small helper function so that the rest of the lab can pass plain strings:
+
+```{python}
+def generate_text(prompt, max_length=150):
+    messages = [{"role": "user", "content": prompt}]
+    outputs = pipe(messages, max_new_tokens=max_length)
+    return outputs[0]["generated_text"][-1]["content"].strip()
+```
+
+A simple test:
+
+```{python}
+prompt = "Who are you? Please, answer in pirate-speak."
+response = generate_text(prompt, max_length=150)
+print("Prompt:", prompt)
+print("\nResponse:\n", response)
+```
+
+A more substantive query about Irish politics:
+
+```{python}
+prompt = "Summarise the key positions of the main Irish political parties"
+response = generate_text(prompt, max_length=250)
+print("Prompt:", prompt)
+print("\nResponse:\n", response)
+```
+
+Even a model of this size shows reasonable knowledge of Irish political parties, picked up from its pre-training data. But it is also prone to errors: facts can be slightly wrong, party positions can be oversimplified, and details about leadership change frequently and may be out of date. We will look at how to manage these failure modes in coming weeks.
+
+### Using LLMs for topic labelling
+
+We now apply the model to a real task. Topic models like BERTopic produce clusters of co-occurring words, but they do not assign human-readable names. Researchers traditionally inspect the top words of each topic and label by hand. We can instead ask a generative model to do this.
+
+We load the Dáil corpus, restrict to 2019, and reconstruct whole speeches from sentences, as in Week 2:
+
+```{python}
+df = pd.read_csv("../data/dail-speeches.csv", low_memory=False)
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df = df[df['date'].dt.year == 2019]
+
+df = df.sort_values(by=['instance_id'])
+df['speech_text'] = df.groupby(['date', 'speechnumber'])['text'].transform(' '.join)
+df_speeches = df.drop_duplicates(subset=['date', 'speechnumber']).reset_index(drop=True)
+df_speeches = df_speeches.drop(
+    ['instance_id', 'text', 'paragraphnumber', 'sentencenumber'], axis=1,
+)
+print(f"Number of speeches: {len(df_speeches)}")
+```
+
+To keep the topic model fit short, we sample 5,000 speeches:
+
+```{python}
+np.random.seed(42)
+df_sample = df_speeches.sample(n=5000, random_state=42)
+texts = df_sample['speech_text'].tolist()
+
+topic_model = BERTopic()
+topics, probs = topic_model.fit_transform(texts)
+```
+
+We inspect the most prevalent topics. As before, topic `-1` is an outlier catch-all and we ignore it:
+
+```{python}
+topic_info = topic_model.get_topic_info()
+print(f"Number of topics found: {len(topic_info) - 1}")
+topic_info.head(10)
+```
+
+And the top words for each of the first few topics:
+
+```{python}
+all_topics = list(range(min(15, len(topic_info) - 1)))
+
+for topic_id in all_topics[:5]:
+    print(f"Topic {topic_id}:")
+    for word, score in topic_model.get_topic(topic_id)[:10]:
+        print(f"  {word}: {score:.3f}")
+    print()
+```
+
+We now define a helper that takes the top words of a topic, prompts the LLM to generate a concise label, and returns the response. We constrain the model to a short answer (a 3--5 word label) so that the output is usable as a topic name. Small chat models tend to add preambles or offer several options, so the prompt asks for the label only, and the function keeps just the first line of the response:
+
+```{python}
+def generate_topic_label(topic_words, top_n=15):
+    words_str = ", ".join([word for word, _ in topic_words[:top_n]])
+    prompt = (
+        "I have extracted a topic from parliamentary speeches with the following "
+        f"keywords: {words_str}. Provide a concise label (3-5 words maximum) for "
+        "this topic. The label should be specific and descriptive. Respond with "
+        "the label only: a single line with no explanation, alternatives, or "
+        "formatting."
+    )
+    response = generate_text(prompt, max_length=20)
+    return response.splitlines()[0].strip(' .*"')
+```
+
+Generating labels for the top topics:
+
+```{python}
+topic_labels = {}
+
+for topic_id in all_topics:
+    topic_words = topic_model.get_topic(topic_id)
+    label = generate_topic_label(topic_words)
+    topic_labels[topic_id] = label
+    print(f"Topic {topic_id}: {label}")
+```
+
+We collect the labels alongside the top keywords and document counts in a single dataframe:
+
+```{python}
+topic_details = []
+
+for topic_id in all_topics:
+    label = topic_labels.get(topic_id, "Unlabeled Topic")
+    count = topic_info[topic_info['Topic'] == topic_id]['Count'].values[0]
+    top_words = ", ".join([word for word, _ in topic_model.get_topic(topic_id)[:10]])
+
+    topic_details.append({
+        'Topic ID': topic_id,
+        'Generated Label': label,
+        'Count': count,
+        'Top Words': top_words,
+    })
+
+topic_df = pd.DataFrame(topic_details).sort_values(by='Count', ascending=False)
+topic_df
+```
+
+A horizontal bar chart of the most prevalent labelled topics:
+
+```{python}
+plt.figure(figsize=(12, 8))
+plt.barh(topic_df['Generated Label'], topic_df['Count'])
+plt.xlabel('Number of Speeches')
+plt.ylabel('Topic')
+plt.title('Prevalence of Topics in Parliamentary Speeches')
+plt.gca().invert_yaxis()
+plt.tight_layout()
+plt.show()
+```
+
+Finally, we sanity-check the labelling by retrieving a few example speeches from the most prevalent topic:
+
+```{python}
+most_common_topic = int(topic_df['Topic ID'].iloc[0])
+print(f"Most common topic: {topic_df['Generated Label'].iloc[0]} (Topic {most_common_topic})")
+
+df_sample = df_sample.assign(topic=topics)
+examples = df_sample[df_sample['topic'] == most_common_topic].head(3)
+
+for _, row in examples.iterrows():
+    print(f"\nSpeech by {row['speaker']} ({row['party']}) on {row['date'].strftime('%Y-%m-%d')}:")
+    print(f"{row['speech_text'][:300]}...")
+    print("-" * 80)
+```
+
+::: {.callout-warning}
+## Limitations
+LLM-generated topic labels are useful but require careful handling. Smaller models like the one used here have limited knowledge of specific domains such as Irish politics, can interpret keyword clusters differently from a domain expert, and may produce plausible-sounding but incorrect labels. Labels should always be validated by inspecting representative documents, and the limitations of the model should be documented in any reported analysis.
+:::
 
 ## Readings
 

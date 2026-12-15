@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -63,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddb35029d9e2aad84ae56a9367ec927f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cdb3448c9767e670b185e96db17e876c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -307,6 +342,12 @@ div.csl-indent {
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Cite</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -459,7 +500,13 @@ div.csl-indent {
   <li><a href="#large-language-models" id="toc-large-language-models" class="nav-link" data-scroll-target="#large-language-models"><span class="header-section-number">1.1.3</span> Large language models</a></li>
   <li><a href="#why-should-political-or-social-scientists-care" id="toc-why-should-political-or-social-scientists-care" class="nav-link" data-scroll-target="#why-should-political-or-social-scientists-care"><span class="header-section-number">1.1.4</span> Why should political (or social) scientists care?</a></li>
   </ul></li>
-  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">1.2</span> Lab</a></li>
+  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">1.2</span> Lab</a>
+  <ul class="collapse">
+  <li><a href="#check-your-python-version" id="toc-check-your-python-version" class="nav-link" data-scroll-target="#check-your-python-version"><span class="header-section-number">1.2.1</span> Check your Python version</a></li>
+  <li><a href="#confirm-you-are-in-a-virtual-environment" id="toc-confirm-you-are-in-a-virtual-environment" class="nav-link" data-scroll-target="#confirm-you-are-in-a-virtual-environment"><span class="header-section-number">1.2.2</span> Confirm you are in a virtual environment</a></li>
+  <li><a href="#import-the-core-libraries" id="toc-import-the-core-libraries" class="nav-link" data-scroll-target="#import-the-core-libraries"><span class="header-section-number">1.2.3</span> Import the core libraries</a></li>
+  <li><a href="#a-quick-sanity-check" id="toc-a-quick-sanity-check" class="nav-link" data-scroll-target="#a-quick-sanity-check"><span class="header-section-number">1.2.4</span> A quick sanity check</a></li>
+  </ul></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings"><span class="header-section-number">1.3</span> Readings</a></li>
   </ul>
 </nav>
@@ -565,7 +612,86 @@ Companion modules
 </section>
 <section id="lab" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="lab"><span class="header-section-number">1.2</span> Lab</h2>
-<p><em>Setting up a Python development environment.</em></p>
+<p>The aim of this lab is to verify that you have a working Python development environment that we can build on in subsequent weeks. The <a href="../software.html">software</a> chapter walks through installation; here we confirm that everything is in place and run a few sanity checks.</p>
+<section id="check-your-python-version" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="check-your-python-version"><span class="header-section-number">1.2.1</span> Check your Python version</h3>
+<p>This module uses Python 3.13. From a terminal, confirm which version is installed:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Your notebook may run on a different interpreter from the one in your terminal, so check the version from inside the notebook as well:</p>
+<div id="a7500793" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Python </span><span class="sc">{</span>sys<span class="sc">.</span>version<span class="sc">.</span>split()[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Python 3.13.1</code></pre>
+</div>
+</div>
+</section>
+<section id="confirm-you-are-in-a-virtual-environment" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="confirm-you-are-in-a-virtual-environment"><span class="header-section-number">1.2.2</span> Confirm you are in a virtual environment</h3>
+<p>We use virtual environments to isolate the dependencies for each project, so that packages installed for this module do not interfere with other work on your system. Inside a virtual environment, <code>sys.prefix</code> points to the environment’s own folder, while <code>sys.base_prefix</code> points to the Python installation it was created from. Comparing the two tells us whether an environment is in use:</p>
+<div id="4d2c392b" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_virtualenv():</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sys.prefix <span class="op">!=</span> sys.base_prefix</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> is_virtualenv():</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Running inside a virtual environment."</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Not running inside a virtual environment."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Running inside a virtual environment.</code></pre>
+</div>
+</div>
+<p>If you see “Not running inside a virtual environment”, revisit the <a href="../software.html">software</a> chapter and make sure you have created a <code>.venv</code> for this module. In VS Code, also check that the notebook’s kernel (top right of the window) is set to that <code>.venv</code>.</p>
+</section>
+<section id="import-the-core-libraries" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="import-the-core-libraries"><span class="header-section-number">1.2.3</span> Import the core libraries</h3>
+<p>Throughout the module we will rely on three foundational libraries: <strong>PyTorch</strong> (for tensors and neural network operations underlying modern LLMs), <strong>pandas</strong> (for working with tabular data), and <strong>NumPy</strong> (for numerical arrays). Confirm that each imports cleanly:</p>
+<div id="8176bb18" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>If any of these raise a <code>ModuleNotFoundError</code>, install them into your active virtual environment with <code>pip install torch pandas numpy</code>.</p>
+<p>You can look up the version of an installed package, and check that it was installed inside your virtual environment:</p>
+<div id="300b06cc" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> version</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"PyTorch version: </span><span class="sc">{</span>version(<span class="st">'torch'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Installed in this environment: </span><span class="sc">{</span>Path(torch.<span class="va">__file__</span>)<span class="sc">.</span>is_relative_to(sys.prefix)<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>PyTorch version: 2.11.0
+Installed in this environment: True</code></pre>
+</div>
+</div>
+<p>If the second line prints <code>False</code>, the package has been installed system-wide. Activate your <code>.venv</code> and install it again. For fuller details, including the install location, run <code>pip show torch</code> in a terminal with the environment activated.</p>
+</section>
+<section id="a-quick-sanity-check" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="a-quick-sanity-check"><span class="header-section-number">1.2.4</span> A quick sanity check</h3>
+<p>To confirm that NumPy and pandas are working as expected, create a small array and a small DataFrame:</p>
+<div id="e2891e32" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>array <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"NumPy array: </span><span class="sc">{</span>array<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Array squared: </span><span class="sc">{</span>array <span class="op">**</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {<span class="st">'Name'</span>: [<span class="st">'Alice'</span>, <span class="st">'Bob'</span>, <span class="st">'Charlie'</span>], <span class="st">'Score'</span>: [<span class="dv">85</span>, <span class="dv">92</span>, <span class="dv">78</span>]}</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(data)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Pandas DataFrame:"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NumPy array: [1 2 3 4 5]
+Array squared: [ 1  4  9 16 25]
+
+Pandas DataFrame:
+      Name  Score
+0    Alice     85
+1      Bob     92
+2  Charlie     78</code></pre>
+</div>
+</div>
+<p>If both blocks of output appear as above, your environment is ready for the rest of the module.</p>
+</section>
 </section>
 <section id="readings" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="readings"><span class="header-section-number">1.3</span> Readings</h2>
