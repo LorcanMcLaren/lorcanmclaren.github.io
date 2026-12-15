@@ -3,18 +3,16 @@ format:
   html:
     include-in-header:
       - text: |
-          <!-- Citation details for Google Scholar and reference managers -->
+          <!-- Google Scholar tags: this page only, since it treats pages with the same title as duplicates -->
           <meta name="citation_title" content="LLMs for Social Scientists">
           <meta name="citation_author" content="McLaren, Lorcan">
           <meta name="citation_publication_date" content="{{< var date >}}">
           <meta name="citation_doi" content="{{< var doi-all >}}">
-          <!-- Without this, Zotero saves the book as a journal article -->
-          <meta property="og:type" content="book">
 ---
 
 # Welcome {.unnumbered}
 
-This is the course website for **POL42560 AI and Large Language Models**, taught at University College Dublin in the Spring Trimester 2026.
+*LLMs for Social Scientists* is an open online textbook on using large language models in social science research. It accompanies **POL42560 AI and Large Language Models**, taught at University College Dublin.
 
 ## Overview
 
