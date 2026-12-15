@@ -62,7 +62,7 @@ Prior to my doctoral studies, I completed a BA in Computer Science, Linguistics 
 
 ## Teaching
 #### Module Instructor
-- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Course Website</a><a href="teaching.qmd#student-evaluations">Student Evaluations</a></span>
+- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="teaching.qmd#student-evaluations">Student Evaluations</a></span>
 
 #### Workshop Instructor
 - LLMs for Text Annotation in Political Science, Political Studies Association of Ireland pre-conference workshop, Cork (October 2026) <br/><span class="paper-links"><a href="workshop/">Workshop Materials</a></span>
