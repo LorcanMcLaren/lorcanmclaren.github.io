@@ -129,7 +129,7 @@ by cv.lua (in this folder). Building blocks:
 
 **CodeBook Studio** (2026). Browser-based tool for codebook development, human annotation and adjudication, with export to CodeBook Lab. [[App](https://codebook.streamlit.app/) · [Docs](https://lorcanmclaren.com/codebook-lab/studio.html)]
 
-**Online textbook** (in development). Materials for postgraduate teaching on large language models, expanding coverage to images, audio and video. [[Course materials](https://lorcanmclaren.com/llms-for-social-scientists/)]
+**Online textbook** (in development). Materials for postgraduate teaching on large language models, expanding coverage to images, audio and video. [[Read online](https://lorcanmclaren.com/llms-for-social-scientists/)]
 :::
 
 ## Presentations
