@@ -727,6 +727,24 @@ body.nav-fixed {
   .navbar-title {
     font-size: 0.95rem;
   }
+  /* Leave enough room for the full name beside the menu button */
+  .navbar .navbar-container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .navbar-brand:not(.navbar-brand-logo) {
+    margin-right: 0;
+  }
+  .navbar .navbar-brand-container {
+    max-width: calc(100% - 100px) !important;
+  }
+}
+
+/* Very narrow phones: drop the logo so the name still fits */
+@media (max-width: 359px) {
+  .navbar .navbar-brand.navbar-brand-logo {
+    display: none !important;
+  }
 }
 
 /* ---- coded bio ----
