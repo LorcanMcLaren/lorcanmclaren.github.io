@@ -8,6 +8,8 @@ format:
           <meta name="citation_author" content="McLaren, Lorcan">
           <meta name="citation_publication_date" content="{{< var date >}}">
           <meta name="citation_doi" content="{{< var doi-all >}}">
+          <!-- Without this, Zotero saves the book as a journal article -->
+          <meta property="og:type" content="book">
 ---
 
 # Welcome {.unnumbered}
