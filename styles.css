@@ -308,6 +308,8 @@ blockquote code {
 /* ---- CV page styles ---- */
 
 .cv-header {
+  text-align: center;
+  text-wrap: balance;
   margin-bottom: 1.6em;
   padding-bottom: 1.1em;
   border-bottom: 1px solid var(--rule);
@@ -343,6 +345,19 @@ blockquote code {
 .cv-sep {
   color: var(--rule);
   margin: 0 0.35em;
+}
+
+/* On phones the links wrap, so spacing replaces the dividers */
+@media (max-width: 600px) {
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 0.8rem;
+  }
+  .cv-sep {
+    display: none;
+  }
 }
 
 .cv-download {
