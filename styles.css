@@ -31,7 +31,9 @@ a {
   text-decoration: none;
 }
 
-i {
+/* Icons only: plain <i> is used for italic text such as journal names.
+   :where() keeps the rule weak enough for the icon rules below to override it. */
+i:where([class]) {
   font-size: 1.4em;
   margin-right: 10px;
 }
@@ -673,9 +675,9 @@ body.nav-fixed {
   position: relative;
 }
 
-/* The name sits under the photo on the landing page, so the header shows only the
-   logo there. It stays available to screen readers and appears on keyboard focus. */
-body:has(.hero) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
+/* The landing page and CV open with the name, so the header shows only the logo
+   there. It stays available to screen readers and appears on keyboard focus. */
+body:has(.hero, .cv-name) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -715,6 +717,9 @@ body:has(.hero) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
 }
 
 @media (max-width: 600px) {
+  #quarto-content:has(.hero) #research > h2 {
+    margin-top: 4.5rem;
+  }
   .hero {
     --photo: 9.5rem;
     margin: 0.4rem 0 1.6rem 0;
@@ -748,7 +753,7 @@ body:has(.hero) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
 
 /* Very narrow phones: drop the logo so the name still fits */
 @media (max-width: 359px) {
-  body:not(:has(.hero)) .navbar .navbar-brand.navbar-brand-logo {
+  body:not(:has(.hero, .cv-name)) .navbar .navbar-brand.navbar-brand-logo {
     display: none !important;
   }
 }
