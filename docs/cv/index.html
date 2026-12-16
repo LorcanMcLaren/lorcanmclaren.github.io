@@ -702,6 +702,36 @@ Creativity</strong>, Université Paris 1 Panthéon-Sorbonne</span>
 </section>
 
 </main> <!-- /main -->
+<script>
+  // For pages that open with the name (landing page and CV).
+  document.addEventListener("DOMContentLoaded", function () {
+    // Show the name in the header once the large one has scrolled out of view
+    const name = document.querySelector(".hero-name, .cv-name");
+    if (name && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        const latest = entries[entries.length - 1];
+        document.body.classList.toggle("name-out-of-view", !latest.isIntersecting);
+      }).observe(name);
+    }
+
+    // Close the phone menu after following a link to a section of this page
+    const menu = document.getElementById("navbarCollapse");
+    const toggler = document.querySelector(".navbar-toggler");
+    if (menu && toggler) {
+      menu.addEventListener("click", function (event) {
+        const link = event.target.closest("a");
+        if (link && link.hash && menu.classList.contains("show")) toggler.click();
+      });
+    }
+  });
+
+  // Smooth scrolling for links within the page, once it has finished loading
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      document.documentElement.classList.add("smooth-jumps");
+    }, 300);
+  });
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

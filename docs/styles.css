@@ -580,10 +580,58 @@ main li a:hover,
   background: var(--hl-topic);
 }
 
-/* ---- navbar: aligned to the text column, not fixed ---- */
+/* ---- navbar: aligned to the text column ----
+   Slides away on scrolling down and returns on scrolling up (Quarto's headroom
+   script toggles the classes). Sticky keeps its place in the page flow. */
 #quarto-header {
-  position: static !important;
-  transform: none !important;
+  position: sticky;
+}
+
+/* Away from the top: even padding of the same total, and a line below */
+#quarto-header.headroom--not-top .navbar {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+#quarto-header.headroom--not-top:not(.headroom--unpinned) .navbar {
+  box-shadow: 0 1px 0 var(--rule) !important;
+}
+
+/* Menu button: no ring after a tap, a thin one when reached by keyboard */
+.navbar .navbar-toggler:focus {
+  box-shadow: none;
+  outline: none;
+}
+.navbar .navbar-toggler:focus-visible {
+  outline: 2px solid var(--link-underline);
+  outline-offset: 2px;
+}
+
+/* Phone menu: the header keeps its closed height, so the open menu lies over the
+   page. Otherwise the page shifts when the menu closes and jump links overshoot. */
+@media (max-width: 991.98px) {
+  #quarto-header {
+    height: 4.1rem;
+  }
+  #quarto-header:has(.navbar-collapse.show, .navbar-collapse.collapsing) .navbar {
+    padding-bottom: 0.9rem;
+    box-shadow: 0 1px 0 var(--rule) !important;
+  }
+}
+
+/* Jump links stop just below the header. This replaces Quarto's own offsets, which
+   add up to twice the header height; smooth scrolling switches off the second one.
+   partials/header-name.html adds the class after loading, because smooth scrolling
+   during loading stops links from other pages reaching their section. */
+main section[id] {
+  scroll-margin-top: 5.2rem;
+}
+section:target::before {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-jumps {
+    scroll-behavior: smooth;
+  }
 }
 
 body.nav-fixed {
@@ -691,8 +739,9 @@ body.nav-fixed {
 }
 
 /* The landing page and CV open with the name, so the header shows only the logo
-   there. It stays available to screen readers and appears on keyboard focus. */
-body:has(.hero, .cv-name) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
+   until that name scrolls out of view (see partials/header-name.html). It stays
+   available to screen readers and appears on keyboard focus. */
+body:has(.hero, .cv-name):not(.name-out-of-view) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -768,7 +817,8 @@ body:has(.hero, .cv-name) .navbar-brand:not(.navbar-brand-logo):not(:focus-visib
 
 /* Very narrow phones: drop the logo so the name still fits */
 @media (max-width: 359px) {
-  body:not(:has(.hero, .cv-name)) .navbar .navbar-brand.navbar-brand-logo {
+  body:not(:has(.hero, .cv-name)) .navbar .navbar-brand.navbar-brand-logo,
+  .name-out-of-view .navbar .navbar-brand.navbar-brand-logo {
     display: none !important;
   }
 }
