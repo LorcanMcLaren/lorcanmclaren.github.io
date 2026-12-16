@@ -707,6 +707,13 @@ body:has(.hero) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
   font-size: 0.74rem;
 }
 
+/* Quarto shrinks the top margin of a page's first section heading. Restore it
+   here so the bio is clearly separated from the Research section. The two IDs
+   outrank Quarto's own rule for screens under 992px. */
+#quarto-content:has(.hero) #research > h2 {
+  margin-top: 3rem;
+}
+
 @media (max-width: 600px) {
   .hero {
     --photo: 9.5rem;
