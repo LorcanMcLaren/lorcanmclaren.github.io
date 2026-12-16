@@ -6,7 +6,8 @@ body-classes: cv-page
 filters:
   - cv.lua
 format:
-  html: default
+  html:
+    include-after-body: ../partials/header-name.html
   pdf:
     pdf-engine: pdflatex
     documentclass: article

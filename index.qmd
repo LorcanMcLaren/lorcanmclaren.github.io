@@ -1,5 +1,8 @@
 ---
 toc: false
+image: images/profile.jpg # shown when the page is shared
+image-alt: Portrait of Lorcan McLaren
+include-after-body: partials/header-name.html
 # bibliography: assets/publications/publications.bib
 listing: # this determines different lists with respective options. These are accessed in the below with the :::{#id}::: syntax.
   - id: wp
@@ -29,8 +32,8 @@ listing: # this determines different lists with respective options. These are ac
 
 ```{=html}
 <div class="hero">
-  <img src="images/profile.jpg" class="hero-photo" alt="Portrait of Lorcan McLaren">
-  <div>
+  <img src="images/profile-cutout.webp" class="hero-photo" alt="Portrait of Lorcan McLaren">
+  <div class="hero-text">
     <p class="hero-name">Lorcan McLaren</p>
     <p class="hero-role">PhD Researcher in Computational Social Science<br><a href="https://www.ucd.ie/">University College Dublin</a></p>
     <span class="paper-links bio-links"><a href="https://www.linkedin.com/in/lorcanmclaren/">LinkedIn</a><a href="https://github.com/LorcanMcLaren">GitHub</a><a href="https://scholar.google.com/citations?user=vnNon38AAAAJ&hl=en&oi=ao">Scholar</a><a href="mailto:lorcan.mclaren@ucdconnect.ie">Email</a></span>

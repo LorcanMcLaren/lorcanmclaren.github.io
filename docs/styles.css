@@ -31,7 +31,9 @@ a {
   text-decoration: none;
 }
 
-i {
+/* Icons only: plain <i> is used for italic text such as journal names.
+   :where() keeps the rule weak enough for the icon rules below to override it. */
+i:where([class]) {
   font-size: 1.4em;
   margin-right: 10px;
 }
@@ -306,6 +308,8 @@ blockquote code {
 /* ---- CV page styles ---- */
 
 .cv-header {
+  text-align: center;
+  text-wrap: balance;
   margin-bottom: 1.6em;
   padding-bottom: 1.1em;
   border-bottom: 1px solid var(--rule);
@@ -314,7 +318,7 @@ blockquote code {
 .cv-name {
   font-family: "Schibsted Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 1.75rem; /* same as the homepage hero name */
+  font-size: 1.75rem;
   letter-spacing: -0.02em;
   line-height: 1;
   margin: 0 0 0.45rem 0;
@@ -341,6 +345,19 @@ blockquote code {
 .cv-sep {
   color: var(--rule);
   margin: 0 0.35em;
+}
+
+/* On phones the links wrap, so spacing replaces the dividers */
+@media (max-width: 600px) {
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 0.8rem;
+  }
+  .cv-sep {
+    display: none;
+  }
 }
 
 .cv-download {
@@ -563,10 +580,58 @@ main li a:hover,
   background: var(--hl-topic);
 }
 
-/* ---- navbar: aligned to the text column, not fixed ---- */
+/* ---- navbar: aligned to the text column ----
+   Slides away on scrolling down and returns on scrolling up (Quarto's headroom
+   script toggles the classes). Sticky keeps its place in the page flow. */
 #quarto-header {
-  position: static !important;
-  transform: none !important;
+  position: sticky;
+}
+
+/* Away from the top: even padding of the same total, and a line below */
+#quarto-header.headroom--not-top .navbar {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+#quarto-header.headroom--not-top:not(.headroom--unpinned) .navbar {
+  box-shadow: 0 1px 0 var(--rule) !important;
+}
+
+/* Menu button: no ring after a tap, a thin one when reached by keyboard */
+.navbar .navbar-toggler:focus {
+  box-shadow: none;
+  outline: none;
+}
+.navbar .navbar-toggler:focus-visible {
+  outline: 2px solid var(--link-underline);
+  outline-offset: 2px;
+}
+
+/* Phone menu: the header keeps its closed height, so the open menu lies over the
+   page. Otherwise the page shifts when the menu closes and jump links overshoot. */
+@media (max-width: 991.98px) {
+  #quarto-header {
+    height: 4.1rem;
+  }
+  #quarto-header:has(.navbar-collapse.show, .navbar-collapse.collapsing) .navbar {
+    padding-bottom: 0.9rem;
+    box-shadow: 0 1px 0 var(--rule) !important;
+  }
+}
+
+/* Jump links stop just below the header. This replaces Quarto's own offsets, which
+   add up to twice the header height; smooth scrolling switches off the second one.
+   partials/header-name.html adds the class after loading, because smooth scrolling
+   during loading stops links from other pages reaching their section. */
+main section[id] {
+  scroll-margin-top: 5.2rem;
+}
+section:target::before {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-jumps {
+    scroll-behavior: smooth;
+  }
 }
 
 body.nav-fixed {
@@ -644,31 +709,53 @@ body.nav-fixed {
 }
 
 /* ---- homepage hero ----
-   Desktop: photo beside a block of name, role and links. The photo is sized
-   in rem to match that block's height (name + two-line role + link chips),
-   so the two stay level if the base font size changes.
-   Phone: small photo beside the name on one line; role and links run full width below. */
+   A cut-out portrait that fades out downwards into the name, with role and
+   links centred beneath. */
 .hero {
-  display: grid;
-  grid-template-columns: 6.95rem 1fr;
-  column-gap: 1.4rem;
-  align-items: center;
-  margin: 0.8rem 0 1.6rem 0;
+  --photo: 10.25rem;
+  --fade: linear-gradient(#000 66%, rgba(0, 0, 0, 0.75) 74%, rgba(0, 0, 0, 0.35) 82%, rgba(0, 0, 0, 0.1) 89%, transparent 96%);
+  text-align: center;
+  margin: 0.8rem 0 2rem 0;
 }
 
+/* The negative margin tucks the name into the faded foot of the photo. The fade
+   ends at 96%, just above where the sleeve meets the edge of the original photo. */
 .hero-photo {
-  width: 6.95rem;
-  height: 6.95rem;
-  border-radius: 6px;
-  object-fit: cover;
-  object-position: top;
-  filter: grayscale(1);
+  display: block;
+  width: var(--photo);
+  height: auto;
+  margin: 0 auto calc(var(--photo) * -0.1) auto;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+/* Lifts the dark hair and shirt off the dark page */
+.quarto-dark .hero-photo {
+  filter: brightness(1.3);
+}
+
+.hero-text {
+  position: relative;
+}
+
+/* The landing page and CV open with the name, so the header shows only the logo
+   until that name scrolls out of view (see partials/header-name.html). It stays
+   available to screen readers and appears on keyboard focus. */
+body:has(.hero, .cv-name):not(.name-out-of-view) .navbar-brand:not(.navbar-brand-logo):not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hero-name {
   font-family: "Schibsted Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   letter-spacing: -0.02em;
   line-height: 1;
   margin: 0 0 0.35rem 0;
@@ -676,48 +763,36 @@ body.nav-fixed {
 
 .hero-role {
   margin: 0 0 0.3rem 0;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.45;
   color: var(--ink-muted);
+  text-wrap: balance;
 }
 
-.hero .bio-links {
-  justify-content: flex-start;
+.hero .bio-links a {
+  font-size: 0.74rem;
+}
+
+/* Quarto shrinks the top margin of a page's first section heading. Restore it
+   here so the bio is clearly separated from the Research section. The two IDs
+   outrank Quarto's own rule for screens under 992px. */
+#quarto-content:has(.hero) #research > h2 {
+  margin-top: 3rem;
 }
 
 @media (max-width: 600px) {
+  #quarto-content:has(.hero) #research > h2 {
+    margin-top: 4.5rem;
+  }
   .hero {
-    grid-template-columns: 56px 1fr;
-    grid-template-areas:
-      "photo name"
-      "role  role"
-      "links links";
-    column-gap: 0.85rem;
-    row-gap: 0.55rem;
-    margin: 0.4rem 0 1.4rem 0;
-  }
-  .hero > div {
-    display: contents;
-  }
-  .hero-photo {
-    grid-area: photo;
-    width: 56px;
-    height: 56px;
-    border-radius: 4px;
+    --photo: 9.5rem;
+    margin: 0.4rem 0 1.6rem 0;
   }
   .hero-name {
-    grid-area: name;
-    font-size: 1.35rem;
-    margin: 0;
+    font-size: 1.3rem;
   }
   .hero-role {
-    grid-area: role;
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  .hero .bio-links {
-    grid-area: links;
-    margin-top: 0;
+    font-size: 0.88rem;
   }
   .navbar-logo {
     height: 22px !important;
@@ -742,7 +817,8 @@ body.nav-fixed {
 
 /* Very narrow phones: drop the logo so the name still fits */
 @media (max-width: 359px) {
-  .navbar .navbar-brand.navbar-brand-logo {
+  body:not(:has(.hero, .cv-name)) .navbar .navbar-brand.navbar-brand-logo,
+  .name-out-of-view .navbar .navbar-brand.navbar-brand-logo {
     display: none !important;
   }
 }

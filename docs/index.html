@@ -414,8 +414,8 @@ window.Quarto = {
 
 
 <div class="hero">
-  <img src="images/profile.jpg" class="hero-photo" alt="Portrait of Lorcan McLaren">
-  <div>
+  <img src="images/profile-cutout.webp" class="hero-photo" alt="Portrait of Lorcan McLaren">
+  <div class="hero-text">
     <p class="hero-name">Lorcan McLaren</p>
     <p class="hero-role">PhD Researcher in Computational Social Science<br><a href="https://www.ucd.ie/">University College Dublin</a></p>
     <span class="paper-links bio-links"><a href="https://www.linkedin.com/in/lorcanmclaren/">LinkedIn</a><a href="https://github.com/LorcanMcLaren">GitHub</a><a href="https://scholar.google.com/citations?user=vnNon38AAAAJ&amp;hl=en&amp;oi=ao">Scholar</a><a href="mailto:lorcan.mclaren@ucdconnect.ie">Email</a></span>
@@ -624,6 +624,36 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<script>
+  // For pages that open with the name (landing page and CV).
+  document.addEventListener("DOMContentLoaded", function () {
+    // Show the name in the header once the large one has scrolled out of view
+    const name = document.querySelector(".hero-name, .cv-name");
+    if (name && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        const latest = entries[entries.length - 1];
+        document.body.classList.toggle("name-out-of-view", !latest.isIntersecting);
+      }).observe(name);
+    }
+
+    // Close the phone menu after following a link to a section of this page
+    const menu = document.getElementById("navbarCollapse");
+    const toggler = document.querySelector(".navbar-toggler");
+    if (menu && toggler) {
+      menu.addEventListener("click", function (event) {
+        const link = event.target.closest("a");
+        if (link && link.hash && menu.classList.contains("show")) toggler.click();
+      });
+    }
+  });
+
+  // Smooth scrolling for links within the page, once it has finished loading
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      document.documentElement.classList.add("smooth-jumps");
+    }, 300);
+  });
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
