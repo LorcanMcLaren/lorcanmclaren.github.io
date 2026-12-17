@@ -1,0 +1,155 @@
+---
+title: Industry CV
+format-links: false
+toc: false
+body-classes: cv-page cv-roles-first
+filters:
+  - ../cv.lua
+format:
+  html:
+    include-after-body: ../../partials/header-name.html
+  pdf:
+    output-file: Lorcan-McLaren-Industry-CV.pdf
+    pdf-engine: pdflatex
+    documentclass: article
+    papersize: a4
+    geometry:
+      - left=0.75in
+      - top=0.65in
+      - right=0.75in
+      - bottom=0.7in
+    fontsize: 10pt
+    linestretch: 1.05
+    toc: false
+    title: ""
+    include-in-header:
+      - ../cv-style.tex
+      - text: |
+          % Shown in the tab or title bar when the PDF is open
+          \AtBeginDocument{\hypersetup{pdftitle={Lorcan McLaren, Industry CV}, pdfauthor={Lorcan McLaren}}}
+cv:
+  name: Lorcan McLaren
+  position: Social Researcher & AI Specialist
+  roles-first: true
+  pdf: Lorcan-McLaren-Industry-CV.pdf
+  views:
+    - text: Academic
+      href: ../
+    - text: Industry
+      href: ./
+      current: true
+  links:
+    - "[lorcan.mclaren@ucdconnect.ie](mailto:lorcan.mclaren@ucdconnect.ie)"
+    - "[lorcanmclaren.com](https://www.lorcanmclaren.com)"
+    - "[GitHub](https://github.com/lorcanmclaren)"
+    - "[LinkedIn](https://www.linkedin.com/in/lorcanmclaren)"
+---
+
+<!-- General version. Building blocks are explained in ../index.qmd. -->
+
+## Profile
+
+Researcher in climate politics, political communication and public opinion, completing a PhD at University College Dublin funded by Research Ireland. I combine survey experiments, data science and large language models to study how politicians talk about climate change and how the public responds. I also develop open-source tools and teach postgraduates to use AI reliably in research. Previously spent two years at Dataminr, first as an editor covering breaking news and misinformation, then as a data analyst in R&D.
+
+## Key Skills
+
+::: {.cv-rows}
+| | |
+|:--|:--|
+| **Research** | Survey and conjoint experiments, causal inference, statistical modelling, research design and pre-registration, quality control of human and AI annotation |
+| **AI** | Large language models (LLMs), including models run locally; AI evaluation, model fine-tuning, machine learning, natural language processing, computer vision |
+| **Data** | Python, R, SQL, Git, AWS, high-performance computing, software development, web scraping and APIs, data visualisation and dashboards |
+| **Project delivery** | Winning funding (over €217,000 to date), managing budgets, suppliers and research assistants, research ethics, data protection impact assessment, event organisation |
+| **Policy areas** | Climate change, EU politics, public opinion, misinformation, responsible use of AI in research |
+| **Communication** | Teaching and training non-specialists, conference presentations, media training |
+| **Languages** | English, French (B2/C1), Spanish (A2) |
+:::
+
+## Experience
+
+::: {.cv-entry title="University College Dublin"}
+:::
+
+::: {.cv-entry position="PhD Researcher, School of Politics & International Relations" date="since September 2023"}
+- **Climate survey in Ireland:** Designed and ran a pre-registered experiment with a nationally representative sample of **around 1,700 adults**, testing whether climate messages shift support for climate policy. Built the survey and hosted it on AWS, wrote the data protection impact assessment, secured ethics and data protection approval, and delivered it within a budget of **around €15,000**.
+- **Climate debate in the European Parliament:** Analysed **over 35,000 speeches** to identify what leads politicians to present climate change as close to home. A second study, linking speeches to weather and disaster records, ruled out large shifts after nearby extreme weather.
+- **Efficient, reliable use of AI:** Led a five-person study developing a strategy for selecting LLM configurations with limited resources. Conditionally accepted by *Political Analysis*, a leading political methods journal.
+- **Funding and leadership:** Attracted **over €217,000** in scholarships, fellowships and grants. Managed teams of research assistants on two projects. One of four UCD Earth Institute Climate Fellows, and the only PhD researcher; completed media training.
+:::
+
+::: {.cv-entry position="Module Instructor, AI and Large Language Models" date="since Spring 2025"}
+- Designed and teach a postgraduate module for social scientists, from embeddings, transformers and generative AI to model validation, interpretability, bias and ethics, with weekly Python labs and a group research project
+- 87.5% of respondents were satisfied with the module in 2025/26, with unanimously positive ratings for clear learning outcomes and helpful feedback
+:::
+
+```{=latex}
+\needspace{4\baselineskip}
+```
+
+::: {.cv-entry position="Research Assistant, Connected\_Politics Lab" date="since November 2024"}
+- Collect and annotate data on European Parliament committees, including multilingual transcripts and speaker identification produced with the lab's automated tools
+:::
+
+<!-- PDF: keep the heading and its bullet on the same page -->
+```{=latex}
+\needspace{2\baselineskip}
+```
+
+::: {.cv-entry position="Research Assistant, project with the Swiss National Science Foundation" date="July 2023 – February 2024"}
+- Annotated grant reviews for a research project on how science is funded and evaluated
+:::
+
+```{=latex}
+\needspace{9\baselineskip}\vspace{4pt}
+```
+
+::: {.cv-entry title="Dataminr"}
+:::
+
+::: {.cv-entry position="Data Analyst, R&D" date="2022 – 2023"}
+- Built pipelines to bring in new data sources, including social media, through APIs and web scraping
+- Set up models that generated alerts automatically on a range of topics
+- Worked with subject experts to automate data extraction, transformation and quality checks
+- Built quality assurance materials, including dashboards tracking editorial performance, still in use when I left
+:::
+
+::: {.cv-entry position="Editor, Domain Expert" date="2021 – 2022"}
+- Tracked misinformation about COVID-19 and election integrity across several countries and languages
+- Edited **hundreds of breaking news alerts a day**, raised by specialists and automated systems, for clients including major newsrooms, corporations and governments
+- Developed new techniques for finding breaking news through social media and other public data
+:::
+
+## Leadership & Engagement
+
+::: {.cv-rows}
+| | |
+|:--|:--|
+| 2024 – 2026 | **Convenor**, Computational Methods Specialist Group, Political Studies Association of Ireland. Put together **eleven panels with 36 papers** across two annual conferences, from calls for papers and themes to the agenda and liaison with organisers and speakers. Won €3,250 for two training workshops and taught one, on using AI to analyse political text. |
+| 2026 | **Co-organiser**, EU Climate Politics and Policy Workshop, University College Dublin |
+:::
+
+## Tools & Publications
+
+::: {.cv-pubs}
+**CodeBook Lab** and **CodeBook Studio** (2026). Open-source tools that help researchers label text consistently and test whether AI models match human judgement. [[Documentation](https://lorcanmclaren.com/codebook-lab/) · [App](https://codebook.streamlit.app/)]
+
+***LLMs for Social Scientists*** (in development, 2026). Online textbook on using large language models in research, covering validation, bias and methods for images, audio and video, with hands-on Python labs. [[Read online](https://lorcanmclaren.com/llms-for-social-scientists/)]
+
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+
+**McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
+:::
+
+Full list of publications at [lorcanmclaren.com](https://www.lorcanmclaren.com).
+
+## Education
+
+::: {.cv-entry title="University College Dublin" position="PhD Quantitative & Computational Social Science" date="since September 2023"}
+Government of Ireland Scholarship and Iseult Honohan Scholarship. Submission expected spring 2027.
+:::
+
+::: {.cv-entry title="University College Dublin" position="MSc Politics & Data Science" date="2021 – 2022"}
+:::
+
+::: {.cv-entry title="Trinity College Dublin" position="BA Computer Science, Linguistics & French" date="2016 – 2020"}
+:::

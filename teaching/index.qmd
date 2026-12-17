@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /teaching.html  # old address, redirects here
 title: Teaching
 toc: false
 ---
@@ -13,7 +15,7 @@ POL42560 · Postgraduate · Module instructor, Spring 2025 and 2026
 
 I designed this module for postgraduate social science students. It covers embeddings, transformers and generative language models, as well as model validation, bias, interpretability and the ethical use of AI. Students put the methods into practice through weekly Python labs and a group research project.
 
-<span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a></span>
+<span class="paper-links"><a href="../files/ai-llms-syllabus.pdf">Syllabus</a><a href="../llms-for-social-scientists/">Online Textbook</a></span>
 
 ### Student evaluations {#student-evaluations}
 
@@ -50,7 +52,7 @@ Selected anonymous comments from the 2025/26 module evaluation
 
 ## Other teaching experience
 
-I led **LLMs for Text Annotation in Political Science**, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. [Workshop materials](workshop/)
+I led **LLMs for Text Annotation in Political Science**, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. [Workshop materials](../workshop/)
 
 I was a teaching assistant for two undergraduate modules at University College Dublin.
 

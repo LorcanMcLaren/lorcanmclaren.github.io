@@ -70,7 +70,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-order','listing-abstract','listing-coauthors','listing-paper-status','listing-wplink','listing-slideslink','listing-videolink','listing-applink','listing-packagelink','listing-codelink','listing-image','listing-note',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-title","listing-order","listing-paper-status","listing-coauthors","listing-abstract","listing-path","listing-outputHref","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-aliases","listing-title","listing-order","listing-paper-status","listing-coauthors","listing-abstract","listing-path","listing-outputHref","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -96,9 +96,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-title','listing-date','listing-date-format','listing-publink','listing-openlink','listing-journ','listing-issue','listing-coauthors','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-description','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-wplink','listing-codelink','listing-videolink','listing-award','listing-paper-status','listing-abstract',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-aliases','listing-title','listing-date','listing-date-format','listing-publink','listing-openlink','listing-journ','listing-issue','listing-coauthors','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-description','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-wplink','listing-codelink','listing-videolink','listing-award','listing-paper-status','listing-abstract',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-title","listing-date","listing-date-format","listing-publink","listing-openlink","listing-journ","listing-issue","listing-coauthors","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-wplink","listing-codelink","listing-videolink","listing-award","listing-paper-status","listing-abstract"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-aliases","listing-title","listing-date","listing-date-format","listing-publink","listing-openlink","listing-journ","listing-issue","listing-coauthors","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-wplink","listing-codelink","listing-videolink","listing-award","listing-paper-status","listing-abstract"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -126,7 +126,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-abstract','listing-coauthors','listing-paper-status','listing-readlink','listing-wplink','listing-slideslink','listing-videolink','listing-applink','listing-docslink','listing-packagelink','listing-codelink','listing-image','listing-note',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-title","listing-date","listing-date-format","listing-abstract","listing-hide-abstract","listing-packagelink","listing-docslink","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-applink","listing-paper-status","listing-readlink"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-aliases","listing-title","listing-date","listing-date-format","listing-abstract","listing-hide-abstract","listing-packagelink","listing-docslink","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-description","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-applink","listing-paper-status","listing-readlink"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -361,10 +361,10 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <a href="./" class="navbar-brand navbar-brand-logo">
     <img src="./images/hemicycle-logo.svg" alt="" class="navbar-logo">
     </a>
-    <a class="navbar-brand" href="./index.html">
+    <a class="navbar-brand" href="./">
     <span class="navbar-title">Lorcan McLaren</span>
     </a>
   </div>
@@ -374,23 +374,23 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
+    <a class="nav-link active" href="./" aria-current="page"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./#research"> 
+    <a class="nav-link" href="././research/"> 
 <span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./#projects"> 
+    <a class="nav-link" href="././software/"> 
 <span class="menu-text">Software &amp; Resources</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./teaching.html"> 
+    <a class="nav-link" href="./teaching/"> 
 <span class="menu-text">Teaching</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="././cv"> 
+    <a class="nav-link" href="././cv/"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
@@ -423,7 +423,7 @@ window.Quarto = {
 </div>
 <p>I am a PhD researcher in computational social science at <a href="https://www.ucd.ie/spire/">University College Dublin</a>, funded by a Taighde Éireann – Research Ireland Government of Ireland scholarship, and based in the <a href="https://www.ucd.ie/connected_politics/">Connected_Politics Lab</a> under the supervision of <a href="https://scholar.google.com/citations?user=Tx3mu9kAAAAJ&amp;hl=en&amp;oi=ao">James P. Cross</a>. My research focuses on <mark class="code code-topic" data-code="topic" tabindex="0">political communication</mark>, <mark class="code code-topic" data-code="topic" tabindex="0">climate politics</mark> and <mark class="code code-topic" data-code="topic" tabindex="0">public opinion</mark>, combining <mark class="code code-method" data-code="method" tabindex="0">text-as-data methods</mark>, <mark class="code code-method" data-code="method" tabindex="0">large language models</mark> and <mark class="code code-method" data-code="method" tabindex="0">survey experiments</mark>. I also work on best practice for LLM-based text annotation and develop <mark class="code code-software" data-code="software" tabindex="0">open-source tools</mark> for it.</p>
 <p>Prior to my doctoral studies, I completed a BA in Computer Science, Linguistics and French at Trinity College Dublin and an MSc in Politics and Data Science at University College Dublin, complemented by two years of industry experience as a data analyst.</p>
-<p><strong>I will be on the academic job market in 2027.</strong></p>
+<p><strong>I will be on the job market in 2027.</strong></p>
 <section id="research" class="level2">
 <h2 class="anchored" data-anchor-id="research">Research</h2>
 <section id="working-papers" class="level4">
@@ -432,12 +432,12 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
-        <b><a href="./wp/here-and-now.html">Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech</a></b><br>
+        <b><a href="./wp/here-and-now/">Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech</a></b><br>
         
     <span class="paper-status">[Under Review]</span><br>
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wphereandnowqmd" role="button" aria-expanded="false">Abstract</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wphereandnowindexqmd" role="button" aria-expanded="false">Abstract</a></span>
     
-    <div class="collapse abstract-content" id="abstract-wphereandnowqmd">
+    <div class="collapse abstract-content" id="abstract-wphereandnowindexqmd">
         <div class="abstract-text"><p>When politicians describe climate change as a threat to future generations in faraway places, they render it abstract; when they speak of floods at home and livelihoods at stake today, they bring it close. Experimental research shows this distinction matters: proximate framing increases concern and support for action, but these literatures rarely speak to each other. What determines whether a legislator chooses to proximise? I address this question using over 35,000 European Parliament speeches from 2014 to 2024, classifying whether legislators mention environmental impacts, frame them as specific or universal, and situate them as proximate or distant. Gender and left-right ideology emerge as the most consistent predictors: female and left-leaning legislators discuss impacts more frequently and frame them as closer. Legislators respond to domestic climate salience, but EU integration position does not shape climate rhetoric. The paper shows that generative language models can efficiently label training data for fine-tuned classifiers.</p></div>
     </div>
     
@@ -449,12 +449,12 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
-        <b><a href="./wp/climate-disasters.html">When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament</a></b><br>
+        <b><a href="./wp/climate-disasters/">When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament</a></b><br>
         
     <span class="paper-status">[Draft Available]</span><br>
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wpclimatedisastersqmd" role="button" aria-expanded="false">Abstract</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wpclimatedisastersindexqmd" role="button" aria-expanded="false">Abstract</a></span>
     
-    <div class="collapse abstract-content" id="abstract-wpclimatedisastersqmd">
+    <div class="collapse abstract-content" id="abstract-wpclimatedisastersindexqmd">
         <div class="abstract-text"><p>Climate change is often understood as a psychologically distant threat. This paper asks whether extreme weather near a politician’s geographic home changes how climate impacts are described in parliamentary speech. I combine sentence-level annotations of 28,448 European Parliament speeches with two exposure registers: a meteorological record of locally unusual warm spells and a disaster impact register of recorded floods, storms, and other climate-related events. Both are analysed at the MEP-speech-day level using three adjacent 30-day pre-speech windows, a 30-day future-exposure placebo, MEP and calendar-date fixed effects, and country-clustered inference. The primary meteorological estimate is small and statistically indistinguishable from zero (0.059 percentage points; p = 0.151); its 90% confidence interval excludes effects larger than 0.026 outcome standard deviations. The summer-heat specification is also null. In the disaster register, the primary occurrence-and-impact dose combines event frequency with the logged number of people affected and killed. Its immediate proximity estimate is positive but uncertain (0.060 percentage points; clustered p = 0.099; wild-cluster p = 0.112), with an equivalence bound of 0.024 outcome standard deviations. An unweighted event-count robustness is nominally significant (p = 0.030) but does not survive adjustment across temporal windows. The evidence rules out large changes in elite climate framing and provides limited evidence of a small immediate association following nearby recorded disasters.</p></div>
     </div>
     
@@ -466,12 +466,12 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
-        <b><a href="./wp/near-or-distant.html">Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland</a></b><br>
+        <b><a href="./wp/near-or-distant/">Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland</a></b><br>
         <span class="coauthors">with <a href="https://scholar.google.com/citations?user=Tx3mu9kAAAAJ&amp;hl=en">James P. Cross</a>.</span><br>
     <span class="paper-status">[Pre-registered]</span><br>
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wpnearordistantqmd" role="button" aria-expanded="false">Abstract</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-wpnearordistantindexqmd" role="button" aria-expanded="false">Abstract</a></span>
     
-    <div class="collapse abstract-content" id="abstract-wpnearordistantqmd">
+    <div class="collapse abstract-content" id="abstract-wpnearordistantindexqmd">
         <div class="abstract-text"><p>Legislators can portray climate impacts as already affecting people close to home or as a threat to distant populations and future generations. Whether these portrayals change public opinion remains unclear. Previous experiments have yielded mixed findings, and differences in how they manipulate psychological distance, alongside limited power to detect small effects, make the evidence difficult to interpret.</p><p>Using a preregistered survey experiment with a nationally representative sample of adults in Ireland, we test whether near or distant portrayals shift climate policy support and behavioural intentions. A conjoint then examines what makes climate rhetoric persuasive: how messages describe who is affected and where, and how the speaker’s gender, nationality and political alignment shape those judgements.</p><p>Both stages pair text with AI-generated speech. In the conjoint, voices match the speaker’s stated gender and signal nationality through Irish or continental European accents. Respondents hear these cues as well as read them, allowing us to vary how the speaker sounds while holding the message constant.</p></div>
     </div>
     
@@ -492,7 +492,7 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 0px;">
     <div class="g-col-12">
-        <b><a href="./wp/magic-words.html">What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science</a></b><br>
+        <b><a href="./wp/magic-words/">What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science</a></b><br>
     <span class="coauthors">with <a href="https://scholar.google.com/citations?user=Tx3mu9kAAAAJ&amp;hl=en">James P. Cross</a>, Zuzanna Krakowska, Robin Rauner and <a href="https://mschoonvelde.com/">Martijn Schoonvelde</a>.</span><br>
     <span class="journal"><em>Political Analysis</em>. Conditionally accepted.</span><br>
     
@@ -505,7 +505,7 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 0px;">
     <div class="g-col-12">
-        <b><a href="./pub/mclaren_heuristic_2020.html">A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora</a></b><br>
+        <b><a href="./pub/mclaren_heuristic_2020/">A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora</a></b><br>
     <span class="coauthors">with <a href="https://scholar.google.com/citations?user=cv3DJe4AAAAJ&amp;hl=en">Maria Koutsombogera</a> and <a href="https://www.tcd.ie/research/profiles/?profile=vogel">Carl Vogel</a>.</span><br>
     <span class="journal"><em>Proceedings of the 11th IEEE International Conference on Cognitive Infocommunications (CogInfoCom)</em>, 2020.</span><br>
     <span class="paper-award"><i class="fa-solid fa-trophy"></i> Best Paper Award</span><br>
@@ -518,7 +518,7 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 0px;">
     <div class="g-col-12">
-        <b><a href="./pub/mclaren_gaze_2020.html">Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus</a></b><br>
+        <b><a href="./pub/mclaren_gaze_2020/">Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus</a></b><br>
     <span class="coauthors">with <a href="https://scholar.google.com/citations?user=cv3DJe4AAAAJ&amp;hl=en">Maria Koutsombogera</a> and <a href="https://www.tcd.ie/research/profiles/?profile=vogel">Carl Vogel</a>.</span><br>
     <span class="journal"><em>Proceedings of the 11th IEEE International Conference on Cognitive Infocommunications (CogInfoCom)</em>, 2020.</span><br>
     
@@ -539,12 +539,12 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
-        <b><a href="./projects/llms-for-social-scientists.html">LLMs for Social Scientists</a></b><br>
+        <b><a href="./projects/llms-for-social-scientists/">LLMs for Social Scientists</a></b><br>
         
     <span class="paper-status">[In development, version 0.1]</span><br>
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectsllmsforsocialscientistsqmd" role="button" aria-expanded="false">Abstract</a><a href="./llms-for-social-scientists/">Read Online</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectsllmsforsocialscientistsindexqmd" role="button" aria-expanded="false">Abstract</a><a href="./llms-for-social-scientists/">Read Online</a></span>
     
-    <div class="collapse abstract-content" id="abstract-projectsllmsforsocialscientistsqmd">
+    <div class="collapse abstract-content" id="abstract-projectsllmsforsocialscientistsindexqmd">
         <div class="abstract-text"><p>An online textbook on using large language models in social science research, covering text-as-data, embeddings, transformers, validation, bias, interpretability and methods beyond text, with hands-on labs in Python.</p></div>
     </div>
     
@@ -556,12 +556,12 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12">
-        <b><a href="./projects/codebook-lab.html">CodeBook Lab</a></b><br>
+        <b><a href="./projects/codebook-lab/">CodeBook Lab</a></b><br>
         
     
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectscodebooklabqmd" role="button" aria-expanded="false">Abstract</a><a href="./codebook-lab/">Documentation</a><a href="https://pypi.org/project/codebook-lab/">Python Package</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectscodebooklabindexqmd" role="button" aria-expanded="false">Abstract</a><a href="./codebook-lab/">Documentation</a><a href="https://pypi.org/project/codebook-lab/">Python Package</a></span>
     
-    <div class="collapse abstract-content" id="abstract-projectscodebooklabqmd">
+    <div class="collapse abstract-content" id="abstract-projectscodebooklabindexqmd">
         <div class="abstract-text"><p>A Python package for computational social science that benchmarks local LLM annotation runs against human labels across model choice, prompt style, example use, chat mode, reasoning mode, and sampling settings.</p></div>
     </div>
     
@@ -573,19 +573,19 @@ window.Quarto = {
 
     <div class="list grid" style="column-gap: 5px;">
         <div class="g-col-12 g-col-lg-8 g-col-md-9 g-col-sm-9">
-        <b><a href="./projects/codebook-studio.html">CodeBook Studio</a></b><br>
+        <b><a href="./projects/codebook-studio/">CodeBook Studio</a></b><br>
         
     
-    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectscodebookstudioqmd" role="button" aria-expanded="false">Abstract</a><a href="https://codebook.streamlit.app/">App</a><a href="./codebook-lab/studio.html">Documentation</a></span>
+    <span class="paper-links"><a class="abstract-toggle" data-bs-toggle="collapse" href="#abstract-projectscodebookstudioindexqmd" role="button" aria-expanded="false">Abstract</a><a href="https://codebook.streamlit.app/">App</a><a href="./codebook-lab/studio.html">Documentation</a></span>
     
-    <div class="collapse abstract-content" id="abstract-projectscodebookstudioqmd">
+    <div class="collapse abstract-content" id="abstract-projectscodebookstudioindexqmd">
         <div class="abstract-text"><p>A browser-based annotation tool for computational social science. Define a codebook, annotate texts, adjudicate disagreements, and export labelled data for LLM benchmarking in CodeBook Lab.</p></div>
     </div>
     
     </div>
     
     <div class="image_list g-col-8 g-col-lg-4 g-col-md-3 g-col-sm-3">
-            <a href="./projects/codebook-studio.html">
+            <a href="./projects/codebook-studio/">
                 <img src="./images/codebook-studio.png" alt="image" width="100%">
             </a>
     </div>
@@ -598,11 +598,11 @@ window.Quarto = {
 </div>
 </section>
 <section id="teaching" class="level2">
-<h2 class="anchored" data-anchor-id="teaching">Teaching</h2>
+<h2 class="anchored" data-anchor-id="teaching"><a href="./teaching/">Teaching</a></h2>
 <section id="module-instructor" class="level4">
 <h4 class="anchored" data-anchor-id="module-instructor">Module Instructor</h4>
 <ul>
-<li>AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="./teaching.html#student-evaluations">Student Evaluations</a></span></li>
+<li>AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="./teaching/#student-evaluations">Student Evaluations</a></span></li>
 </ul>
 </section>
 <section id="workshop-instructor" class="level4">
@@ -636,21 +636,89 @@ window.Quarto = {
       }).observe(name);
     }
 
-    // Close the phone menu after following a link to a section of this page
+    // On the landing page, the Research and Software links scroll to their section
+    // and leave the address as it is. Elsewhere they load research/ or software/,
+    // which lead back to the same section.
+    const sections = { "/research/": "research", "/software/": "projects" };
     const menu = document.getElementById("navbarCollapse");
     const toggler = document.querySelector(".navbar-toggler");
-    if (menu && toggler) {
-      menu.addEventListener("click", function (event) {
-        const link = event.target.closest("a");
-        if (link && link.hash && menu.classList.contains("show")) toggler.click();
+    // Both CV pages belong to the CV link
+    if (location.pathname.startsWith("/cv/")) {
+      const cv = document.querySelector('.navbar .nav-link[href$="/cv/"]');
+      if (cv) {
+        cv.classList.add("active");
+        cv.setAttribute("aria-current", "page");
+      }
+    }
+
+    if (!document.querySelector(".hero")) return;
+
+    // Highlight the menu link for the section in view; About covers the top
+    const links = Array.from(document.querySelectorAll(".navbar .nav-link"));
+    const linkTo = function (path) { return links.find(function (l) { return l.pathname === path; }); };
+    const about = linkTo("/");
+    const spots = [["research", "/research/"], ["projects", "/software/"], ["teaching", "/teaching/"]]
+      .map(function (s) { return { section: document.querySelector("section#" + s[0]), link: linkTo(s[1]) }; })
+      .filter(function (s) { return s.section && s.link; });
+    let chosen = null; // the link just followed, until the visitor scrolls on
+
+    function highlight() {
+      let current = chosen;
+      if (!current) {
+        current = about;
+        spots.forEach(function (s) {
+          if (s.section.getBoundingClientRect().top < innerHeight / 3) current = s.link;
+        });
+      }
+      links.forEach(function (l) {
+        l.classList.toggle("active", l === current);
+        if (l === current) l.setAttribute("aria-current", l === about ? "page" : "location");
+        else l.removeAttribute("aria-current");
       });
     }
+    function choose(link) { chosen = link || null; highlight(); }
+
+    const arrival = spots.find(function (s) { return "#" + s.section.id === location.hash; });
+    choose(arrival && arrival.link);
+    window.addEventListener("scroll", highlight, { passive: true });
+    ["wheel", "touchmove", "keydown"].forEach(function (type) {
+      window.addEventListener(type, function () { chosen = null; }, { passive: true });
+    });
+
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a");
+      if (!link || link.origin !== location.origin) return;
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const toTop = link.closest(".navbar") && link.pathname === "/" && !link.classList.contains("quarto-color-scheme-toggle");
+      const section = document.querySelector("section#" + (sections[link.pathname] || "none"));
+      if (!section && !toTop) return;
+      event.preventDefault();
+      if (menu && toggler && menu.classList.contains("show")) toggler.click();
+      if (toTop) {
+        window.scrollTo({ top: 0 });
+        choose(about);
+      } else {
+        section.scrollIntoView();
+        section.tabIndex = -1; // keyboard users carry on from the section
+        section.focus({ preventScroll: true });
+        choose(linkTo(link.pathname));
+      }
+    });
   });
+
+  // Landing page: drop "#research" and the like from the address after the jump
+  function tidyAddress() {
+    if (location.hash && document.querySelector(".hero")) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+  window.addEventListener("hashchange", function () { setTimeout(tidyAddress, 300); });
 
   // Smooth scrolling for links within the page, once it has finished loading
   window.addEventListener("load", function () {
     setTimeout(function () {
       document.documentElement.classList.add("smooth-jumps");
+      tidyAddress();
     }, 300);
   });
 </script>

@@ -7,9 +7,9 @@ include-after-body: partials/header-name.html
 listing: # this determines different lists with respective options. These are accessed in the below with the :::{#id}::: syntax.
   - id: wp
     contents:
-      - "wp/*.qmd"
-      - "!wp/magic-words.qmd"
-    sort: "order" # manual order: set `order:` in each wp/*.qmd (1 = top)
+      - "wp/*/index.qmd"
+      - "!wp/magic-words/index.qmd"
+    sort: "order" # manual order: set `order:` in each wp/*/index.qmd (1 = top)
     template: ejs/wp.ejs  # how to display contents. Here, use the customized wp.ejs in the ejs folder.
     fields: [title, date, order, abstract, coauthors, paper-status, wplink, slideslink, videolink, applink, packagelink, codelink, image, note]
   - id: pub
@@ -17,14 +17,14 @@ listing: # this determines different lists with respective options. These are ac
       - "date desc"
       - "title"
     contents:
-      - "pub/*.qmd"
-      - "wp/magic-words.qmd"
+      - "pub/*/index.qmd"
+      - "wp/magic-words/index.qmd"
     template: ejs/pub.ejs
   - id: projects
     sort: 
       - "date desc"
       - "title"
-    contents: "projects/*.qmd"
+    contents: "projects/*/index.qmd"
     template: ejs/wp.ejs
     fields: [title, date, abstract, coauthors, paper-status, readlink, wplink, slideslink, videolink, applink, docslink, packagelink, codelink, image, note]
 
@@ -45,7 +45,7 @@ I am a PhD researcher in computational social science at [University College Dub
 
 Prior to my doctoral studies, I completed a BA in Computer Science, Linguistics and French at Trinity College Dublin and an MSc in Politics and Data Science at University College Dublin, complemented by two years of industry experience as a data analyst.
 
-**I will be on the academic job market in 2027.**
+**I will be on the job market in 2027.**
 
 ## Research {#research}
 #### Working Papers 
@@ -63,9 +63,9 @@ Prior to my doctoral studies, I completed a BA in Computer Science, Linguistics 
 :::{#projects}
 :::
 
-## Teaching
+## [Teaching](teaching/index.qmd) {#teaching}
 #### Module Instructor
-- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="teaching.qmd#student-evaluations">Student Evaluations</a></span>
+- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="teaching/index.qmd#student-evaluations">Student Evaluations</a></span>
 
 #### Workshop Instructor
 - LLMs for Text Annotation in Political Science, Political Studies Association of Ireland pre-conference workshop, Cork (October 2026) <br/><span class="paper-links"><a href="workshop/">Workshop Materials</a></span>

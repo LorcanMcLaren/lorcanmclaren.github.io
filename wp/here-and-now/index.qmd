@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wp/here-and-now.html  # old address, redirects here
 title: "Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech"
 order: 2
 paper-status: "Under Review"
@@ -12,6 +14,6 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 
 ---

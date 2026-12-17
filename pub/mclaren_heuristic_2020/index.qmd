@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /pub/mclaren_heuristic_2020.html  # old address, redirects here
 title: "A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora" 
 date: "01-01-2020"
 date-format: "YYYY" # only display year 
@@ -13,12 +15,12 @@ journ: "Proceedings of the 11th IEEE International Conference on Cognitive Infoc
 issue: ""
 award: "Best Paper Award"
 # Link to the image that will appear in the research list and on the project page. If no image should appear, just remove the link here. 
-# image: "../images/project1.png"
+# image: "../../images/project1.png"
 format: 
   html:
     page-layout: article
     template-partials: 
-      - "../partials/title-block.html" # custom HTML partial that determines how the title block is displayed (with image, author and journal information). 
+      - "../../partials/title-block.html" # custom HTML partial that determines how the title block is displayed (with image, author and journal information). 
 # Coauthor information that will be displayed on the research list and on the project page. 
 coauthors:
   - name: "Maria Koutsombogera"

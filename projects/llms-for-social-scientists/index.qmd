@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /projects/llms-for-social-scientists.html  # old address, redirects here
 title: "LLMs for Social Scientists"
 date: "2026-12-15"
 date-format: "YYYY"
@@ -10,10 +12,10 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 ---
 
-*LLMs for Social Scientists* is an online textbook in development, on using large language models in social science research. It accompanies the postgraduate module [AI and Large Language Models](../teaching.qmd) at University College Dublin.
+*LLMs for Social Scientists* is an online textbook in development, on using large language models in social science research. It accompanies the postgraduate module [AI and Large Language Models](../../teaching/index.qmd) at University College Dublin.
 
 Each weekly chapter includes a hands-on lab in Python. The chapters cover:
 
@@ -23,4 +25,4 @@ Each weekly chapter includes a hands-on lab in Python. The chapters cover:
 - **Responsible use**: bias, ethics and interpretability
 - **Beyond text**: working with images, audio and video
 
-Chapters may be revised or added in later versions. Reference details are on the book's [How to Cite](../llms-for-social-scientists/citation.html) page.
+Chapters may be revised or added in later versions. Reference details are on the book's [How to Cite](../../llms-for-social-scientists/citation.html) page.

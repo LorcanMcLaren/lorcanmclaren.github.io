@@ -241,10 +241,10 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <a href="../" class="navbar-brand navbar-brand-logo">
     <img src="../images/hemicycle-logo.svg" alt="" class="navbar-logo">
     </a>
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../">
     <span class="navbar-title">Lorcan McLaren</span>
     </a>
   </div>
@@ -254,23 +254,23 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../#research"> 
+    <a class="nav-link" href=".././research/"> 
 <span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../#projects"> 
+    <a class="nav-link" href=".././software/"> 
 <span class="menu-text">Software &amp; Resources</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../teaching.html"> 
+    <a class="nav-link" href="../teaching/"> 
 <span class="menu-text">Teaching</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href=".././cv"> 
+    <a class="nav-link" href=".././cv/"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
@@ -315,7 +315,11 @@ ul.task-list li input[type="checkbox"] {
   <p class="cv-affiliation">Connected_Politics Lab · UCD School of Politics &amp; International
 Relations</p>
   <p class="cv-links"><a href="mailto:lorcan.mclaren@ucdconnect.ie">lorcan.mclaren@ucdconnect.ie</a> <span class="cv-sep">|</span> <a href="https://www.lorcanmclaren.com">lorcanmclaren.com</a> <span class="cv-sep">|</span> <a href="https://github.com/lorcanmclaren">GitHub</a> <span class="cv-sep">|</span> <a href="https://www.linkedin.com/in/lorcanmclaren">LinkedIn</a></p>
-  <p class="cv-download"><a href="index.pdf"><i class="fa-solid fa-download"></i> Download PDF</a></p>
+  <nav class="cv-switch" aria-label="CV version">
+    <a href="./" aria-current="page">Academic</a>
+    <a href="industry/">Industry</a>
+  </nav>
+  <p class="cv-download"><a href="Lorcan-McLaren-Academic-CV.pdf"><i class="fa-solid fa-download"></i> Download PDF</a></p>
 </div>
 <!--
 Each section is written once and rendered to both the web page and the PDF
@@ -376,6 +380,36 @@ Conversational Dominance in the MULTISIMO Corpus</li>
 </ul>
 </div>
 </section>
+<section id="peer-reviewed-publications" class="level2">
+<h2 class="anchored" data-anchor-id="peer-reviewed-publications">Peer-Reviewed Publications</h2>
+<div class="cv-pubs">
+  <p class="cv-pub"><strong>McLaren, L.</strong>, Cross, J.P., Krakowska, Z., Rauner, R. and
+Schoonvelde, M. ‘What to Compare and When to Stop: LLM Pipelines for
+Text Annotation in Political Science’. <em>Conditionally accepted,
+Political Analysis.</em> [<a href="https://arxiv.org/abs/2603.26898">Preprint, earlier version</a>]</p>
+  <p class="cv-pub"><strong>McLaren, L.</strong>, Koutsombogera, M. and Vogel, C. (2020) ‘A
+Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal
+Dialogue Corpora’, in <em>2020 11th IEEE International Conference on
+Cognitive Infocommunications</em>, pp.&nbsp;55–60.</p>
+  <p class="cv-pub"><strong>McLaren, L.</strong>, Koutsombogera, M. and Vogel, C. (2020)
+‘Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus’, in <em>2020
+11th IEEE International Conference on Cognitive Infocommunications</em>,
+pp.&nbsp;83–88.</p>
+</div>
+</section>
+<section id="working-papers" class="level2">
+<h2 class="anchored" data-anchor-id="working-papers">Working Papers</h2>
+<div class="cv-pubs">
+  <p class="cv-pub"><strong>McLaren, L.</strong> ‘Here and Now or There and Then? The
+Psychological Distance of Climate Change in Parliamentary Speech’.
+<em>Under review.</em></p>
+  <p class="cv-pub"><strong>McLaren, L.</strong> ‘When Climate Change Hits Home: Extreme
+Weather and Climate Rhetoric in the European Parliament’.</p>
+  <p class="cv-pub"><strong>McLaren, L.</strong> and Cross, J.P. ‘Near or Distant? Elite
+Climate Rhetoric and Public Opinion in Ireland’. <em>Pre-registered
+survey experiment.</em></p>
+</div>
+</section>
 <section id="research-experience" class="level2">
 <h2 class="anchored" data-anchor-id="research-experience">Research Experience</h2>
 <div class="cv-entry">
@@ -412,76 +446,42 @@ Conversational Dominance in the MULTISIMO Corpus</li>
   </div>
 </div>
 </section>
-<section id="industry-experience" class="level2">
-<h2 class="anchored" data-anchor-id="industry-experience">Industry Experience</h2>
-<div class="cv-entry">
-  <div class="cv-entry-header">
-    <div class="cv-entry-left">
-      <span class="cv-entry-title">Dataminr</span><br>
-      <span class="cv-entry-position">Data Analyst, R&amp;D</span>
-    </div>
-    <div class="cv-entry-right">
-      <span class="cv-entry-date">2022 – 2023</span>
-    </div>
+<section id="teaching" class="level2">
+<h2 class="anchored" data-anchor-id="teaching">Teaching</h2>
+<section id="modules" class="level3">
+<h3 class="anchored" data-anchor-id="modules">Modules</h3>
+<div class="cv-honors">
+  <div class="cv-honor-row">
+    <span class="cv-honor-date">Spring 2025, 2026, 2027</span>
+    <span class="cv-honor-detail"><strong>AI and Large Language Models</strong>, Postgraduate, Module
+Instructor. Developed the module from scratch, including lectures,
+practical labs and assessments. Renamed <strong>LLMs for Social
+Scientists: Analysing Text, Images, Audio and Video with AI</strong> for
+2027.</span>
   </div>
-<ul class="cv-items">
-<li>Built ingests to exploit new data sources via APIs and web
-scraping</li>
-<li>Developed automated workflows for data extraction, transformation,
-and quality assurance in consultation with subject matter experts</li>
-<li>Built, maintained, and updated visualisation dashboards and tools to
-monitor data health</li>
-<li>Developed protocols to systematise processes for future work</li>
-</ul>
-</div>
-<div class="cv-entry">
-  <div class="cv-entry-header">
-    <div class="cv-entry-left">
-      <span class="cv-entry-position">Editor, Domain Expert</span>
-    </div>
-    <div class="cv-entry-right">
-      <span class="cv-entry-date">2021 – 2022</span>
-    </div>
+  <div class="cv-honor-row">
+    <span class="cv-honor-date">Autumn 2023, 2024</span>
+    <span class="cv-honor-detail"><strong>Introduction to EU Politics</strong>, Undergraduate, Teaching
+Assistant</span>
   </div>
-<ul class="cv-items">
-<li>Monitored streams of potentially newsworthy content from around the
-globe and alerted clients on breaking news</li>
-<li>Developed new techniques for discovering breaking news events using
-social media and other publicly available data</li>
-<li>Tracked misinformation related to COVID-19 and election integrity
-across multiple jurisdictions in a variety of languages</li>
-</ul>
+  <div class="cv-honor-row">
+    <span class="cv-honor-date">Spring 2024</span>
+    <span class="cv-honor-detail"><strong>Research Methods in Political Science</strong>, Undergraduate,
+Teaching Assistant</span>
+  </div>
 </div>
 </section>
-<section id="working-papers" class="level2">
-<h2 class="anchored" data-anchor-id="working-papers">Working Papers</h2>
-<div class="cv-pubs">
-  <p class="cv-pub"><strong>McLaren, L.</strong> ‘Here and Now or There and Then? The
-Psychological Distance of Climate Change in Parliamentary Speech’.
-<em>Under review.</em></p>
-  <p class="cv-pub"><strong>McLaren, L.</strong> ‘When Climate Change Hits Home: Extreme
-Weather and Climate Rhetoric in the European Parliament’.</p>
-  <p class="cv-pub"><strong>McLaren, L.</strong> and Cross, J.P. ‘Near or Distant? Elite
-Climate Rhetoric and Public Opinion in Ireland’. <em>Pre-registered
-survey experiment.</em></p>
+<section id="workshops-short-courses" class="level3">
+<h3 class="anchored" data-anchor-id="workshops-short-courses">Workshops &amp; Short Courses</h3>
+<div class="cv-honors">
+  <div class="cv-honor-row">
+    <span class="cv-honor-date">October 2026</span>
+    <span class="cv-honor-detail"><strong>LLMs for Text Annotation in Political Science</strong>,
+Political Studies Association of Ireland Annual Conference
+pre-conference workshop, Cork, Instructor</span>
+  </div>
 </div>
 </section>
-<section id="peer-reviewed-publications" class="level2">
-<h2 class="anchored" data-anchor-id="peer-reviewed-publications">Peer-Reviewed Publications</h2>
-<div class="cv-pubs">
-  <p class="cv-pub"><strong>McLaren, L.</strong>, Cross, J.P., Krakowska, Z., Rauner, R. and
-Schoonvelde, M. ‘What to Compare and When to Stop: LLM Pipelines for
-Text Annotation in Political Science’. <em>Conditionally accepted,
-Political Analysis.</em> [<a href="https://arxiv.org/abs/2603.26898">Preprint, earlier version</a>]</p>
-  <p class="cv-pub"><strong>McLaren, L.</strong>, Koutsombogera, M. and Vogel, C. (2020) ‘A
-Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal
-Dialogue Corpora’, in <em>2020 11th IEEE International Conference on
-Cognitive Infocommunications</em>, pp.&nbsp;55–60.</p>
-  <p class="cv-pub"><strong>McLaren, L.</strong>, Koutsombogera, M. and Vogel, C. (2020)
-‘Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus’, in <em>2020
-11th IEEE International Conference on Cognitive Infocommunications</em>,
-pp.&nbsp;83–88.</p>
-</div>
 </section>
 <section id="software" class="level2">
 <h2 class="anchored" data-anchor-id="software">Software &amp; Resources</h2>
@@ -527,43 +527,6 @@ Association of Ireland Postgraduate Conference, Dublin</span>
 </div>
 </section>
 </section>
-<section id="teaching" class="level2">
-<h2 class="anchored" data-anchor-id="teaching">Teaching</h2>
-<section id="modules" class="level3">
-<h3 class="anchored" data-anchor-id="modules">Modules</h3>
-<div class="cv-honors">
-  <div class="cv-honor-row">
-    <span class="cv-honor-date">Spring 2025, 2026, 2027</span>
-    <span class="cv-honor-detail"><strong>AI and Large Language Models</strong>, Postgraduate, Module
-Instructor. Developed the module from scratch, including lectures,
-practical labs and assessments. Renamed <strong>LLMs for Social
-Scientists: Analysing Text, Images, Audio and Video with AI</strong> for
-2027.</span>
-  </div>
-  <div class="cv-honor-row">
-    <span class="cv-honor-date">Autumn 2023, 2024</span>
-    <span class="cv-honor-detail"><strong>Introduction to EU Politics</strong>, Undergraduate, Teaching
-Assistant</span>
-  </div>
-  <div class="cv-honor-row">
-    <span class="cv-honor-date">Spring 2024</span>
-    <span class="cv-honor-detail"><strong>Research Methods in Political Science</strong>, Undergraduate,
-Teaching Assistant</span>
-  </div>
-</div>
-</section>
-<section id="workshops-short-courses" class="level3">
-<h3 class="anchored" data-anchor-id="workshops-short-courses">Workshops &amp; Short Courses</h3>
-<div class="cv-honors">
-  <div class="cv-honor-row">
-    <span class="cv-honor-date">October 2026</span>
-    <span class="cv-honor-detail"><strong>LLMs for Text Annotation in Political Science</strong>,
-Political Studies Association of Ireland Annual Conference
-pre-conference workshop, Cork, Instructor</span>
-  </div>
-</div>
-</section>
-</section>
 <section id="scholarships-grants" class="level2">
 <h2 class="anchored" data-anchor-id="scholarships-grants">Scholarships &amp; Grants</h2>
 <p class="cv-funding-total">Total funding attracted: <strong>€217,090</strong></p>
@@ -577,7 +540,8 @@ pre-conference workshop, Cork, Instructor</span>
   </div>
   <div class="cv-honor-row">
     <span class="cv-honor-date">2024 – 2025</span>
-    <span class="cv-honor-detail"><strong>Climate Fellowship</strong>, UCD Earth Institute</span>
+    <span class="cv-honor-detail"><strong>Climate Fellowship</strong>, UCD Earth Institute. One of four
+early-career fellows across UCD; the only PhD researcher.</span>
     <span class="cv-honor-amount">€1,000</span>
   </div>
   <div class="cv-honor-row">
@@ -696,9 +660,58 @@ Creativity</strong>, Université Paris 1 Panthéon-Sorbonne</span>
 <section id="professional-memberships" class="level3">
 <h3 class="anchored" data-anchor-id="professional-memberships">Professional Memberships</h3>
 <p>Political Studies Association of Ireland · American Political Science Association · European Consortium for Political Research · European Political Science Society</p>
-
-
 </section>
+</section>
+<section id="industry-experience" class="level2">
+<h2 class="anchored" data-anchor-id="industry-experience">Industry Experience</h2>
+<div class="cv-entry">
+  <div class="cv-entry-header">
+    <div class="cv-entry-left">
+      <span class="cv-entry-title">Dataminr</span>
+    </div>
+    <div class="cv-entry-right">
+    </div>
+  </div>
+</div>
+<div class="cv-entry">
+  <div class="cv-entry-header">
+    <div class="cv-entry-left">
+      <span class="cv-entry-position">Data Analyst, R&amp;D</span>
+    </div>
+    <div class="cv-entry-right">
+      <span class="cv-entry-date">2022 – 2023</span>
+    </div>
+  </div>
+<ul class="cv-items">
+<li>Built ingests to exploit new data sources via APIs and web
+scraping</li>
+<li>Developed automated workflows for data extraction, transformation,
+and quality assurance in consultation with subject matter experts</li>
+<li>Built, maintained, and updated visualisation dashboards and tools to
+monitor data health</li>
+<li>Developed protocols to systematise processes for future work</li>
+</ul>
+</div>
+<div class="cv-entry">
+  <div class="cv-entry-header">
+    <div class="cv-entry-left">
+      <span class="cv-entry-position">Editor, Domain Expert</span>
+    </div>
+    <div class="cv-entry-right">
+      <span class="cv-entry-date">2021 – 2022</span>
+    </div>
+  </div>
+<ul class="cv-items">
+<li>Monitored streams of potentially newsworthy content from around the
+globe and alerted clients on breaking news</li>
+<li>Developed new techniques for discovering breaking news events using
+social media and other publicly available data</li>
+<li>Tracked misinformation related to COVID-19 and election integrity
+across multiple jurisdictions in a variety of languages</li>
+</ul>
+</div>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -714,21 +727,89 @@ Creativity</strong>, Université Paris 1 Panthéon-Sorbonne</span>
       }).observe(name);
     }
 
-    // Close the phone menu after following a link to a section of this page
+    // On the landing page, the Research and Software links scroll to their section
+    // and leave the address as it is. Elsewhere they load research/ or software/,
+    // which lead back to the same section.
+    const sections = { "/research/": "research", "/software/": "projects" };
     const menu = document.getElementById("navbarCollapse");
     const toggler = document.querySelector(".navbar-toggler");
-    if (menu && toggler) {
-      menu.addEventListener("click", function (event) {
-        const link = event.target.closest("a");
-        if (link && link.hash && menu.classList.contains("show")) toggler.click();
+    // Both CV pages belong to the CV link
+    if (location.pathname.startsWith("/cv/")) {
+      const cv = document.querySelector('.navbar .nav-link[href$="/cv/"]');
+      if (cv) {
+        cv.classList.add("active");
+        cv.setAttribute("aria-current", "page");
+      }
+    }
+
+    if (!document.querySelector(".hero")) return;
+
+    // Highlight the menu link for the section in view; About covers the top
+    const links = Array.from(document.querySelectorAll(".navbar .nav-link"));
+    const linkTo = function (path) { return links.find(function (l) { return l.pathname === path; }); };
+    const about = linkTo("/");
+    const spots = [["research", "/research/"], ["projects", "/software/"], ["teaching", "/teaching/"]]
+      .map(function (s) { return { section: document.querySelector("section#" + s[0]), link: linkTo(s[1]) }; })
+      .filter(function (s) { return s.section && s.link; });
+    let chosen = null; // the link just followed, until the visitor scrolls on
+
+    function highlight() {
+      let current = chosen;
+      if (!current) {
+        current = about;
+        spots.forEach(function (s) {
+          if (s.section.getBoundingClientRect().top < innerHeight / 3) current = s.link;
+        });
+      }
+      links.forEach(function (l) {
+        l.classList.toggle("active", l === current);
+        if (l === current) l.setAttribute("aria-current", l === about ? "page" : "location");
+        else l.removeAttribute("aria-current");
       });
     }
+    function choose(link) { chosen = link || null; highlight(); }
+
+    const arrival = spots.find(function (s) { return "#" + s.section.id === location.hash; });
+    choose(arrival && arrival.link);
+    window.addEventListener("scroll", highlight, { passive: true });
+    ["wheel", "touchmove", "keydown"].forEach(function (type) {
+      window.addEventListener(type, function () { chosen = null; }, { passive: true });
+    });
+
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a");
+      if (!link || link.origin !== location.origin) return;
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const toTop = link.closest(".navbar") && link.pathname === "/" && !link.classList.contains("quarto-color-scheme-toggle");
+      const section = document.querySelector("section#" + (sections[link.pathname] || "none"));
+      if (!section && !toTop) return;
+      event.preventDefault();
+      if (menu && toggler && menu.classList.contains("show")) toggler.click();
+      if (toTop) {
+        window.scrollTo({ top: 0 });
+        choose(about);
+      } else {
+        section.scrollIntoView();
+        section.tabIndex = -1; // keyboard users carry on from the section
+        section.focus({ preventScroll: true });
+        choose(linkTo(link.pathname));
+      }
+    });
   });
+
+  // Landing page: drop "#research" and the like from the address after the jump
+  function tidyAddress() {
+    if (location.hash && document.querySelector(".hero")) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+  window.addEventListener("hashchange", function () { setTimeout(tidyAddress, 300); });
 
   // Smooth scrolling for links within the page, once it has finished loading
   window.addEventListener("load", function () {
     setTimeout(function () {
       document.documentElement.classList.add("smooth-jumps");
+      tidyAddress();
     }, 300);
   });
 </script>

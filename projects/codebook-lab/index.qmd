@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /projects/codebook-lab.html  # old address, redirects here
 title: "CodeBook Lab"
 date: "2026"
 date-format: "YYYY"
@@ -10,10 +12,10 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 ---
 
-CodeBook Lab is a Python package for running validation-first LLM annotation experiments against human-coded benchmark data. It takes a `codebook.json` and labelled `ground-truth.csv` exported from [CodeBook Studio](codebook-studio.qmd), removes human labels before annotation, and scores model outputs against the held-out labels.
+CodeBook Lab is a Python package for running validation-first LLM annotation experiments against human-coded benchmark data. It takes a `codebook.json` and labelled `ground-truth.csv` exported from [CodeBook Studio](../codebook-studio/index.qmd), removes human labels before annotation, and scores model outputs against the held-out labels.
 
 Researchers can evaluate local Ollama models systematically across the dimensions that matter for text-as-data research:
 
@@ -177,6 +179,6 @@ Experiments are controlled from Python, so users can start with a single run, sc
 
 CodeBook Lab also supports human-reliability workflows: it can validate coder CSVs, calculate inter-coder agreement, identify unresolved disagreements, and build an adjudication queue that can be completed in CodeBook Studio. Final outputs include run-level annotation quality, runtime, prompt and response length, energy consumption, and estimated carbon emissions, with aggregate metrics logged for cross-experiment comparison.
 
-The package ships with a bundled starter task so you can test the workflow before plugging in your own data. For installation, experiments, human reliability, and the full API, see the [CodeBook Lab documentation](../codebook-lab/). Citation details for both CodeBook Lab and CodeBook Studio are available on the [CodeBook citation page](../codebook-lab/citation.html).
+The package ships with a bundled starter task so you can test the workflow before plugging in your own data. For installation, experiments, human reliability, and the full API, see the [CodeBook Lab documentation](../../codebook-lab/). Citation details for both CodeBook Lab and CodeBook Studio are available on the [CodeBook citation page](../../codebook-lab/citation.html).
 
 Full package documentation is available at [lorcanmclaren.com/codebook-lab](/codebook-lab/).

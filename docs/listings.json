@@ -2,15 +2,15 @@
   {
     "listing": "/index.html",
     "items": [
-      "/wp/here-and-now.html",
-      "/wp/climate-disasters.html",
-      "/wp/near-or-distant.html",
-      "/wp/magic-words.html",
-      "/pub/mclaren_heuristic_2020.html",
-      "/pub/mclaren_gaze_2020.html",
-      "/projects/llms-for-social-scientists.html",
-      "/projects/codebook-lab.html",
-      "/projects/codebook-studio.html"
+      "/wp/here-and-now/index.html",
+      "/wp/climate-disasters/index.html",
+      "/wp/near-or-distant/index.html",
+      "/wp/magic-words/index.html",
+      "/pub/mclaren_heuristic_2020/index.html",
+      "/pub/mclaren_gaze_2020/index.html",
+      "/projects/llms-for-social-scientists/index.html",
+      "/projects/codebook-lab/index.html",
+      "/projects/codebook-studio/index.html"
     ]
   }
 ]
