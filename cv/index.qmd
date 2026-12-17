@@ -158,7 +158,7 @@ by cv.lua (in this folder). Building blocks:
 | | | |
 |:--|:--|--:|
 | 2025 – 2027 | **Government of Ireland Scholarship**, Research Ireland | €68,000 |
-| 2024 – 2025 | **Climate Fellowship**, UCD Earth Institute. One of four early-career fellows across UCD; the only current PhD researcher. | €1,000 |
+| 2024 – 2025 | **Climate Fellowship**, UCD Earth Institute. One of four early-career fellows across UCD; the only PhD researcher. | €1,000 |
 | 2023 – 2027 | **Iseult Honohan Scholarship**, UCD School of Politics & International Relations | €124,190 |
 | 2020 | **Erasmus Mundus Scholarship**, European Commission | €17,250 |
 :::
