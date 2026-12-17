@@ -25,6 +25,8 @@ format:
     include-in-header:
       - cv-style.tex
       - text: |
+          % A little more air around section headings than cv-style.tex gives
+          \titlespacing*{\subsection}{0pt}{12pt}{7pt}
           % Shown in the tab or title bar when the PDF is open
           \AtBeginDocument{\hypersetup{pdftitle={Lorcan McLaren, Academic CV}, pdfauthor={Lorcan McLaren}}}
 cv:
@@ -54,6 +56,7 @@ by cv.lua (in this folder). Building blocks:
   ::: {.cv-rows}      a table of  date | detail  (| amount)
   ::: {.cv-total label="..."}   sum of the amounts column across all cv-rows tables
   ::: {.cv-pubs}      one paragraph per publication
+  ::: {.cv-referees}  side by side, one .cv-referee each (name, url, position, affiliation, email)
 -->
 
 ## Education
@@ -230,7 +233,21 @@ Political Studies Association of Ireland · American Political Science Associati
 :::
 
 ::: {.cv-entry position="Editor, Domain Expert" date="2021 – 2022"}
-- Monitored streams of potentially newsworthy content from around the globe and alerted clients on breaking news
-- Developed new techniques for discovering breaking news events using social media and other publicly available data
-- Tracked misinformation related to COVID-19 and election integrity across multiple jurisdictions in a variety of languages
+- Monitored potentially newsworthy content from around the globe and alerted clients on breaking news
+- Developed new techniques for discovering breaking news events using social media and other public data
+- Tracked misinformation related to COVID-19 and election integrity across multiple jurisdictions and languages
 :::
+
+```{=latex}
+\needspace{6\baselineskip}
+```
+
+## Referees
+
+:::: {.cv-referees}
+::: {.cv-referee name="Dr. James P. Cross" url="https://www.jamespcross.com/" position="Associate Professor, PhD advisor" affiliation="UCD School of Politics & International Relations" email="james.cross@ucd.ie"}
+:::
+
+::: {.cv-referee name="Dr. Stefan Müller" url="https://muellerstefan.net/" position="Associate Professor" affiliation="UCD School of Politics & International Relations" email="stefan.mueller@ucd.ie"}
+:::
+::::

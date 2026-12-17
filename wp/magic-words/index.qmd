@@ -10,7 +10,7 @@ wplink: "https://arxiv.org/abs/2603.26898"
 # codelink: "https://github.com/"
 coauthors:
   - name: "James P. Cross"
-    link: "https://scholar.google.com/citations?user=Tx3mu9kAAAAJ&hl=en"
+    link: "https://www.jamespcross.com/"
   - name: "Zuzanna Krakowska"
   - name: "Robin Rauner"
   - name: "Martijn Schoonvelde"

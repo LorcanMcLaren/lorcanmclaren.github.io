@@ -11,6 +11,8 @@ HTML (classes in styles.css) or as LaTeX for the PDF.
   ::: {.cv-total label="..."}  prints the sum of the amount column of every
       cv-rows table in the document
   ::: {.cv-pubs}  one paragraph per publication
+  ::: {.cv-referees}  side by side; one .cv-referee inside per person
+      (name="..." url="..." position="..." affiliation="..." email="...")
 ]]
 
 local is_html = quarto.doc.is_format("html")
@@ -232,6 +234,50 @@ local function pubs(div)
   end
 end
 
+---------------------------------------------------------------- referees
+
+local function referees(div)
+  local people = {}
+  for _, b in ipairs(div.content) do
+    if b.t == "Div" and b.classes:includes("cv-referee") then
+      local a = b.attributes
+      local function text(s) return s and write(md(s)) end
+      local name = md(a.name)
+      if name and a.url then name = pandoc.Inlines({ pandoc.Link(name, a.url) }) end
+      table.insert(people, {
+        name = name and write(name) or "", position = text(a.position), affiliation = text(a.affiliation),
+        email = a.email and write(pandoc.Inlines({ pandoc.Link(a.email, "mailto:" .. a.email) })),
+      })
+    end
+  end
+
+  local h = {}
+  if is_html then
+    table.insert(h, '<div class="cv-referees">')
+    for _, p in ipairs(people) do
+      table.insert(h, '  <div class="cv-referee">')
+      table.insert(h, '    <span class="cv-entry-title">' .. p.name .. '</span>')
+      for _, line in ipairs({ p.position or "", p.affiliation or "" }) do
+        if line ~= "" then table.insert(h, '    <span class="cv-entry-position">' .. line .. '</span>') end
+      end
+      if p.email then table.insert(h, '    <span class="cv-referee-email">' .. p.email .. '</span>') end
+      table.insert(h, '  </div>')
+    end
+    table.insert(h, '</div>')
+    return pandoc.RawBlock("html", table.concat(h, "\n"))
+  elseif is_pdf then
+    for _, p in ipairs(people) do
+      local lines = { "\\textbf{" .. p.name .. "}" }
+      if p.position then table.insert(lines, "\\textit{" .. p.position .. "}") end
+      if p.affiliation then table.insert(lines, "\\textit{" .. p.affiliation .. "}") end
+      if p.email then table.insert(lines, p.email) end
+      table.insert(h, "\\begin{minipage}[t]{0.49\\textwidth}\\raggedright\n" ..
+        table.concat(lines, "\\\\\n") .. "\n\\end{minipage}")
+    end
+    return pandoc.RawBlock("latex", "\\noindent" .. table.concat(h, "\\hfill\n"))
+  end
+end
+
 ---------------------------------------------------------------- funding total
 
 local function amount_total(doc)
@@ -281,6 +327,7 @@ return {
           if div.classes:includes("cv-entry") then return entry(div) end
           if div.classes:includes("cv-rows") then return rows(div) end
           if div.classes:includes("cv-pubs") then return pubs(div) end
+          if div.classes:includes("cv-referees") then return referees(div) end
         end,
       })
       local h = header(doc.meta)
