@@ -470,6 +470,25 @@ blockquote code {
   font-style: italic;
 }
 
+/* referees: side by side, stacked when there is no room */
+.cv-referees {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.2em 2em;
+}
+
+.cv-referee > span {
+  display: block;
+}
+
+.cv-referee .cv-entry-title a {
+  font-weight: inherit;
+}
+
+.cv-referee-email {
+  font-size: 0.95em;
+}
+
 .cv-items {
   margin: 0.3em 0 0 1.2em;
   padding: 0;
@@ -605,6 +624,7 @@ main p a:not(.paper-links a),
 main li a,
 .coauthors a,
 .cv-links a,
+.cv-referee a,
 #title-block-header p a:not(.paper-links a) {
   color: inherit;
   text-decoration: underline;
@@ -617,6 +637,7 @@ main p a:not(.paper-links a):hover,
 main li a:hover,
 .coauthors a:hover,
 .cv-links a:hover,
+.cv-referee a:hover,
 #title-block-header p a:not(.paper-links a):hover {
   background: var(--hl-topic);
   text-decoration: none;

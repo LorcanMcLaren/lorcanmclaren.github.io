@@ -18,7 +18,7 @@
             $endfor$
         $else$
             $for(coauthors)$
-                $coauthors.name$.
+                $if(coauthors.link)$<a href="$coauthors.link$">$coauthors.name$</a>$else$$coauthors.name$$endif$.
             $endfor$
         $endif$
         <br/>
