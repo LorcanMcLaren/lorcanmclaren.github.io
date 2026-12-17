@@ -76,7 +76,7 @@ by cv.lua (in this folder). Building blocks:
 ## Peer-Reviewed Publications
 
 ::: {.cv-pubs}
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Accepted pending replication, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
 
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 55–60.
 
