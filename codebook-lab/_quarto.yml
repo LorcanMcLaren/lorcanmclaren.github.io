@@ -16,7 +16,7 @@ website:
   repo-url: https://github.com/LorcanMcLaren/codebook-lab
   page-footer:
     left: |
-      <a href="citation.html">Citation</a>
+      [Citation](/citation.qmd)
     center: |
       <a href="https://lorcanmclaren.com">Lorcan McLaren</a> · © <span id="cb-year">2026</span> · <a href="https://github.com/LorcanMcLaren/codebook-lab/blob/main/LICENSE">AGPL-3.0</a>
     right: |
