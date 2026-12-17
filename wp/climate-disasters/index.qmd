@@ -1,8 +1,10 @@
 ---
+aliases:
+  - /wp/climate-disasters.html  # old address, redirects here
 title: "When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament"
 order: 3
 paper-status: "Draft Available"
-# wplink: "../files/climate-disasters.pdf"
+# wplink: "../../files/climate-disasters.pdf"
 # codelink: "https://github.com/"
 coauthors:
   # - name: "Jane Doe"
@@ -13,5 +15,5 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 ---

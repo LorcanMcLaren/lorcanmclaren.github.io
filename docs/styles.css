@@ -360,6 +360,58 @@ blockquote code {
   }
 }
 
+/* Industry CV: job titles stand out, employers sit above their roles */
+.cv-roles-first .cv-entry-position:first-child {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 1em;
+  color: var(--ink);
+}
+
+.cv-roles-first .cv-entry-title:last-child {
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+.cv-roles-first .cv-entry:has(.cv-entry-title:last-child) {
+  margin-bottom: 0.4em;
+}
+
+.cv-roles-first .cv-items li {
+  margin-bottom: 0.35em;
+}
+
+/* Switch between CV versions */
+.cv-switch {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-top: 0.9em;
+  padding: 0.2rem;
+  background: var(--chip);
+  border-radius: 6px;
+}
+
+.cv-switch a {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.cv-switch a:hover {
+  color: var(--ink);
+}
+
+.cv-switch a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--hl-topic-strong);
+}
+
 .cv-download {
   margin-top: 0.8em;
 }
@@ -580,6 +632,15 @@ main li a:hover,
   background: var(--hl-topic);
 }
 
+/* section heading that leads to its own page */
+main h2 a:not(.anchorjs-link) {
+  color: inherit;
+  font-weight: inherit;
+}
+main h2 a:not(.anchorjs-link):hover {
+  background: var(--hl-topic);
+}
+
 /* ---- navbar: aligned to the text column ----
    Slides away on scrolling down and returns on scrolling up (Quarto's headroom
    script toggles the classes). Sticky keeps its place in the page flow. */
@@ -624,6 +685,9 @@ main li a:hover,
    during loading stops links from other pages reaching their section. */
 main section[id] {
   scroll-margin-top: 5.2rem;
+}
+main section[tabindex]:focus {
+  outline: none;
 }
 section:target::before {
   display: none !important;

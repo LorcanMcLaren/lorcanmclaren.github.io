@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wp/near-or-distant.html  # old address, redirects here
 title: "Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland"
 order: 4
 paper-status: "Pre-registered"
@@ -11,5 +13,5 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 ---

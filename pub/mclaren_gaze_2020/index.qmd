@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /pub/mclaren_gaze_2020.html  # old address, redirects here
 title: "Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus" 
 date: "01-01-2020"
 date-format: "YYYY" # only display year 
@@ -12,12 +14,12 @@ openlink: "http://www.tara.tcd.ie/bitstream/handle/2262/94047/MLKMVC_Cog2020.pdf
 journ: "Proceedings of the 11th IEEE International Conference on Cognitive Infocommunications (CogInfoCom)" 
 issue: ""
 # Link to the image that will appear in the research list and on the project page. If no image should appear, just remove the link here. 
-# image: "../images/project1.png"
+# image: "../../images/project1.png"
 format: 
   html:
     page-layout: article
     template-partials: 
-      - "../partials/title-block.html" # custom HTML partial that determines how the title block is displayed (with image, author and journal information). 
+      - "../../partials/title-block.html" # custom HTML partial that determines how the title block is displayed (with image, author and journal information). 
 # Coauthor information that will be displayed on the research list and on the project page. 
 coauthors:
   - name: "Maria Koutsombogera"

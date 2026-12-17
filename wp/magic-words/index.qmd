@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wp/magic-words.html  # old address, redirects here
 title: "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science"
 date: "2026"
 date-format: "YYYY"
@@ -19,5 +21,5 @@ format:
   html:
     page-layout: article
     template-partials:
-      - "../partials/title-block.html"
+      - "../../partials/title-block.html"
 ---

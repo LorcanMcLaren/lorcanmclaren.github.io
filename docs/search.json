@@ -1,49 +1,49 @@
 [
   {
-    "objectID": "wp/near-or-distant.html",
-    "href": "wp/near-or-distant.html",
+    "objectID": "wp/near-or-distant/index.html",
+    "href": "wp/near-or-distant/index.html",
     "title": "Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland",
     "section": "",
     "text": "Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland\n    \n            with\n                                    James P. Cross.\n                            \n        \n    [Pre-registered]\n    \n    \n    \n        \n    \n    \n    \n        Abstract\n        Legislators can portray climate impacts as already affecting people close to home or as a threat to distant populations and future generations. Whether these portrayals change public opinion remains unclear. Previous experiments have yielded mixed findings, and differences in how they manipulate psychological distance, alongside limited power to detect small effects, make the evidence difficult to interpret. || Using a preregistered survey experiment with a nationally representative sample of adults in Ireland, we test whether near or distant portrayals shift climate policy support and behavioural intentions. A conjoint then examines what makes climate rhetoric persuasive: how messages describe who is affected and where, and how the speaker’s gender, nationality and political alignment shape those judgements. || Both stages pair text with AI-generated speech. In the conjoint, voices match the speaker’s stated gender and signal nationality through Irish or continental European accents. Respondents hear these cues as well as read them, allowing us to vary how the speaker sounds while holding the message constant."
   },
   {
-    "objectID": "wp/here-and-now.html",
-    "href": "wp/here-and-now.html",
+    "objectID": "wp/here-and-now/index.html",
+    "href": "wp/here-and-now/index.html",
     "title": "Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech",
     "section": "",
     "text": "Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech\n    \n        \n    [Under Review]\n    \n    \n    \n        \n    \n    \n    \n        Abstract\n        When politicians describe climate change as a threat to future generations in faraway places, they render it abstract; when they speak of floods at home and livelihoods at stake today, they bring it close. Experimental research shows this distinction matters: proximate framing increases concern and support for action, but these literatures rarely speak to each other. What determines whether a legislator chooses to proximise? I address this question using over 35,000 European Parliament speeches from 2014 to 2024, classifying whether legislators mention environmental impacts, frame them as specific or universal, and situate them as proximate or distant. Gender and left-right ideology emerge as the most consistent predictors: female and left-leaning legislators discuss impacts more frequently and frame them as closer. Legislators respond to domestic climate salience, but EU integration position does not shape climate rhetoric. The paper shows that generative language models can efficiently label training data for fine-tuned classifiers."
   },
   {
-    "objectID": "teaching.html",
-    "href": "teaching.html",
+    "objectID": "teaching/index.html",
+    "href": "teaching/index.html",
     "title": "Teaching",
     "section": "",
     "text": "I teach computational methods at University College Dublin and have led tutorials in EU politics and political science research methods. My teaching interests extend to climate politics and political communication, both central to my research."
   },
   {
-    "objectID": "teaching.html#ai-and-large-language-models",
-    "href": "teaching.html#ai-and-large-language-models",
+    "objectID": "teaching/index.html#ai-and-large-language-models",
+    "href": "teaching/index.html#ai-and-large-language-models",
     "title": "Teaching",
     "section": "AI and Large Language Models",
     "text": "AI and Large Language Models\n\nPOL42560 · Postgraduate · Module instructor, Spring 2025 and 2026\n\nI designed this module for postgraduate social science students. It covers embeddings, transformers and generative language models, as well as model validation, bias, interpretability and the ethical use of AI. Students put the methods into practice through weekly Python labs and a group research project.\nSyllabusOnline Textbook\n\nStudent evaluations\n\nIn 2025/26, 87.5% of respondents were satisfied with the module. Ratings were unanimously positive on the clarity of learning outcomes, how well assessments supported those outcomes, and the helpfulness of feedback.\n\nSelected anonymous comments from the 2025/26 module evaluation\n\n\n“The weekly codebooks felt one of the most interactive parts of any module that I have done.”\n\n\n“The labs were very well suited to a practical introduction to using AI and LLMs”\n\n\n“I am an auditing student, but I appreciated the showcasing of cutting-edge research and the exercises in the lab sessions as this is an emerging and fast-changing area of research”\n\n\n\nUnsolicited student feedback\n\n\n\n\n“the most helpful teaching tool for Python that I’ve had since I started using it this term.”\n\n\n“I’ve spoken to other students in the class and we all agreed that they were extremely helpful and have helped us in our projects for [another module] and our thesis plans as well. Thank you for taking the time to make those.”\n\n\n\nStudent email, Spring 2026 — describing the weekly lab notebooks\n\n\n\n\n\n“Thank you very much for your teaching. I’ve learnt a lot!”\n\n\n\nAuditing student email, Spring 2025"
   },
   {
-    "objectID": "teaching.html#other-teaching-experience",
-    "href": "teaching.html#other-teaching-experience",
+    "objectID": "teaching/index.html#other-teaching-experience",
+    "href": "teaching/index.html#other-teaching-experience",
     "title": "Teaching",
     "section": "Other teaching experience",
     "text": "Other teaching experience\nI led LLMs for Text Annotation in Political Science, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. Workshop materials\nI was a teaching assistant for two undergraduate modules at University College Dublin.\n\nIntroduction to EU Politics — Autumn 2023 and 2024\nResearch Methods in Political Science — Spring 2024"
   },
   {
-    "objectID": "pub/mclaren_gaze_2020.html",
-    "href": "pub/mclaren_gaze_2020.html",
+    "objectID": "pub/mclaren_gaze_2020/index.html",
+    "href": "pub/mclaren_gaze_2020/index.html",
     "title": "Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus",
     "section": "",
     "text": "Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus\n    \n            with\n                                    Maria Koutsombogera                                                and Carl Vogel\n                                            \n        \n    \n    PaperOpen Access\n    \n    \n        \n    \n    \n\n\n\n\nAbstract\nAnalysis of human interactions benefits from understanding patterns of gaze in dialogue. Using a multi-modal task oriented dialogue corpus, we evaluate relations between gaze behaviours, conversational dominance and dialogue role. Dominant players spend more time looking at their co-player than their less dominant fellows; the facilitator spends more time gazing at the dominant player than at the less dominant; dominant players spend longer averting their gaze than their less dominant fellows. When aligned with dialogue roles, gaze behaviour differences between players are demonstrated when occupying the role of speaker but not of listener. Less dominant speakers gaze longer at a facilitator, while effects on averted gaze and co-player directed gaze remain present for dominant speakers but not for dominant listeners. Finally, where dominance is not balanced among players, mutual gaze involving players only is less than mutual gaze involving facilitators."
   },
   {
-    "objectID": "projects/codebook-studio.html",
-    "href": "projects/codebook-studio.html",
+    "objectID": "projects/codebook-studio/index.html",
+    "href": "projects/codebook-studio/index.html",
     "title": "CodeBook Studio",
     "section": "",
     "text": "CodeBook Studio\n    \n        \n    \n    AppDocumentation\n    \n    \n        \n    \n    \n\n\n\nCodeBook Studio is a browser-based text annotation tool for computational social science. Researchers define an annotation task once — with sections, instructions, examples, tooltips, and response formats — annotate texts in the browser, adjudicate unresolved coder disagreements, and export the codebook and labelled data for downstream use, including systematic LLM benchmarking in CodeBook Lab.\n\nCheckbox, dropdown, Likert-scale, textbox, and span-style annotation types\nCodebook editor with integrated instructions, examples, and live annotation preview\nConsistent annotation interface for teams of coders\nCodebook export in JSON, LaTeX, and Markdown for papers and appendices\nAdjudication mode for completing unresolved labels from CodeBook Lab queues\nVersion comparison for checking changes between codebook drafts\nLLM prompt preview for checking how the task will be presented to models\nCSV input and output for interoperability\n\nFor a full guide to CodeBook Studio’s features, see the CodeBook Studio documentation.\nThe app is available at codebook.streamlit.app. Citation details for CodeBook Studio are available on the CodeBook citation page."
@@ -53,7 +53,7 @@
     "href": "index.html",
     "title": "Lorcan McLaren",
     "section": "",
-    "text": "Lorcan McLaren\n    PhD Researcher in Computational Social ScienceUniversity College Dublin\n    LinkedInGitHubScholarEmail\nI am a PhD researcher in computational social science at University College Dublin, funded by a Taighde Éireann – Research Ireland Government of Ireland scholarship, and based in the Connected_Politics Lab under the supervision of James P. Cross. My research focuses on political communication, climate politics and public opinion, combining text-as-data methods, large language models and survey experiments. I also work on best practice for LLM-based text annotation and develop open-source tools for it.\nPrior to my doctoral studies, I completed a BA in Computer Science, Linguistics and French at Trinity College Dublin and an MSc in Politics and Data Science at University College Dublin, complemented by two years of industry experience as a data analyst.\nI will be on the academic job market in 2027."
+    "text": "Lorcan McLaren\n    PhD Researcher in Computational Social ScienceUniversity College Dublin\n    LinkedInGitHubScholarEmail\nI am a PhD researcher in computational social science at University College Dublin, funded by a Taighde Éireann – Research Ireland Government of Ireland scholarship, and based in the Connected_Politics Lab under the supervision of James P. Cross. My research focuses on political communication, climate politics and public opinion, combining text-as-data methods, large language models and survey experiments. I also work on best practice for LLM-based text annotation and develop open-source tools for it.\nPrior to my doctoral studies, I completed a BA in Computer Science, Linguistics and French at Trinity College Dublin and an MSc in Politics and Data Science at University College Dublin, complemented by two years of industry experience as a data analyst.\nI will be on the job market in 2027."
   },
   {
     "objectID": "index.html#research",
@@ -81,7 +81,7 @@
     "href": "cv/index.html",
     "title": "Curriculum Vitae",
     "section": "",
-    "text": "PhD Researcher in Quantitative & Computational Social Science\n  Connected_Politics Lab · UCD School of Politics & International\nRelations\n  lorcan.mclaren@ucdconnect.ie | lorcanmclaren.com | GitHub | LinkedIn\n   Download PDF"
+    "text": "PhD Researcher in Quantitative & Computational Social Science\n  Connected_Politics Lab · UCD School of Politics & International\nRelations\n  lorcan.mclaren@ucdconnect.ie | lorcanmclaren.com | GitHub | LinkedIn\n  \n    Academic\n    Industry\n  \n   Download PDF"
   },
   {
     "objectID": "cv/index.html#education",
@@ -91,18 +91,11 @@
     "text": "Education\n\n  \n    \n      University College Dublin\n      PhD Quantitative & Computational Social Science\n    \n    \n      since September 2023\n    \n  \n\nThesis: Closer to Home? The Psychological Distance\nof Climate Change in Elite Rhetoric and Public Opinion\nAdvisor: Dr. James P. Cross\n\n\n\n  \n    \n      University College Dublin\n      MSc Politics & Data Science\n    \n    \n      2021 – 2022\n    \n  \n\nThesis: Polarising Rhetoric and Twitter Rage\nAdvisor: Dr. James P. Cross\n\n\n\n  \n    \n      Trinity College Dublin\n      BA Computer Science, Linguistics & French\n    \n    \n      2016 – 2020\n    \n  \n\nThesis: Automatic Gaze Annotation and\nConversational Dominance in the MULTISIMO Corpus\nAdvisor: Dr. Carl Vogel"
   },
   {
-    "objectID": "cv/index.html#research-experience",
-    "href": "cv/index.html#research-experience",
+    "objectID": "cv/index.html#peer-reviewed-publications",
+    "href": "cv/index.html#peer-reviewed-publications",
     "title": "Curriculum Vitae",
-    "section": "Research Experience",
-    "text": "Research Experience\n\n  \n    \n      Connected_Politics Lab, University College Dublin\n      Research Assistant\n    \n    \n      since November 2024\n    \n  \n\n\n  \n    \n      University College Dublin, with Swiss National Science Foundation\n      Research Assistant\n    \n    \n      July 2023 – February 2024\n    \n  \n\n\n  \n    \n      Computational Linguistics Group, Trinity College Dublin\n      Research Assistant\n    \n    \n      May – August 2020"
-  },
-  {
-    "objectID": "cv/index.html#industry-experience",
-    "href": "cv/index.html#industry-experience",
-    "title": "Curriculum Vitae",
-    "section": "Industry Experience",
-    "text": "Industry Experience\n\n  \n    \n      Dataminr\n      Data Analyst, R&D\n    \n    \n      2022 – 2023\n    \n  \n\nBuilt ingests to exploit new data sources via APIs and web\nscraping\nDeveloped automated workflows for data extraction, transformation,\nand quality assurance in consultation with subject matter experts\nBuilt, maintained, and updated visualisation dashboards and tools to\nmonitor data health\nDeveloped protocols to systematise processes for future work\n\n\n\n  \n    \n      Editor, Domain Expert\n    \n    \n      2021 – 2022\n    \n  \n\nMonitored streams of potentially newsworthy content from around the\nglobe and alerted clients on breaking news\nDeveloped new techniques for discovering breaking news events using\nsocial media and other publicly available data\nTracked misinformation related to COVID-19 and election integrity\nacross multiple jurisdictions in a variety of languages"
+    "section": "Peer-Reviewed Publications",
+    "text": "Peer-Reviewed Publications\n\n  McLaren, L., Cross, J.P., Krakowska, Z., Rauner, R. and\nSchoonvelde, M. ‘What to Compare and When to Stop: LLM Pipelines for\nText Annotation in Political Science’. Conditionally accepted,\nPolitical Analysis. [Preprint, earlier version]\n  McLaren, L., Koutsombogera, M. and Vogel, C. (2020) ‘A\nHeuristic Method for Automatic Gaze Detection in Constrained Multi-Modal\nDialogue Corpora’, in 2020 11th IEEE International Conference on\nCognitive Infocommunications, pp. 55–60.\n  McLaren, L., Koutsombogera, M. and Vogel, C. (2020)\n‘Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus’, in 2020\n11th IEEE International Conference on Cognitive Infocommunications,\npp. 83–88."
   },
   {
     "objectID": "cv/index.html#working-papers",
@@ -112,11 +105,18 @@
     "text": "Working Papers\n\n  McLaren, L. ‘Here and Now or There and Then? The\nPsychological Distance of Climate Change in Parliamentary Speech’.\nUnder review.\n  McLaren, L. ‘When Climate Change Hits Home: Extreme\nWeather and Climate Rhetoric in the European Parliament’.\n  McLaren, L. and Cross, J.P. ‘Near or Distant? Elite\nClimate Rhetoric and Public Opinion in Ireland’. Pre-registered\nsurvey experiment."
   },
   {
-    "objectID": "cv/index.html#peer-reviewed-publications",
-    "href": "cv/index.html#peer-reviewed-publications",
+    "objectID": "cv/index.html#research-experience",
+    "href": "cv/index.html#research-experience",
     "title": "Curriculum Vitae",
-    "section": "Peer-Reviewed Publications",
-    "text": "Peer-Reviewed Publications\n\n  McLaren, L., Cross, J.P., Krakowska, Z., Rauner, R. and\nSchoonvelde, M. ‘What to Compare and When to Stop: LLM Pipelines for\nText Annotation in Political Science’. Conditionally accepted,\nPolitical Analysis. [Preprint, earlier version]\n  McLaren, L., Koutsombogera, M. and Vogel, C. (2020) ‘A\nHeuristic Method for Automatic Gaze Detection in Constrained Multi-Modal\nDialogue Corpora’, in 2020 11th IEEE International Conference on\nCognitive Infocommunications, pp. 55–60.\n  McLaren, L., Koutsombogera, M. and Vogel, C. (2020)\n‘Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus’, in 2020\n11th IEEE International Conference on Cognitive Infocommunications,\npp. 83–88."
+    "section": "Research Experience",
+    "text": "Research Experience\n\n  \n    \n      Connected_Politics Lab, University College Dublin\n      Research Assistant\n    \n    \n      since November 2024\n    \n  \n\n\n  \n    \n      University College Dublin, with Swiss National Science Foundation\n      Research Assistant\n    \n    \n      July 2023 – February 2024\n    \n  \n\n\n  \n    \n      Computational Linguistics Group, Trinity College Dublin\n      Research Assistant\n    \n    \n      May – August 2020"
+  },
+  {
+    "objectID": "cv/index.html#teaching",
+    "href": "cv/index.html#teaching",
+    "title": "Curriculum Vitae",
+    "section": "Teaching",
+    "text": "Teaching\n\nModules\n\n  \n    Spring 2025, 2026, 2027\n    AI and Large Language Models, Postgraduate, Module\nInstructor. Developed the module from scratch, including lectures,\npractical labs and assessments. Renamed LLMs for Social\nScientists: Analysing Text, Images, Audio and Video with AI for\n2027.\n  \n  \n    Autumn 2023, 2024\n    Introduction to EU Politics, Undergraduate, Teaching\nAssistant\n  \n  \n    Spring 2024\n    Research Methods in Political Science, Undergraduate,\nTeaching Assistant\n  \n\n\n\nWorkshops & Short Courses\n\n  \n    October 2026\n    LLMs for Text Annotation in Political Science,\nPolitical Studies Association of Ireland Annual Conference\npre-conference workshop, Cork, Instructor"
   },
   {
     "objectID": "cv/index.html#software",
@@ -131,13 +131,6 @@
     "title": "Curriculum Vitae",
     "section": "Presentations",
     "text": "Presentations\n\nConferences & Workshops\n\n  \n    2026\n    EU Climate Politics and Policy Workshop, Dublin; European Consortium for\nPolitical Research Joint Sessions of Workshops, Innsbruck; COMPTEXT\nConference, Birmingham; European Political Science Society Conference,\nBelfast; European Consortium for Political Research General Conference,\nKrakow; Political Studies Association of Ireland Annual Conference, Cork\n  \n  \n    2025\n    COMPTEXT Conference, Vienna; European Consortium for Political Research\nJoint Sessions of Workshops, Prague; Una Europa PhD Summer School on\nArtificial Intelligence and Creativity, Paris; Political Studies\nAssociation of Ireland Annual Conference, Galway\n  \n  \n    2024\n    COMPTEXT Conference, Amsterdam; Political Studies Association of Ireland\nAnnual Conference, Dublin; SPIRe PhD Workshop, Dublin; Political Studies\nAssociation of Ireland Postgraduate Conference, Dublin"
-  },
-  {
-    "objectID": "cv/index.html#teaching",
-    "href": "cv/index.html#teaching",
-    "title": "Curriculum Vitae",
-    "section": "Teaching",
-    "text": "Teaching\n\nModules\n\n  \n    Spring 2025, 2026, 2027\n    AI and Large Language Models, Postgraduate, Module\nInstructor. Developed the module from scratch, including lectures,\npractical labs and assessments. Renamed LLMs for Social\nScientists: Analysing Text, Images, Audio and Video with AI for\n2027.\n  \n  \n    Autumn 2023, 2024\n    Introduction to EU Politics, Undergraduate, Teaching\nAssistant\n  \n  \n    Spring 2024\n    Research Methods in Political Science, Undergraduate,\nTeaching Assistant\n  \n\n\n\nWorkshops & Short Courses\n\n  \n    October 2026\n    LLMs for Text Annotation in Political Science,\nPolitical Studies Association of Ireland Annual Conference\npre-conference workshop, Cork, Instructor"
   },
   {
     "objectID": "cv/index.html#scholarships-grants",
@@ -161,36 +154,92 @@
     "text": "Service, Leadership & Professional Development\n\nService & Leadership\n\n  \n    2024 – 2026\n    Convenor, Computational Methods Specialist Group of the\nPolitical Studies Association of Ireland. Co-organised eleven panels\ncomprising 36 papers across the 2025 and 2026 annual conferences and two\npre-conference methods workshops. Secured €3,250 for the workshops.\n  \n  \n    2026\n    Co-organiser, EU Climate Politics and Policy Workshop,\nUniversity College Dublin\n  \n  \n    2017 – 2018\n    Student Convenor, TCD School of Computer Science &\nStatistics\n  \n  \n    \n    Deputy Chair, TCD Students’ Union Lobby Group\n  \n  \n    2016 – 2017\n    Student Convenor, TCD School of Linguistic, Speech\n& Communication Sciences\n  \n\n\n\nPeer Review\n\n  \n    Journals\n    Humanities and Social Sciences Communications; PS:\nPolitical Science & Politics\n  \n  \n    Workshops\n    MultiDems Workshop, EACL\n  \n\n\n\nSummer Schools & Training\n\n  \n    July 2026\n    Oxford LLMs Summer School, Nuffield College, University\nof Oxford, 13–17 July\n  \n  \n    July 2025\n    Una Europa PhD Summer School on Artificial Intelligence and\nCreativity, Université Paris 1 Panthéon-Sorbonne\n  \n  \n    Autumn 2023\n    Tutor training, UCD College of Social Sciences and Law\n  \n\n\n\nProfessional Memberships\nPolitical Studies Association of Ireland · American Political Science Association · European Consortium for Political Research · European Political Science Society"
   },
   {
-    "objectID": "projects/codebook-lab.html",
-    "href": "projects/codebook-lab.html",
+    "objectID": "cv/index.html#industry-experience",
+    "href": "cv/index.html#industry-experience",
+    "title": "Curriculum Vitae",
+    "section": "Industry Experience",
+    "text": "Industry Experience\n\n  \n    \n      Dataminr\n    \n    \n    \n  \n\n\n  \n    \n      Data Analyst, R&D\n    \n    \n      2022 – 2023\n    \n  \n\nBuilt ingests to exploit new data sources via APIs and web\nscraping\nDeveloped automated workflows for data extraction, transformation,\nand quality assurance in consultation with subject matter experts\nBuilt, maintained, and updated visualisation dashboards and tools to\nmonitor data health\nDeveloped protocols to systematise processes for future work\n\n\n\n  \n    \n      Editor, Domain Expert\n    \n    \n      2021 – 2022\n    \n  \n\nMonitored streams of potentially newsworthy content from around the\nglobe and alerted clients on breaking news\nDeveloped new techniques for discovering breaking news events using\nsocial media and other publicly available data\nTracked misinformation related to COVID-19 and election integrity\nacross multiple jurisdictions in a variety of languages"
+  },
+  {
+    "objectID": "cv/industry/index.html",
+    "href": "cv/industry/index.html",
+    "title": "Industry CV",
+    "section": "",
+    "text": "Social Researcher & AI Specialist\n  lorcan.mclaren@ucdconnect.ie | lorcanmclaren.com | GitHub | LinkedIn\n  \n    Academic\n    Industry\n  \n   Download PDF"
+  },
+  {
+    "objectID": "cv/industry/index.html#profile",
+    "href": "cv/industry/index.html#profile",
+    "title": "Industry CV",
+    "section": "Profile",
+    "text": "Profile\nResearcher in climate politics, political communication and public opinion, completing a PhD at University College Dublin funded by Research Ireland. I combine survey experiments, data science and large language models to study how politicians talk about climate change and how the public responds. I also develop open-source tools and teach postgraduates to use AI reliably in research. Previously spent two years at Dataminr, first as an editor covering breaking news and misinformation, then as a data analyst in R&D."
+  },
+  {
+    "objectID": "cv/industry/index.html#key-skills",
+    "href": "cv/industry/index.html#key-skills",
+    "title": "Industry CV",
+    "section": "Key Skills",
+    "text": "Key Skills\n\n  \n    Research\n    Survey and conjoint experiments, causal inference, statistical\nmodelling, research design and pre-registration, quality control of\nhuman and AI annotation\n  \n  \n    AI\n    Large language models (LLMs), including models run locally; AI\nevaluation, model fine-tuning, machine learning, natural language\nprocessing, computer vision\n  \n  \n    Data\n    Python, R, SQL, Git, AWS, high-performance computing, software\ndevelopment, web scraping and APIs, data visualisation and dashboards\n  \n  \n    Project delivery\n    Winning funding (over €217,000 to date), managing budgets, suppliers and\nresearch assistants, research ethics, data protection impact assessment,\nevent organisation\n  \n  \n    Policy areas\n    Climate change, EU politics, public opinion, misinformation, responsible\nuse of AI in research\n  \n  \n    Communication\n    Teaching and training non-specialists, conference presentations, media\ntraining\n  \n  \n    Languages\n    English, French (B2/C1), Spanish (A2)"
+  },
+  {
+    "objectID": "cv/industry/index.html#experience",
+    "href": "cv/industry/index.html#experience",
+    "title": "Industry CV",
+    "section": "Experience",
+    "text": "Experience\n\n  \n    \n      University College Dublin\n    \n    \n    \n  \n\n\n  \n    \n      PhD Researcher, School of Politics & International Relations\n    \n    \n      since September 2023\n    \n  \n\nClimate survey in Ireland: Designed and ran a\npre-registered experiment with a nationally representative sample of\naround 1,700 adults, testing whether climate messages\nshift support for climate policy. Built the survey and hosted it on AWS,\nwrote the data protection impact assessment, secured ethics and data\nprotection approval, and delivered it within a budget of around\n€15,000.\nClimate debate in the European Parliament: Analysed\nover 35,000 speeches to identify what leads politicians\nto present climate change as close to home. A second study, linking\nspeeches to weather and disaster records, ruled out large shifts after\nnearby extreme weather.\nEfficient, reliable use of AI: Led a five-person\nstudy developing a strategy for selecting LLM configurations with\nlimited resources. Conditionally accepted by Political\nAnalysis, a leading political methods journal.\nFunding and leadership: Attracted over\n€217,000 in scholarships, fellowships and grants. Managed teams\nof research assistants on two projects. One of four UCD Earth Institute\nClimate Fellows, and the only PhD researcher; completed media\ntraining.\n\n\n\n  \n    \n      Module Instructor, AI and Large Language Models\n    \n    \n      since Spring 2025\n    \n  \n\nDesigned and teach a postgraduate module for social scientists, from\nembeddings, transformers and generative AI to model validation,\ninterpretability, bias and ethics, with weekly Python labs and a group\nresearch project\n87.5% of respondents were satisfied with the module in 2025/26, with\nunanimously positive ratings for clear learning outcomes and helpful\nfeedback\n\n\n\n  \n    \n      Research Assistant, Connected_Politics Lab\n    \n    \n      since November 2024\n    \n  \n\nCollect and annotate data on European Parliament committees,\nincluding multilingual transcripts and speaker identification produced\nwith the lab’s automated tools\n\n\n\n\n  \n    \n      Research Assistant, project with the Swiss National Science Foundation\n    \n    \n      July 2023 – February 2024\n    \n  \n\nAnnotated grant reviews for a research project on how science is\nfunded and evaluated\n\n\n\n  \n    \n      Dataminr\n    \n    \n    \n  \n\n\n  \n    \n      Data Analyst, R&D\n    \n    \n      2022 – 2023\n    \n  \n\nBuilt pipelines to bring in new data sources, including social\nmedia, through APIs and web scraping\nSet up models that generated alerts automatically on a range of\ntopics\nWorked with subject experts to automate data extraction,\ntransformation and quality checks\nBuilt quality assurance materials, including dashboards tracking\neditorial performance, still in use when I left\n\n\n\n  \n    \n      Editor, Domain Expert\n    \n    \n      2021 – 2022\n    \n  \n\nTracked misinformation about COVID-19 and election integrity across\nseveral countries and languages\nEdited hundreds of breaking news alerts a day,\nraised by specialists and automated systems, for clients including major\nnewsrooms, corporations and governments\nDeveloped new techniques for finding breaking news through social\nmedia and other public data"
+  },
+  {
+    "objectID": "cv/industry/index.html#leadership-engagement",
+    "href": "cv/industry/index.html#leadership-engagement",
+    "title": "Industry CV",
+    "section": "Leadership & Engagement",
+    "text": "Leadership & Engagement\n\n  \n    2024 – 2026\n    Convenor, Computational Methods Specialist Group,\nPolitical Studies Association of Ireland. Put together eleven\npanels with 36 papers across two annual conferences, from calls\nfor papers and themes to the agenda and liaison with organisers and\nspeakers. Won €3,250 for two training workshops and taught one, on using\nAI to analyse political text.\n  \n  \n    2026\n    Co-organiser, EU Climate Politics and Policy Workshop,\nUniversity College Dublin"
+  },
+  {
+    "objectID": "cv/industry/index.html#tools-publications",
+    "href": "cv/industry/index.html#tools-publications",
+    "title": "Industry CV",
+    "section": "Tools & Publications",
+    "text": "Tools & Publications\n\n  CodeBook Lab and CodeBook Studio\n(2026). Open-source tools that help researchers label text consistently\nand test whether AI models match human judgement. [Documentation · App]\n  LLMs for Social Scientists (in development,\n2026). Online textbook on using large language models in research,\ncovering validation, bias and methods for images, audio and video, with\nhands-on Python labs. [Read\nonline]\n  McLaren, L., Cross, J.P., Krakowska, Z., Rauner, R. and\nSchoonvelde, M. ‘What to Compare and When to Stop: LLM Pipelines for\nText Annotation in Political Science’. Conditionally accepted,\nPolitical Analysis. [Preprint, earlier version]\n  McLaren, L. ‘Here and Now or There and Then? The\nPsychological Distance of Climate Change in Parliamentary Speech’.\nUnder review.\n\nFull list of publications at lorcanmclaren.com."
+  },
+  {
+    "objectID": "cv/industry/index.html#education",
+    "href": "cv/industry/index.html#education",
+    "title": "Industry CV",
+    "section": "Education",
+    "text": "Education\n\n  \n    \n      University College Dublin\n      PhD Quantitative & Computational Social Science\n    \n    \n      since September 2023\n    \n  \nGovernment of Ireland Scholarship and Iseult Honohan Scholarship.\nSubmission expected spring 2027.\n\n\n  \n    \n      University College Dublin\n      MSc Politics & Data Science\n    \n    \n      2021 – 2022\n    \n  \n\n\n  \n    \n      Trinity College Dublin\n      BA Computer Science, Linguistics & French\n    \n    \n      2016 – 2020"
+  },
+  {
+    "objectID": "projects/codebook-lab/index.html",
+    "href": "projects/codebook-lab/index.html",
     "title": "CodeBook Lab",
     "section": "",
     "text": "CodeBook Lab\n    \n        \n    \n    Python PackageDocumentation\n    \n    \n        \n    \n    \n\n\n\nCodeBook Lab is a Python package for running validation-first LLM annotation experiments against human-coded benchmark data. It takes a codebook.json and labelled ground-truth.csv exported from CodeBook Studio, removes human labels before annotation, and scores model outputs against the held-out labels.\nResearchers can evaluate local Ollama models systematically across the dimensions that matter for text-as-data research:\n\nModel choice and model size: compare any locally available Ollama models\nPrompt style and example use: compare standard, persona, and chain-of-thought wrappers with or without codebook examples\nChat and reasoning modes: test fresh chats per query, per-text chats, continuous chats, and model reasoning settings\nSampling settings: sweep over temperature, top-p, and related generation parameters\n\nExperiments are controlled from Python, so users can start with a single run, scale up to multiple experiment specifications, or iterate through larger parameter grids when needed. Because the codebook and labelled data stay constant across runs, each configuration can be compared against the same human labels.\n\n\n\n  \n    CodeBook Studio\n    \n      Define the annotation task\n      Annotate texts with humans\n      Export codebook.json and ground-truth.csv\n    \n  \n\n  →\n\n  \n    CodeBook Lab\n    \n      Run LLM annotation experiments\n      Isolate model, prompt, chat, reasoning, and sampling effects\n      Score outputs against human labels\n    \n  \n\n  \n    \n      Shared inputs\n      codebook.json + human-annotated ground-truth.csv\n    \n\n    →\n\n    \n      Experiment outputs\n      Accuracy, agreement, runtime, energy, and emissions metrics\n    \n  \n\nCodeBook Lab also supports human-reliability workflows: it can validate coder CSVs, calculate inter-coder agreement, identify unresolved disagreements, and build an adjudication queue that can be completed in CodeBook Studio. Final outputs include run-level annotation quality, runtime, prompt and response length, energy consumption, and estimated carbon emissions, with aggregate metrics logged for cross-experiment comparison.\nThe package ships with a bundled starter task so you can test the workflow before plugging in your own data. For installation, experiments, human reliability, and the full API, see the CodeBook Lab documentation. Citation details for both CodeBook Lab and CodeBook Studio are available on the CodeBook citation page.\nFull package documentation is available at lorcanmclaren.com/codebook-lab."
   },
   {
-    "objectID": "projects/llms-for-social-scientists.html",
-    "href": "projects/llms-for-social-scientists.html",
+    "objectID": "projects/llms-for-social-scientists/index.html",
+    "href": "projects/llms-for-social-scientists/index.html",
     "title": "LLMs for Social Scientists",
     "section": "",
     "text": "LLMs for Social Scientists\n    \n        \n    [In development, version 0.1]\n    Read Online\n    \n    \n        \n    \n    \n\n\n\nLLMs for Social Scientists is an online textbook in development, on using large language models in social science research. It accompanies the postgraduate module AI and Large Language Models at University College Dublin.\nEach weekly chapter includes a hands-on lab in Python. The chapters cover:\n\nFoundations: text-as-data, embeddings and transformers\nValidation: measuring how well models perform on social science tasks\nGenerative language models: using them for text annotation and other research tasks\nResponsible use: bias, ethics and interpretability\nBeyond text: working with images, audio and video\n\nChapters may be revised or added in later versions. Reference details are on the book’s How to Cite page."
   },
   {
-    "objectID": "pub/mclaren_heuristic_2020.html",
-    "href": "pub/mclaren_heuristic_2020.html",
+    "objectID": "pub/mclaren_heuristic_2020/index.html",
+    "href": "pub/mclaren_heuristic_2020/index.html",
     "title": "A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora",
     "section": "",
     "text": "A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora\n    \n            with\n                                    Maria Koutsombogera                                                and Carl Vogel\n                                            \n        \n    \n    PaperOpen AccessSource Code\n    \n    \n        \n    \n    \n\n\n\n\nAbstract\nWe describe a heuristic-based approach to determining gaze allocation automatically in a multi-modal task oriented dialogue corpus. We present the development of the system and the evaluation of its performance and discuss the findings, including the shortcomings and the perspectives of the implemented approach."
   },
   {
-    "objectID": "wp/climate-disasters.html",
-    "href": "wp/climate-disasters.html",
+    "objectID": "wp/climate-disasters/index.html",
+    "href": "wp/climate-disasters/index.html",
     "title": "When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament",
     "section": "",
     "text": "When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament\n    \n        \n    [Draft Available]\n    \n    \n    \n        \n    \n    \n    \n        Abstract\n        Climate change is often understood as a psychologically distant threat. This paper asks whether extreme weather near a politician’s geographic home changes how climate impacts are described in parliamentary speech. I combine sentence-level annotations of 28,448 European Parliament speeches with two exposure registers: a meteorological record of locally unusual warm spells and a disaster impact register of recorded floods, storms, and other climate-related events. Both are analysed at the MEP-speech-day level using three adjacent 30-day pre-speech windows, a 30-day future-exposure placebo, MEP and calendar-date fixed effects, and country-clustered inference. The primary meteorological estimate is small and statistically indistinguishable from zero (0.059 percentage points; p = 0.151); its 90% confidence interval excludes effects larger than 0.026 outcome standard deviations. The summer-heat specification is also null. In the disaster register, the primary occurrence-and-impact dose combines event frequency with the logged number of people affected and killed. Its immediate proximity estimate is positive but uncertain (0.060 percentage points; clustered p = 0.099; wild-cluster p = 0.112), with an equivalence bound of 0.024 outcome standard deviations. An unweighted event-count robustness is nominally significant (p = 0.030) but does not survive adjustment across temporal windows. The evidence rules out large changes in elite climate framing and provides limited evidence of a small immediate association following nearby recorded disasters."
   },
   {
-    "objectID": "wp/magic-words.html",
-    "href": "wp/magic-words.html",
+    "objectID": "wp/magic-words/index.html",
+    "href": "wp/magic-words/index.html",
     "title": "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science",
     "section": "",
     "text": "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science\n    \n            with\n                                    James P. Cross,\n                            Zuzanna Krakowska,\n                            Robin Rauner                                                and Martijn Schoonvelde\n                                            \n        \n    [Conditionally accepted, Political Analysis]\n    Preprint\n    \n    \n        \n    \n    \n    \n        Abstract\n        Political scientists increasingly use large language models (LLMs) to annotate text. Model, prompt, and inference choices can alter results and create researcher degrees of freedom. We ask how researchers can choose a defensible annotation pipeline without testing every configuration. We compare open-weight models and prompting conditions across four tasks, with separate within-family size comparisons. We simulate selection strategies using human-coded validation data and evaluate selected pipelines on held-out texts. After the task itself, task–model interaction explains the largest share of performance variation. Overall model rankings are poor indicators of performance for a particular codebook. Prompting has little average effect but can substantially change performance for individual model–task combinations. Validation can screen out weak pipelines but often cannot identify a unique best one. Testing shortlisted models zero-shot yields nearly the same held-out performance as exhaustive search, with much less energy. This saving matters for teams with limited computing resources and for annotation’s environmental footprint. We recommend screen-then-expand: stop when the study’s pre-set performance threshold is met, then select the most efficient configuration within a pre-set margin of the best validation score. We also propose annotation-specific reporting standards. Accompanying open-source tools support codebook development and pipeline benchmarking."

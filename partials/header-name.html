@@ -10,21 +10,89 @@
       }).observe(name);
     }
 
-    // Close the phone menu after following a link to a section of this page
+    // On the landing page, the Research and Software links scroll to their section
+    // and leave the address as it is. Elsewhere they load research/ or software/,
+    // which lead back to the same section.
+    const sections = { "/research/": "research", "/software/": "projects" };
     const menu = document.getElementById("navbarCollapse");
     const toggler = document.querySelector(".navbar-toggler");
-    if (menu && toggler) {
-      menu.addEventListener("click", function (event) {
-        const link = event.target.closest("a");
-        if (link && link.hash && menu.classList.contains("show")) toggler.click();
+    // Both CV pages belong to the CV link
+    if (location.pathname.startsWith("/cv/")) {
+      const cv = document.querySelector('.navbar .nav-link[href$="/cv/"]');
+      if (cv) {
+        cv.classList.add("active");
+        cv.setAttribute("aria-current", "page");
+      }
+    }
+
+    if (!document.querySelector(".hero")) return;
+
+    // Highlight the menu link for the section in view; About covers the top
+    const links = Array.from(document.querySelectorAll(".navbar .nav-link"));
+    const linkTo = function (path) { return links.find(function (l) { return l.pathname === path; }); };
+    const about = linkTo("/");
+    const spots = [["research", "/research/"], ["projects", "/software/"], ["teaching", "/teaching/"]]
+      .map(function (s) { return { section: document.querySelector("section#" + s[0]), link: linkTo(s[1]) }; })
+      .filter(function (s) { return s.section && s.link; });
+    let chosen = null; // the link just followed, until the visitor scrolls on
+
+    function highlight() {
+      let current = chosen;
+      if (!current) {
+        current = about;
+        spots.forEach(function (s) {
+          if (s.section.getBoundingClientRect().top < innerHeight / 3) current = s.link;
+        });
+      }
+      links.forEach(function (l) {
+        l.classList.toggle("active", l === current);
+        if (l === current) l.setAttribute("aria-current", l === about ? "page" : "location");
+        else l.removeAttribute("aria-current");
       });
     }
+    function choose(link) { chosen = link || null; highlight(); }
+
+    const arrival = spots.find(function (s) { return "#" + s.section.id === location.hash; });
+    choose(arrival && arrival.link);
+    window.addEventListener("scroll", highlight, { passive: true });
+    ["wheel", "touchmove", "keydown"].forEach(function (type) {
+      window.addEventListener(type, function () { chosen = null; }, { passive: true });
+    });
+
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a");
+      if (!link || link.origin !== location.origin) return;
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const toTop = link.closest(".navbar") && link.pathname === "/" && !link.classList.contains("quarto-color-scheme-toggle");
+      const section = document.querySelector("section#" + (sections[link.pathname] || "none"));
+      if (!section && !toTop) return;
+      event.preventDefault();
+      if (menu && toggler && menu.classList.contains("show")) toggler.click();
+      if (toTop) {
+        window.scrollTo({ top: 0 });
+        choose(about);
+      } else {
+        section.scrollIntoView();
+        section.tabIndex = -1; // keyboard users carry on from the section
+        section.focus({ preventScroll: true });
+        choose(linkTo(link.pathname));
+      }
+    });
   });
+
+  // Landing page: drop "#research" and the like from the address after the jump
+  function tidyAddress() {
+    if (location.hash && document.querySelector(".hero")) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+  window.addEventListener("hashchange", function () { setTimeout(tidyAddress, 300); });
 
   // Smooth scrolling for links within the page, once it has finished loading
   window.addEventListener("load", function () {
     setTimeout(function () {
       document.documentElement.classList.add("smooth-jumps");
+      tidyAddress();
     }, 300);
   });
 </script>

@@ -3,6 +3,8 @@ CV filter: write each CV entry once in Markdown; this renders it as styled
 HTML (classes in styles.css) or as LaTeX for the PDF.
 
   Header      -> built from the `cv:` block in the front matter
+                 (`views:` lists the CV versions for the switch on the web page;
+                 `roles-first: true` makes job titles stand out in the PDF)
   ::: {.cv-entry title="..." position="..." date="..."}   (title optional)
   ::: {.cv-rows}  containing a pipe table: date | detail [| amount]
       extra classes (e.g. .cv-presentations) are passed through to the HTML
@@ -13,6 +15,7 @@ HTML (classes in styles.css) or as LaTeX for the PDF.
 
 local is_html = quarto.doc.is_format("html")
 local is_pdf = quarto.doc.is_format("latex")
+local roles_first = false -- set from the front matter
 
 -- render Pandoc inlines/blocks to a string in the current output format
 local function write(content, fmt)
@@ -68,6 +71,15 @@ local function header(meta)
       table.insert(h, '  <p class="cv-links">' ..
         table.concat(links, ' <span class="cv-sep">|</span> ') .. '</p>')
     end
+    if cv.views then
+      table.insert(h, '  <nav class="cv-switch" aria-label="CV version">')
+      for _, v in ipairs(cv.views) do
+        local current = v.current and ' aria-current="page"' or ''
+        table.insert(h, '    <a href="' .. pandoc.utils.stringify(v.href) .. '"' .. current .. '>' ..
+          write(pandoc.Inlines(v.text)) .. '</a>')
+      end
+      table.insert(h, '  </nav>')
+    end
     if cv.pdf then
       table.insert(h, '  <p class="cv-download"><a href="' .. pandoc.utils.stringify(cv.pdf) ..
         '"><i class="fa-solid fa-download"></i> Download PDF</a></p>')
@@ -113,13 +125,27 @@ local function entry(div)
   elseif is_pdf then
     local line = pandoc.Inlines({})
     local hfill = pandoc.RawInline("latex", "\\hfill ")
+    local function tex(s) return pandoc.RawInline("latex", s) end
+    local function add_date()
+      if not date then return end
+      line:insert(hfill)
+      if roles_first then line:insert(tex("{\\color{muted}")) end
+      line:extend(date)
+      if roles_first then line:insert(tex("}")) end
+    end
     if title then
-      line:insert(pandoc.Strong(title))
-      if date then line:insert(hfill); line:extend(date) end
+      if roles_first and not position then -- employer, with its roles below
+        line:insert(tex("{\\large ")); line:extend(title); line:insert(tex("}"))
+      else
+        line:insert(pandoc.Strong(title))
+      end
+      add_date()
       if position then line:insert(pandoc.LineBreak()); line:insert(pandoc.Emph(position)) end
     else
-      if position then line:insert(pandoc.Emph(position)) end
-      if date then line:insert(hfill); line:extend(date) end
+      if position then
+        line:insert(roles_first and pandoc.Strong(position) or pandoc.Emph(position))
+      end
+      add_date()
     end
     local blocks = pandoc.Blocks({ pandoc.Para(line) })
     blocks:extend(div.content)
@@ -172,7 +198,8 @@ local function rows(div)
     for i, r in ipairs(data) do
       local cells = {}
       for j = 1, ncols do table.insert(cells, write(r[j] or pandoc.Inlines({}))) end
-      local sep = i < #data and " \\\\[0.4em]" or " \\\\"
+      local gap = roles_first and " \\\\ \\noalign{\\vspace{0.3em}}" or " \\\\[0.4em]"
+      local sep = i < #data and gap or " \\\\"
       table.insert(h, table.concat(cells, " & ") .. sep)
     end
     table.insert(h, "\\end{tabularx}")
@@ -246,6 +273,7 @@ end
 return {
   {
     Pandoc = function(doc)
+      roles_first = doc.meta.cv and doc.meta.cv["roles-first"] or false
       local sum = amount_total(doc)
       doc = doc:walk({
         Div = function(div)
