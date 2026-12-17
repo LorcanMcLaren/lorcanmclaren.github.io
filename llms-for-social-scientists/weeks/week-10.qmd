@@ -79,7 +79,231 @@ These questions highlight that ethical considerations around LLMs are not separa
 
 ## Lab
 
-*Content to be added.*
+In this lab we look at two practical strategies for reducing the resource cost of fine-tuning. **Adapter-based fine-tuning** inserts small trainable modules into a transformer while freezing the original weights, reducing the number of parameters we need to update from hundreds of millions to a fraction of one percent. Alongside the training we use **CodeCarbon** to measure the actual energy use and carbon emissions of the run, giving a concrete sense of the environmental cost of the choices we make.
+
+### What is CodeCarbon?
+
+[CodeCarbon](https://codecarbon.io/) is an open-source Python library that estimates the carbon emissions of computational workloads. It tracks energy use in kilowatt-hours, estimates carbon emissions in kg of CO₂ equivalent based on the regional grid mix, and records compute time. The estimates are not perfect --- they rely on TDP (thermal design power) data for CPUs and reported values for GPUs --- but they give a useful order-of-magnitude sense of impact.
+
+### What are adapters?
+
+Adapters are small, trainable modules inserted between the layers of a pre-trained transformer. During fine-tuning, only the adapter parameters are updated; the original model weights stay frozen. The result is a much smaller training footprint (typically 0.5--5% of the model's total parameters), comparable downstream performance to full fine-tuning, much smaller checkpoint sizes (you only store the adapter, not the whole model), and a base model that can be reused across many tasks by swapping adapters in and out.
+
+The [`adapters`](https://docs.adapterhub.ml/) library integrates with 🤗 Transformers and supports common architectures like BERT and RoBERTa.
+
+### Setting up
+
+```{python}
+import os
+import tempfile
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+# Remove any stale lock file from a previous CodeCarbon run
+lock_path = os.path.join(tempfile.gettempdir(), ".codecarbon.lock")
+if os.path.exists(lock_path):
+    os.remove(lock_path)
+
+import numpy as np
+import matplotlib.pyplot as plt
+import torch
+from sklearn.metrics import accuracy_score, f1_score
+from datasets import load_dataset
+from transformers import RobertaTokenizer, RobertaConfig, TrainingArguments, EvalPrediction
+from adapters import AutoAdapterModel, AdapterTrainer
+from codecarbon import OfflineEmissionsTracker
+
+device = (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+print(f"Using device: {device}")
+
+tracker = OfflineEmissionsTracker(country_iso_code="IRL")
+print("Emissions tracker initialized.")
+```
+
+### The DAIR-AI emotion dataset
+
+We use the [DAIR-AI emotion dataset](https://huggingface.co/datasets/dair-ai/emotion), which contains short text messages labelled with one of six emotions: sadness, joy, love, anger, fear, and surprise:
+
+```{python}
+ds = load_dataset("dair-ai/emotion", "split")
+print(f"Train set: {len(ds['train'])} examples")
+print(f"Validation set: {len(ds['validation'])} examples")
+print(f"Test set: {len(ds['test'])} examples")
+
+label_names = ds["train"].features["label"].names
+print(f"\nLabels: {label_names}")
+
+print("\nSample examples:")
+batch = ds['train'][:3]
+for i in range(len(batch['text'])):
+    label = label_names[batch['label'][i]]
+    print(f"  - [{label}] {batch['text'][i]}")
+```
+
+To keep training time short, we shuffle and subset the training set to 5,000 examples:
+
+```{python}
+ds["train"] = ds["train"].shuffle(seed=42).select(range(5000))
+```
+
+Looking at the label distribution shows that the dataset is not balanced --- "joy" and "sadness" dominate, while "surprise" is rare. This is worth bearing in mind when interpreting the test results:
+
+```{python}
+label_counts = {}
+for example in ds["train"]:
+    label = label_names[example["label"]]
+    label_counts[label] = label_counts.get(label, 0) + 1
+
+plt.figure(figsize=(10, 6))
+bars = plt.bar(label_counts.keys(), label_counts.values())
+for bar in bars:
+    height = bar.get_height()
+    plt.text(bar.get_x() + bar.get_width() / 2, height + 5,
+             f'{height}', ha='center', va='bottom')
+plt.title('Emotion Label Distribution in Training Set')
+plt.xlabel('Emotion')
+plt.ylabel('Count')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+```
+
+### Tokenize and preprocess
+
+We use the RoBERTa tokenizer and truncate to 64 tokens (sufficient for short emotional messages):
+
+```{python}
+tokenizer = RobertaTokenizer.from_pretrained("roberta-base")
+
+def encode_batch(batch):
+    return tokenizer(batch["text"], max_length=64, truncation=True, padding="max_length")
+
+print("Preprocessing dataset...")
+encoded_ds = ds.map(encode_batch, batched=True)
+encoded_ds = encoded_ds.rename_column("label", "labels")
+# Keep the columns the trainer needs; the trainer's default collator handles
+# tensor conversion (set_format(type="torch") triggers an import-time bug in
+# `datasets` against the installed torchvision).
+keep_cols = ["input_ids", "attention_mask", "labels"]
+encoded_ds = encoded_ds.remove_columns(
+    [c for c in encoded_ds["train"].column_names if c not in keep_cols]
+)
+print("Dataset preprocessing complete.")
+```
+
+### Loading and configuring the adapter model
+
+We load a RoBERTa configuration sized for our six-class task and instantiate the model via the `adapters` library's `AutoAdapterModel`:
+
+```{python}
+config = RobertaConfig.from_pretrained("roberta-base", num_labels=len(label_names))
+model = AutoAdapterModel.from_pretrained("roberta-base", config=config)
+print("Model loaded successfully.")
+```
+
+We add a fresh sequence-bottleneck adapter, attach a classification head, and activate the adapter for training. The `train_adapter` call is the key step --- it freezes the base model weights so that only the adapter parameters update during training:
+
+```{python}
+adapter_name = "emotion_adapter"
+model.add_adapter(adapter_name, config="seq_bn")
+model.add_classification_head(
+    adapter_name,
+    num_labels=len(label_names),
+    id2label={i: label for i, label in enumerate(label_names)},
+)
+model.train_adapter(adapter_name)
+model = model.to(device)
+print(f"Adapter '{adapter_name}' added and activated for training.")
+```
+
+We can verify the parameter saving by counting how many parameters are trainable versus frozen:
+
+```{python}
+total_params = sum(p.numel() for p in model.parameters())
+trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+print(f"Total model parameters: {total_params:,}")
+print(f"Trainable parameters: {trainable_params:,}")
+print(f"Percentage of parameters being fine-tuned: {trainable_params / total_params * 100:.2f}%")
+
+plt.figure(figsize=(8, 5))
+plt.pie(
+    [trainable_params, total_params - trainable_params],
+    labels=['Trainable Parameters', 'Frozen Parameters'],
+    autopct='%1.1f%%',
+    startangle=90,
+    colors=['#ff9999', '#66b3ff'],
+)
+plt.title('Parameter Efficiency with Adapter')
+plt.axis('equal')
+plt.tight_layout()
+plt.show()
+```
+
+For a roughly 125-million-parameter base RoBERTa model, the adapter and classification head together contribute on the order of 1% of the total. Fine-tuning that 1% rather than all 125M means we update many fewer floating-point weights per training step, which translates directly into less GPU memory and (as we will see) less energy.
+
+### Training the adapter with emissions tracking
+
+We define a `compute_metrics()` function for the trainer to report accuracy and weighted F1, then set training hyperparameters --- adapters typically benefit from a slightly higher learning rate (`1e-4`) than full fine-tuning, since fewer parameters need to move:
+
+```{python}
+def compute_metrics(p: EvalPrediction):
+    preds = np.argmax(p.predictions, axis=1)
+    return {
+        "accuracy": accuracy_score(p.label_ids, preds),
+        "f1": f1_score(p.label_ids, preds, average="weighted"),
+    }
+
+training_args = TrainingArguments(
+    learning_rate=1e-4,
+    num_train_epochs=3,
+    per_device_train_batch_size=32,
+    per_device_eval_batch_size=32,
+    logging_steps=200,
+    output_dir="./emotion_adapter_output",
+    overwrite_output_dir=True,
+    remove_unused_columns=False,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
+    report_to="none",
+)
+
+trainer = AdapterTrainer(
+    model=model,
+    args=training_args,
+    train_dataset=encoded_ds["train"],
+    eval_dataset=encoded_ds["validation"],
+    compute_metrics=compute_metrics,
+)
+```
+
+We start the emissions tracker, train, and stop the tracker. CodeCarbon records the cumulative energy and CO₂ over the period:
+
+```{python}
+print("Training adapter with emissions tracking...")
+tracker.start()
+trainer.train()
+emissions = tracker.stop()
+print(f"\nTraining complete. Estimated emissions: {emissions:.6f} kg CO₂eq")
+```
+
+Finally, evaluation on the held-out test set:
+
+```{python}
+print("Evaluating on test set...")
+results = trainer.evaluate(encoded_ds["test"])
+print(f"Test results: {results}")
+```
+
+::: {.callout-note}
+## Putting the numbers in context
+A few grams of CO₂ for a short adapter-fine-tuning run is small in absolute terms, but it scales quickly: hundreds of experiments across a research project, thousands of runs across a community, and the cumulative footprint becomes substantial. The point of measuring it is not to feel guilty about an afternoon of model training but to make the cost visible enough to inform decisions --- choosing efficient training strategies (such as adapters or LoRA), running on energy-efficient hardware, and being deliberate about how many ablations you really need.
+:::
 
 ## Readings
 

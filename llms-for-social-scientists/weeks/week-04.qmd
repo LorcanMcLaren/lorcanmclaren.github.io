@@ -89,7 +89,281 @@ There are several important considerations when working with transformer models.
 
 ## Lab
 
-*Content to be added.*
+The 🤗 Transformers library provides thousands of pretrained models for tasks ranging from classification and information extraction to question answering, summarisation, translation, and text generation. In this lab we work with three core capabilities: using off-the-shelf pipelines for inference, inspecting how tokenizers prepare text for the model, and fine-tuning a transformer on our own labelled data.
+
+### Setting up
+
+We import the libraries we will use throughout. Most of the action is in the `transformers` library, supplemented by `datasets` for handling training data and the usual data-science stack:
+
+```{python}
+import torch
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import datasets
+from transformers import (
+    pipeline,
+    AutoTokenizer,
+    AutoModelForSequenceClassification,
+    TrainingArguments,
+    Trainer,
+)
+```
+
+Throughout this lab we will use a small set of example sentences spanning a few different policy areas, which will let us probe what models predict before we move to the full Dáil corpus:
+
+```{python}
+texts = [
+    "Climate change is destroying our planet.",
+    "Workers deserve better pay and working conditions.",
+    "The housing crisis is leaving many families homeless.",
+    "Our military needs more funding to ensure national security.",
+    "Educational reforms are creating brighter opportunities for students.",
+    "Healthcare innovations are saving more lives than ever before.",
+    "Scientific breakthroughs offer hope for disease treatment.",
+    "Green technology investments are driving economic growth.",
+    "Digital transformation is revolutionizing public services.",
+]
+```
+
+### Using pipelines
+
+The `pipeline()` abstraction in 🤗 Transformers wraps tokenisation, model inference, and post-processing into a single callable. It is the easiest way to apply a pre-trained model to a new task. We start with sentiment analysis. When no model name is given, the pipeline falls back to a sensible default (a DistilBERT model fine-tuned on the SST-2 movie review dataset):
+
+```{python}
+device = torch.device(
+    'cuda' if torch.cuda.is_available()
+    else 'mps' if torch.backends.mps.is_available()
+    else 'cpu'
+)
+print(f'Using device: {device}')
+
+sentiment_classifier = pipeline("sentiment-analysis", device=device)
+results = sentiment_classifier(texts)
+for text, result in zip(texts, results):
+    print(f"Text: {text}")
+    print(f"  Sentiment: {result['label']}, Score: {result['score']:.4f}\n")
+```
+
+The default model classifies texts as `POSITIVE` or `NEGATIVE` and returns a confidence score. The results are intuitively reasonable, though note that "sentiment" as defined by this model is closer to "valence" than to political stance: a sentence about the housing *crisis* is rated negative because of the negative connotation of "crisis", not because the speaker is taking a critical position.
+
+Sentiment is a useful but limited signal. We often care about a more substantive distinction --- for instance, which policy area a text concerns. We can ask the model to choose between candidate labels without any training data, using *zero-shot classification*. Behind the scenes this uses a model trained on natural language inference to score how plausibly each label "applies to" the text:
+
+```{python}
+candidate_labels = ['environment', 'economy', 'social policy', 'education']
+
+zero_shot_classifier = pipeline("zero-shot-classification", device=device)
+
+for text in texts:
+    result = zero_shot_classifier(text, candidate_labels)
+    print(f"\nText: {text}")
+    for label, score in zip(result['labels'], result['scores']):
+        print(f"  {label}: {score:.4f}")
+```
+
+The model performs well on texts that map clearly onto one label ("Climate change is destroying our planet" → environment), but struggles on texts that straddle categories or do not fit any of the candidates well ("Digital transformation is revolutionizing public services"). Zero-shot classification is powerful because it requires no labelled data, but its quality depends heavily on how well your candidate labels carve up the space.
+
+### Working with tokenizers
+
+Before a transformer can process text, the text must be converted into a sequence of integer token IDs. The *tokenizer* is the component that does this. Different model families use different tokenization schemes, so the tokenizer must match the model.
+
+DistilBERT uses a subword tokenizer called WordPiece. We can load the tokenizer separately from the model and inspect what it produces:
+
+```{python}
+text = "Climate change requires urgent global action."
+
+tokenizer = AutoTokenizer.from_pretrained("distilbert/distilbert-base-uncased")
+encoded = tokenizer(text)
+tokens = tokenizer.convert_ids_to_tokens(encoded['input_ids'])
+
+print("Input IDs:", encoded['input_ids'])
+print("Tokens:", tokens)
+```
+
+Three things to notice:
+
+- The text has been lowercased (`Climate` → `climate`). This particular model is "uncased".
+- Punctuation is treated as a separate token.
+- The sequence is wrapped in special tokens `[CLS]` (start) and `[SEP]` (end). These are model-specific markers that BERT-family models expect.
+
+Tokenizers can struggle with anything they didn't see during training. The next text mixes numbers, an unusual capitalisation pattern, and an emoji:
+
+```{python}
+special_text = "In 2023, CO2 emissions reached 36.8Gt 😢"
+encoded = tokenizer(special_text)
+tokens = tokenizer.convert_ids_to_tokens(encoded['input_ids'])
+print("Tokens:", tokens)
+```
+
+The number `2023` is split into `202` and `##3`, where the `##` prefix indicates a subword continuation. `36.8Gt` is broken down into several pieces. The emoji becomes `[UNK]` (unknown token) because DistilBERT was not trained on emoji. Modern multilingual tokenizers handle emoji and unusual scripts more gracefully, but `[UNK]` tokens still arise in practice and are worth checking for.
+
+### Preparing the dataset
+
+To fine-tune a model we need labelled training data. We return to the Dáil speeches dataset and use the Comparative Agendas Project policy area codes as labels. First, load and filter to 2019:
+
+```{python}
+policyarea_mapping = {
+    1: "Macroeconomics",
+    2: "Civil Rights",
+    3: "Health",
+    4: "Agriculture",
+    5: "Labor",
+    6: "Education",
+    7: "Environment",
+    8: "Energy",
+    9: "Immigration",
+    10: "Transportation",
+    12: "Law and Crime",
+    13: "Social Welfare",
+    14: "Housing",
+    15: "Domestic Commerce",
+    16: "Defense",
+    17: "Technology",
+    18: "Foreign Trade",
+    19: "International Affairs",
+    20: "Government Operations",
+    21: "Public Lands",
+    23: "Culture",
+}
+
+df = pd.read_csv("../data/dail-speeches.csv", low_memory=False)
+df['date'] = pd.to_datetime(df['date'], format='%d/%m/%Y')
+df = df[df['date'].dt.year == 2019]
+df["policy_label"] = df["policyarea"].map(policyarea_mapping)
+df = df.dropna(subset=["policy_label"])
+```
+
+The Comparative Agendas Project policy area codes form a fixed taxonomy. Let's see how 2019 Dáil sentences are distributed across these areas:
+
+```{python}
+plt.figure(figsize=(12, 8))
+sns.countplot(y="policy_label", data=df, order=df["policy_label"].value_counts().index)
+plt.title("Distribution of Policy Areas")
+plt.tight_layout()
+plt.show()
+```
+
+The most populous category by a wide margin is "Government Operations". Inspecting a sample of these sentences:
+
+```{python}
+df[df['policy_label'] == 'Government Operations']['text'].head(10).tolist()
+```
+
+These are largely procedural utterances --- chairing the chamber, reminders about Standing Orders, motions to adjourn --- rather than substantive policy content. Including them in a classifier would teach the model to predict "Government Operations" whenever it sees procedural language, which is not particularly useful for studying policy. We drop them:
+
+```{python}
+df = df[df['policy_label'] != 'Government Operations']
+policyarea_mapping_active = {k: v for k, v in policyarea_mapping.items() if k != 20}
+
+plt.figure(figsize=(12, 8))
+sns.countplot(y="policy_label", data=df, order=df["policy_label"].value_counts().index)
+plt.title("Distribution of Policy Areas (excluding Government Operations)")
+plt.tight_layout()
+plt.show()
+```
+
+### Fine-tuning the model
+
+Fine-tuning adjusts the weights of a pre-trained transformer on our labelled data. We use DistilBERT, a smaller, faster version of BERT that retains most of its performance and trains comfortably on consumer hardware.
+
+We first build a clean mapping between policy-area names and integer label IDs. The model needs sequential integers in `[0, num_labels)`; the integer codes in our `policyarea_mapping` (which skip 11 and 22) won't work directly. We construct `id2label` and `label2id` from the policy-area names:
+
+```{python}
+label_list = list(policyarea_mapping_active.values())
+id2label = {i: name for i, name in enumerate(label_list)}
+label2id = {name: i for i, name in enumerate(label_list)}
+num_labels = len(label_list)
+
+df = df.assign(label_id=df["policy_label"].map(label2id).astype("int64"))
+```
+
+We then sample 500 rows for fast demonstration, build a Hugging Face `Dataset`, tokenize, and split into train/test:
+
+```{python}
+def preprocess(example):
+    encoding = tokenizer(
+        example["text"], truncation=True, padding="max_length", max_length=512,
+    )
+    encoding["labels"] = example["label_id"]
+    return encoding
+
+df_sample = df.sample(n=500, random_state=42)
+policy_dataset = datasets.Dataset.from_pandas(df_sample[["text", "label_id"]])
+policy_dataset = policy_dataset.map(preprocess, batched=True)
+policy_dataset = policy_dataset.train_test_split(test_size=0.2, seed=42)
+```
+
+We initialise a `distilbert-base-uncased` model with a fresh classification head sized to our number of policy areas, and move it to whichever accelerator is available:
+
+```{python}
+policy_model = AutoModelForSequenceClassification.from_pretrained(
+    "distilbert/distilbert-base-uncased",
+    num_labels=num_labels,
+    id2label=id2label,
+    label2id=label2id,
+).to(device)
+```
+
+The `Trainer` API takes care of the training loop. We set up training arguments with conservative hyperparameters: a learning rate of `2e-5`, a small batch size of 4, three epochs, with evaluation after each epoch:
+
+```{python}
+training_args = TrainingArguments(
+    output_dir="policy-classifier",
+    learning_rate=2e-5,
+    per_device_train_batch_size=4,
+    per_device_eval_batch_size=4,
+    num_train_epochs=3,
+    weight_decay=0.01,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    report_to="none",
+)
+
+trainer = Trainer(
+    model=policy_model,
+    args=training_args,
+    train_dataset=policy_dataset["train"],
+    eval_dataset=policy_dataset["test"],
+)
+
+trainer.train()
+eval_results = trainer.evaluate()
+print("\nEvaluation Results:", eval_results)
+```
+
+A short word on each of these hyperparameters: the *learning rate* controls how much the model's weights change at each step --- too high and training is unstable, too low and the model fails to learn. *Batch size* is the number of examples processed in one forward/backward pass; larger batches give more stable gradient estimates at the cost of memory. An *epoch* is one full pass over the training data; more epochs generally improve performance up to a point, beyond which the model starts overfitting (memorising rather than generalising). Evaluating after each epoch lets us track the model's performance on held-out data during training, and `load_best_model_at_end=True` ensures we keep the checkpoint with the best evaluation loss rather than the most recent one.
+
+### Using the fine-tuned model
+
+We define a small prediction function that takes a new piece of text, runs it through the tokenizer and model, and returns the predicted policy area:
+
+```{python}
+def predict_policy(text):
+    inputs = tokenizer(
+        text, return_tensors="pt", truncation=True, padding=True,
+    ).to(device)
+
+    with torch.no_grad():
+        outputs = policy_model(**inputs)
+        probs = torch.nn.functional.softmax(outputs.logits, dim=-1)
+        predicted_id = torch.argmax(probs).item()
+
+    predicted_policy = policy_model.config.id2label[predicted_id]
+    confidence = probs[0][predicted_id].item()
+    return predicted_policy, confidence
+
+test_texts = df_sample['text'].sample(n=3, random_state=42).tolist()
+
+for text in test_texts:
+    policy, confidence = predict_policy(text)
+    print(f"\nText: {text}")
+    print(f"Predicted Policy Area: {policy}")
+    print(f"Confidence: {confidence:.4f}")
+```
+
+With only 500 training examples spread across roughly twenty classes, the fine-tuned model has very little to learn from --- and the confidence scores it returns are correspondingly low. Despite this, predictions on individual sentences are often plausible. Scaling up the training set (and the number of epochs) typically improves performance substantially, at the cost of compute time. We return to questions of validation and performance measurement next week.
 
 ## Readings
 

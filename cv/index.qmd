@@ -6,7 +6,8 @@ body-classes: cv-page
 filters:
   - cv.lua
 format:
-  html: default
+  html:
+    include-after-body: ../partials/header-name.html
   pdf:
     pdf-engine: pdflatex
     documentclass: article
@@ -76,8 +77,6 @@ by cv.lua (in this folder). Building blocks:
 ## Working Papers
 
 ::: {.cv-pubs}
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
-
 **McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
 
 **McLaren, L.** 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
@@ -88,6 +87,8 @@ by cv.lua (in this folder). Building blocks:
 ## Peer-Reviewed Publications
 
 ::: {.cv-pubs}
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 55–60.
 
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 83–88.
@@ -124,14 +125,14 @@ by cv.lua (in this folder). Building blocks:
 | October 2026 | **LLMs for Text Annotation in Political Science**, Political Studies Association of Ireland Annual Conference pre-conference workshop, Cork, Instructor |
 :::
 
-## Software & Teaching Materials {#software}
+## Software & Resources {#software}
 
 ::: {.cv-pubs}
 **CodeBook Lab** (2026). Python package for benchmarking local LLM annotation pipelines against human labels across models, prompts and inference settings. [[PyPI](https://pypi.org/project/codebook-lab/) · [Docs](https://lorcanmclaren.com/codebook-lab/)]
 
 **CodeBook Studio** (2026). Browser-based tool for codebook development, human annotation and adjudication, with export to CodeBook Lab. [[App](https://codebook.streamlit.app/) · [Docs](https://lorcanmclaren.com/codebook-lab/studio.html)]
 
-**Online textbook** (in development). Materials for postgraduate teaching on large language models, expanding coverage to images, audio and video. [[Course materials](https://lorcanmclaren.com/llms-for-social-scientists/)]
+***LLMs for Social Scientists*** (in development, version 0.1, 2026). Online textbook for postgraduate teaching on large language models, expanding coverage to images, audio and video. [[Read online](https://lorcanmclaren.com/llms-for-social-scientists/)]
 :::
 
 ## Presentations
@@ -199,7 +200,7 @@ by cv.lua (in this folder). Building blocks:
 ::: {.cv-rows}
 | | |
 |:--|:--|
-| Journals | *Humanities and Social Sciences Communications* |
+| Journals | *Humanities and Social Sciences Communications*; *PS: Political Science & Politics* |
 | Workshops | MultiDems Workshop, EACL |
 :::
 

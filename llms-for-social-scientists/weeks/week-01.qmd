@@ -68,7 +68,80 @@ Political scientists need to engage with LLMs in order to understand:
 
 ## Lab
 
-*Setting up a Python development environment.*
+The aim of this lab is to verify that you have a working Python development environment that we can build on in subsequent weeks. The [software](../software.qmd) chapter walks through installation; here we confirm that everything is in place and run a few sanity checks.
+
+### Check your Python version
+
+This module uses Python 3.13. From a terminal, confirm which version is installed:
+
+```bash
+python3 --version
+```
+
+Your notebook may run on a different interpreter from the one in your terminal, so check the version from inside the notebook as well:
+
+```{python}
+import sys
+
+print(f"Python {sys.version.split()[0]}")
+```
+
+### Confirm you are in a virtual environment
+
+We use virtual environments to isolate the dependencies for each project, so that packages installed for this module do not interfere with other work on your system. Inside a virtual environment, `sys.prefix` points to the environment's own folder, while `sys.base_prefix` points to the Python installation it was created from. Comparing the two tells us whether an environment is in use:
+
+```{python}
+def is_virtualenv():
+    return sys.prefix != sys.base_prefix
+
+if is_virtualenv():
+    print("Running inside a virtual environment.")
+else:
+    print("Not running inside a virtual environment.")
+```
+
+If you see "Not running inside a virtual environment", revisit the [software](../software.qmd) chapter and make sure you have created a `.venv` for this module. In VS Code, also check that the notebook's kernel (top right of the window) is set to that `.venv`.
+
+### Import the core libraries
+
+Throughout the module we will rely on three foundational libraries: **PyTorch** (for tensors and neural network operations underlying modern LLMs), **pandas** (for working with tabular data), and **NumPy** (for numerical arrays). Confirm that each imports cleanly:
+
+```{python}
+import torch
+import pandas as pd
+import numpy as np
+```
+
+If any of these raise a `ModuleNotFoundError`, install them into your active virtual environment with `pip install torch pandas numpy`.
+
+You can look up the version of an installed package, and check that it was installed inside your virtual environment:
+
+```{python}
+from importlib.metadata import version
+from pathlib import Path
+
+print(f"PyTorch version: {version('torch')}")
+print(f"Installed in this environment: {Path(torch.__file__).is_relative_to(sys.prefix)}")
+```
+
+If the second line prints `False`, the package has been installed system-wide. Activate your `.venv` and install it again. For fuller details, including the install location, run `pip show torch` in a terminal with the environment activated.
+
+### A quick sanity check
+
+To confirm that NumPy and pandas are working as expected, create a small array and a small DataFrame:
+
+```{python}
+array = np.array([1, 2, 3, 4, 5])
+print(f"NumPy array: {array}")
+print(f"Array squared: {array ** 2}")
+
+data = {'Name': ['Alice', 'Bob', 'Charlie'], 'Score': [85, 92, 78]}
+df = pd.DataFrame(data)
+print("\nPandas DataFrame:")
+print(df)
+```
+
+If both blocks of output appear as above, your environment is ready for the rest of the module.
 
 ## Readings
 

@@ -1,9 +1,14 @@
 ---
 toc: false
+image: images/profile.jpg # shown when the page is shared
+image-alt: Portrait of Lorcan McLaren
+include-after-body: partials/header-name.html
 # bibliography: assets/publications/publications.bib
 listing: # this determines different lists with respective options. These are accessed in the below with the :::{#id}::: syntax.
   - id: wp
-    contents: "wp/*.qmd" # from which folder to take the contents. Here, take all .qmd files from the wp folder.
+    contents:
+      - "wp/*.qmd"
+      - "!wp/magic-words.qmd"
     sort: "order" # manual order: set `order:` in each wp/*.qmd (1 = top)
     template: ejs/wp.ejs  # how to display contents. Here, use the customized wp.ejs in the ejs folder.
     fields: [title, date, order, abstract, coauthors, paper-status, wplink, slideslink, videolink, applink, packagelink, codelink, image, note]
@@ -11,7 +16,9 @@ listing: # this determines different lists with respective options. These are ac
     sort: 
       - "date desc"
       - "title"
-    contents: "pub/*.qmd"
+    contents:
+      - "pub/*.qmd"
+      - "wp/magic-words.qmd"
     template: ejs/pub.ejs
   - id: projects
     sort: 
@@ -19,14 +26,14 @@ listing: # this determines different lists with respective options. These are ac
       - "title"
     contents: "projects/*.qmd"
     template: ejs/wp.ejs
-    fields: [title, date, abstract, coauthors, wplink, slideslink, videolink, applink, docslink, packagelink, codelink, image, note]
+    fields: [title, date, abstract, coauthors, paper-status, readlink, wplink, slideslink, videolink, applink, docslink, packagelink, codelink, image, note]
 
 ---
 
 ```{=html}
 <div class="hero">
-  <img src="images/profile.jpg" class="hero-photo" alt="Portrait of Lorcan McLaren">
-  <div>
+  <img src="images/profile-cutout.webp" class="hero-photo" alt="Portrait of Lorcan McLaren">
+  <div class="hero-text">
     <p class="hero-name">Lorcan McLaren</p>
     <p class="hero-role">PhD Researcher in Computational Social Science<br><a href="https://www.ucd.ie/">University College Dublin</a></p>
     <span class="paper-links bio-links"><a href="https://www.linkedin.com/in/lorcanmclaren/">LinkedIn</a><a href="https://github.com/LorcanMcLaren">GitHub</a><a href="https://scholar.google.com/citations?user=vnNon38AAAAJ&hl=en&oi=ao">Scholar</a><a href="mailto:lorcan.mclaren@ucdconnect.ie">Email</a></span>
@@ -51,14 +58,14 @@ Prior to my doctoral studies, I completed a BA in Computer Science, Linguistics 
 :::{#pub}
 :::
 
-## Projects {#projects}
+## Software & Resources {#projects}
 
 :::{#projects}
 :::
 
 ## Teaching
 #### Module Instructor
-- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Course Website</a></span>
+- AI and Large Language Models, Postgraduate (Spring 2025, 2026, 2027) <br/><span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a><a href="teaching.qmd#student-evaluations">Student Evaluations</a></span>
 
 #### Workshop Instructor
 - LLMs for Text Annotation in Political Science, Political Studies Association of Ireland pre-conference workshop, Cork (October 2026) <br/><span class="paper-links"><a href="workshop/">Workshop Materials</a></span>

@@ -1,7 +1,9 @@
 ---
 title: "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science"
-order: 1
-paper-status: "Revise & Resubmit, Political Analysis"
+date: "2026"
+date-format: "YYYY"
+paper-status: "Conditionally accepted"
+journ: "Political Analysis"
 wplink: "https://arxiv.org/abs/2603.26898"
 # codelink: "https://github.com/"
 coauthors:
@@ -11,7 +13,7 @@ coauthors:
   - name: "Robin Rauner"
   - name: "Martijn Schoonvelde"
     link: "https://mschoonvelde.com/"
-abstract: "Political scientists increasingly use large language models (LLMs) to annotate text. Model, prompt, and inference choices can alter results and create researcher degrees of freedom. We ask how researchers can choose a defensible annotation pipeline without testing every configuration. We vary model choice and prompting condition across political science annotation tasks, using open-weight LLMs. Separate within-family comparisons examine model size. We hold hardware constant and freeze each task\u2019s codebook. We then simulate selection strategies using human-coded validation data and evaluate selected pipelines on held-out texts. After the task itself, task\u2013model interaction explains the largest share of performance variation. Overall model rankings are poor indicators of performance for a particular codebook. Prompting has little average effect but can substantially change performance for individual model\u2013task combinations. Validation can screen out weak pipelines but often cannot identify a unique best one. Testing shortlisted models zero-shot yields nearly the same held-out performance as exhaustive search, with much less energy. We recommend screen-then-expand: stop when the study\u2019s pre-set performance threshold is met, then select the most efficient configuration within a pre-set margin of the best validation score. We also propose annotation-specific reporting standards. Accompanying open-source tools support codebook development and pipeline benchmarking."
+abstract: "Political scientists increasingly use large language models (LLMs) to annotate text. Model, prompt, and inference choices can alter results and create researcher degrees of freedom. We ask how researchers can choose a defensible annotation pipeline without testing every configuration. We compare open-weight models and prompting conditions across four tasks, with separate within-family size comparisons. We simulate selection strategies using human-coded validation data and evaluate selected pipelines on held-out texts. After the task itself, task\u2013model interaction explains the largest share of performance variation. Overall model rankings are poor indicators of performance for a particular codebook. Prompting has little average effect but can substantially change performance for individual model\u2013task combinations. Validation can screen out weak pipelines but often cannot identify a unique best one. Testing shortlisted models zero-shot yields nearly the same held-out performance as exhaustive search, with much less energy. This saving matters for teams with limited computing resources and for annotation\u2019s environmental footprint. We recommend screen-then-expand: stop when the study\u2019s pre-set performance threshold is met, then select the most efficient configuration within a pre-set margin of the best validation score. We also propose annotation-specific reporting standards. Accompanying open-source tools support codebook development and pipeline benchmarking."
 
 format:
   html:

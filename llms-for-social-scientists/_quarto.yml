@@ -2,6 +2,12 @@ project:
   type: book
   output-dir: ../docs/llms-for-social-scientists
 
+jupyter: pol42560
+
+execute:
+  freeze: auto
+  warning: false
+
 book:
   title: "LLMs for Social Scientists"
   subtitle: "POL42560 AI and Large Language Models"
@@ -21,6 +27,7 @@ book:
     style: docked
   chapters:
     - index.qmd
+    - citation.qmd
     - part: "Course Information"
       chapters:
         - syllabus.qmd
@@ -47,6 +54,28 @@ book:
 format:
   pdf:
     documentclass: scrreprt
+    filters:
+      - pdf-web-content.lua
+      - path: pdf-wide-tables.lua
+        at: post-quarto
+    latex-tinytex: false  # use the system TeX Live, which includes fvextra
+    include-in-header:
+      text: |
+        % Wrap long code and output lines instead of running off the page
+        \usepackage{fvextra}
+        % Symbols missing from the default fonts
+        \usepackage{newunicodechar}
+        \newunicodechar{₂}{\textsubscript{2}}
+        \newunicodechar{≈}{\ensuremath{\approx}}
+        \newunicodechar{≤}{\ensuremath{\leq}}
+        \newunicodechar{≠}{\ensuremath{\neq}}
+        \newunicodechar{🤗}{}
+        \newunicodechar{🦜}{}
+        \newunicodechar{😢}{[crying emoji]}
+        \AtBeginDocument{%
+          \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,breaknonspaceingroup,commandchars=\\\{\}}%
+          \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}%
+        }
   html:
     theme:
       light:
@@ -63,5 +92,13 @@ format:
       - <link rel="preconnect" href="https://fonts.googleapis.com">
       - <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       - <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+      # Citation details on every page, so reference managers such as Zotero save the whole book
+      - <meta property="og:type" content="book">
+      - <meta name="dcterms.title" content="LLMs for Social Scientists">
+      - <meta name="dcterms.creator" content="McLaren, Lorcan">
+      - <meta name="dcterms.issued" content="{{< var date >}}">
+      - <meta name="bibo.doi" content="{{< var doi-all >}}">
+      - <meta name="bibo.uri" content="https://lorcanmclaren.com/llms-for-social-scientists/">
+      - <meta name="citation_pdf_url" content="https://lorcanmclaren.com/llms-for-social-scientists/LLMs-for-Social-Scientists.pdf">
 
 bibliography: references.bib

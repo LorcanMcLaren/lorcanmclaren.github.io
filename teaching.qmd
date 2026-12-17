@@ -1,0 +1,58 @@
+---
+title: Teaching
+toc: false
+---
+
+I teach computational methods at University College Dublin and have led tutorials in EU politics and political science research methods. My teaching interests extend to climate politics and political communication, both central to my research.
+
+## AI and Large Language Models
+
+::: {.teaching-course-meta}
+POL42560 · Postgraduate · Module instructor, Spring 2025 and 2026
+:::
+
+I designed this module for postgraduate social science students. It covers embeddings, transformers and generative language models, as well as model validation, bias, interpretability and the ethical use of AI. Students put the methods into practice through weekly Python labs and a group research project.
+
+<span class="paper-links"><a href="files/ai-llms-syllabus.pdf">Syllabus</a><a href="llms-for-social-scientists/">Online Textbook</a></span>
+
+### Student evaluations {#student-evaluations}
+
+::: {.teaching-evaluation-summary}
+In 2025/26, **87.5% of respondents were satisfied with the module**. Ratings were **unanimously positive** on the clarity of learning outcomes, how well assessments supported those outcomes, and the helpfulness of feedback.
+:::
+
+Selected anonymous comments from the 2025/26 module evaluation
+
+::: {.teaching-quotes}
+> “The weekly codebooks felt one of the most interactive parts of any module that I have done.”
+
+> “The labs were very well suited to a practical introduction to using AI and LLMs”
+
+> “I am an auditing student, but I appreciated the showcasing of cutting-edge research and the exercises in the lab sessions as this is an emerging and fast-changing area of research”
+:::
+
+#### Unsolicited student feedback
+
+::: {.teaching-quotes}
+<figure class="teaching-testimonial">
+<blockquote>
+<p>“the most helpful teaching tool for Python that I've had since I started using it this term.”</p>
+<p>“I've spoken to other students in the class and we all agreed that they were extremely helpful and have helped us in our projects for [another module] and our thesis plans as well. Thank you for taking the time to make those.”</p>
+</blockquote>
+<figcaption>Student email, Spring 2026 — describing the weekly lab notebooks</figcaption>
+</figure>
+
+<figure class="teaching-testimonial">
+<blockquote><p>“Thank you very much for your teaching. I've learnt a lot!”</p></blockquote>
+<figcaption>Auditing student email, Spring 2025</figcaption>
+</figure>
+:::
+
+## Other teaching experience
+
+I led **LLMs for Text Annotation in Political Science**, a Political Studies Association of Ireland pre-conference workshop in Cork in October 2026. [Workshop materials](workshop/)
+
+I was a teaching assistant for two undergraduate modules at University College Dublin.
+
+- **Introduction to EU Politics** — Autumn 2023 and 2024
+- **Research Methods in Political Science** — Spring 2024

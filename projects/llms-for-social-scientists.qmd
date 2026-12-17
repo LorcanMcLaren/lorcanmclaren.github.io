@@ -1,0 +1,26 @@
+---
+title: "LLMs for Social Scientists"
+date: "2026-12-15"
+date-format: "YYYY"
+paper-status: "In development, version 0.1"
+abstract: "An online textbook on using large language models in social science research, covering text-as-data, embeddings, transformers, validation, bias, interpretability and methods beyond text, with hands-on labs in Python."
+hide-abstract: true
+readlink: "/llms-for-social-scientists/"
+format:
+  html:
+    page-layout: article
+    template-partials:
+      - "../partials/title-block.html"
+---
+
+*LLMs for Social Scientists* is an online textbook in development, on using large language models in social science research. It accompanies the postgraduate module [AI and Large Language Models](../teaching.qmd) at University College Dublin.
+
+Each weekly chapter includes a hands-on lab in Python. The chapters cover:
+
+- **Foundations**: text-as-data, embeddings and transformers
+- **Validation**: measuring how well models perform on social science tasks
+- **Generative language models**: using them for text annotation and other research tasks
+- **Responsible use**: bias, ethics and interpretability
+- **Beyond text**: working with images, audio and video
+
+Chapters may be revised or added in later versions. Reference details are on the book's [How to Cite](../llms-for-social-scientists/citation.html) page.

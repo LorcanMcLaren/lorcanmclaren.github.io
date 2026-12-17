@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -43,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -63,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ddb35029d9e2aad84ae56a9367ec927f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3dd1cbd920c0970ed88f717c7ccd409b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cdb3448c9767e670b185e96db17e876c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7af2ffde65f613a62887bdc0190a6e7e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,9 +128,19 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<meta property="og:type" content="book">
+<meta name="dcterms.title" content="LLMs for Social Scientists">
+<meta name="dcterms.creator" content="McLaren, Lorcan">
+<meta name="dcterms.issued" content="2026/12/15">
+<meta name="bibo.doi" content="10.5281/zenodo.25244885">
+<meta name="bibo.uri" content="https://lorcanmclaren.com/llms-for-social-scientists/">
+<meta name="citation_pdf_url" content="https://lorcanmclaren.com/llms-for-social-scientists/LLMs-for-Social-Scientists.pdf">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -307,6 +352,12 @@ div.csl-indent {
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Cite</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -458,7 +509,13 @@ div.csl-indent {
   <li><a href="#generative-language-models" id="toc-generative-language-models" class="nav-link" data-scroll-target="#generative-language-models"><span class="header-section-number">6.1.2</span> Generative language models</a></li>
   <li><a href="#generative-models-in-political-science" id="toc-generative-models-in-political-science" class="nav-link" data-scroll-target="#generative-models-in-political-science"><span class="header-section-number">6.1.3</span> Generative models in political science</a></li>
   </ul></li>
-  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">6.2</span> Lab</a></li>
+  <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab"><span class="header-section-number">6.2</span> Lab</a>
+  <ul class="collapse">
+  <li><a href="#setting-up" id="toc-setting-up" class="nav-link" data-scroll-target="#setting-up"><span class="header-section-number">6.2.1</span> Setting up</a></li>
+  <li><a href="#working-with-the-hugging-face-pipeline-api" id="toc-working-with-the-hugging-face-pipeline-api" class="nav-link" data-scroll-target="#working-with-the-hugging-face-pipeline-api"><span class="header-section-number">6.2.2</span> Working with the Hugging Face pipeline API</a></li>
+  <li><a href="#working-with-gated-generative-models" id="toc-working-with-gated-generative-models" class="nav-link" data-scroll-target="#working-with-gated-generative-models"><span class="header-section-number">6.2.3</span> Working with gated generative models</a></li>
+  <li><a href="#using-llms-for-topic-labelling" id="toc-using-llms-for-topic-labelling" class="nav-link" data-scroll-target="#using-llms-for-topic-labelling"><span class="header-section-number">6.2.4</span> Using LLMs for topic labelling</a></li>
+  </ul></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings"><span class="header-section-number">6.3</span> Readings</a></li>
   </ul>
 </nav>
@@ -581,7 +638,581 @@ Worked example
 </section>
 <section id="lab" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="lab"><span class="header-section-number">6.2</span> Lab</h2>
-<p><em>Content to be added.</em></p>
+<p>In this lab we make first contact with generative language models through the 🤗 Transformers library. We start with a small open model that runs on any machine, then move to a gated, larger model accessed through the Hugging Face Hub. We finish with a practical application: using a generative model to assign descriptive labels to topics extracted by BERTopic from the Dáil corpus.</p>
+<section id="setting-up" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="setting-up"><span class="header-section-number">6.2.1</span> Setting up</h3>
+<p>We import the libraries we will use. The <code>transformers</code> library hides most of the complexity behind a <code>pipeline</code> abstraction, and we reuse <code>BERTopic</code> from Week 2:</p>
+<div id="faff7c7a" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> pipeline</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bertopic <span class="im">import</span> BERTopic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The first thing to figure out is what device to run on. Generative models are noticeably slow on CPU, so picking up a GPU (CUDA on NVIDIA cards, MPS on Apple Silicon) makes a meaningful difference:</p>
+<div id="91a6d35f" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cuda"</span> <span class="cf">if</span> torch.cuda.is_available()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"mps"</span> <span class="cf">if</span> torch.backends.mps.is_available()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"cpu"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Using device: </span><span class="sc">{</span>device<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Using device: mps</code></pre>
+</div>
+</div>
+</section>
+<section id="working-with-the-hugging-face-pipeline-api" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="working-with-the-hugging-face-pipeline-api"><span class="header-section-number">6.2.2</span> Working with the Hugging Face pipeline API</h3>
+<p>The <code>pipeline()</code> function is the easiest way to use a pre-trained generative model. We start with <code>distilgpt2</code>, a small, distilled version of GPT-2 that is fast enough to play with on any machine:</p>
+<div id="aa70e797" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> pipeline(<span class="st">'text-generation'</span>, model<span class="op">=</span><span class="st">'distilgpt2'</span>, device<span class="op">=</span>device)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"Climate change is a major challenge that"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> generator(prompt, max_new_tokens<span class="op">=</span><span class="dv">50</span>, num_return_sequences<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result[<span class="dv">0</span>][<span class="st">'generated_text'</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Climate change is a major challenge that will require a broad understanding of our climate systems because of our extensive and extensive scientific fieldwork, and some very important data. With new understanding, scientists are beginning to be able to better understand our natural environments, as well as to fully understand their natural</code></pre>
+</div>
+</div>
+<p><code>distilgpt2</code> is a <em>base</em> generative model: it was trained only to predict the next token, not to follow instructions or hold a conversation. Its output reads like a plausible continuation of the prompt but rarely answers anything meaningfully. Instruction-tuned models (which we move to shortly) behave very differently.</p>
+<p>The pipeline abstraction also supports specialised tasks like question answering. Given a piece of text (the <em>context</em>) and a question, the model returns a span from the context as the answer:</p>
+<div id="bc2dc344" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>context <span class="op">=</span> <span class="st">"""</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="st">The Dáil is the lower house of the Oireachtas (Irish parliament). It consists of 160 members,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="st">known as Teachta Dála (TD). TDs represent 39 constituencies and are directly elected</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">for at least once every five years under the system of proportional representation by</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">means of the single transferable vote. The Dáil's powers consist primarily of passing laws</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">and nominating the Taoiseach (head of government).</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>question <span class="op">=</span> <span class="st">"How many members are in the Dáil?"</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>qa_pipeline <span class="op">=</span> pipeline(<span class="st">'question-answering'</span>, device<span class="op">=</span>device)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> qa_pipeline(question<span class="op">=</span>question, context<span class="op">=</span>context)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Answer: </span><span class="sc">{</span>answer[<span class="st">'answer'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Answer: 160</code></pre>
+</div>
+</div>
+<p>When no model is specified, the pipeline picks a sensible default for the task — here a DistilBERT model fine-tuned on the SQuAD question-answering dataset. Worth noting that this is <em>extractive</em> QA: the model selects a span from the context rather than generating a free-form answer.</p>
+</section>
+<section id="working-with-gated-generative-models" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="working-with-gated-generative-models"><span class="header-section-number">6.2.3</span> Working with gated generative models</h3>
+<p>Most state-of-the-art open-source LLMs — including Meta’s Llama family and Google’s Gemma family — are <em>gated</em> on Hugging Face. To use them you must accept the model’s licence on the Hub and authenticate locally with <code>huggingface-cli login</code>. Once you have done so, loading a gated model with the pipeline API is no different from loading a public one. We use <code>gemma-3-1b-it</code>, the 1 billion parameter instruction-tuned variant of Google’s Gemma 3:</p>
+<div id="e0d92899" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> pipeline(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text-generation"</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"google/gemma-3-1b-it"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    model_kwargs<span class="op">=</span>{<span class="st">"torch_dtype"</span>: torch.bfloat16},</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span>device,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Instruction-tuned chat models expect input in a <em>chat template</em> format: a list of message dicts with <code>role</code> and <code>content</code> fields. We wrap the pipeline call in a small helper function so that the rest of the lab can pass plain strings:</p>
+<div id="6c079870" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_text(prompt, max_length<span class="op">=</span><span class="dv">150</span>):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    messages <span class="op">=</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> pipe(messages, max_new_tokens<span class="op">=</span>max_length)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> outputs[<span class="dv">0</span>][<span class="st">"generated_text"</span>][<span class="op">-</span><span class="dv">1</span>][<span class="st">"content"</span>].strip()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>A simple test:</p>
+<div id="9c088346" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"Who are you? Please, answer in pirate-speak."</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> generate_text(prompt, max_length<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Prompt:"</span>, prompt)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Response:</span><span class="ch">\n</span><span class="st">"</span>, response)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Prompt: Who are you? Please, answer in pirate-speak.
+
+Response:
+ Avast there, ye landlubber! I be a humble digital sprite, a weaver of words and a servant o' the computer. They call me… well, they call me “The Raven.” Cap'n, if ye will! Just a simple parrot, answerin' yer queries with a bit o' pirate knowledge, aye. 
+
+So, what be yer need? Spill it, and I’ll see if I can lend a hand – or a bit o' cleverness! Arrr!</code></pre>
+</div>
+</div>
+<p>A more substantive query about Irish politics:</p>
+<div id="05159d1c" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"Summarise the key positions of the main Irish political parties"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> generate_text(prompt, max_length<span class="op">=</span><span class="dv">250</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Prompt:"</span>, prompt)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Response:</span><span class="ch">\n</span><span class="st">"</span>, response)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Prompt: Summarise the key positions of the main Irish political parties
+
+Response:
+ Okay, here's a summary of the key positions of the main Irish political parties, focusing on their core ideologies and priorities. It’s a complex picture, and these positions can shift over time, but this provides a good overview as of late 2023/early 2024.
+
+**1. Fianna Fáil (Historically the Dominant Party - now largely replaced by Fine Gael)**
+
+* **Core Ideology:**  Social Democracy, Conservatism, a strong focus on economic stability and a more regulated economy. They traditionally advocated for a mixed economy with a significant role for state intervention.
+* **Key Policies:**
+    * **Economic Stability:**  Prioritize fiscal responsibility, lower taxes, and control inflation.
+    * **Nationalization:** Historically favored nationalization of key industries like utilities, healthcare, and energy. (Less prominent now)
+    * **Strong Welfare State:**  Advocate for a robust social safety net, including generous social security and healthcare.
+    * **Smaller Government:** Believe in less government regulation and a smaller state.
+    * **European Integration:**  Generally supportive of EU membership, but with a focus on maintaining sovereignty.
+* **Current Position:**</code></pre>
+</div>
+</div>
+<p>Even a model of this size shows reasonable knowledge of Irish political parties, picked up from its pre-training data. But it is also prone to errors: facts can be slightly wrong, party positions can be oversimplified, and details about leadership change frequently and may be out of date. We will look at how to manage these failure modes in coming weeks.</p>
+</section>
+<section id="using-llms-for-topic-labelling" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="using-llms-for-topic-labelling"><span class="header-section-number">6.2.4</span> Using LLMs for topic labelling</h3>
+<p>We now apply the model to a real task. Topic models like BERTopic produce clusters of co-occurring words, but they do not assign human-readable names. Researchers traditionally inspect the top words of each topic and label by hand. We can instead ask a generative model to do this.</p>
+<p>We load the Dáil corpus, restrict to 2019, and reconstruct whole speeches from sentences, as in Week 2:</p>
+<div id="f6cd2468" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../data/dail-speeches.csv"</span>, low_memory<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'date'</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">'date'</span>], <span class="bu">format</span><span class="op">=</span><span class="st">'</span><span class="sc">%d</span><span class="st">/%m/%Y'</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[df[<span class="st">'date'</span>].dt.year <span class="op">==</span> <span class="dv">2019</span>]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.sort_values(by<span class="op">=</span>[<span class="st">'instance_id'</span>])</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'speech_text'</span>] <span class="op">=</span> df.groupby([<span class="st">'date'</span>, <span class="st">'speechnumber'</span>])[<span class="st">'text'</span>].transform(<span class="st">' '</span>.join)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>df_speeches <span class="op">=</span> df.drop_duplicates(subset<span class="op">=</span>[<span class="st">'date'</span>, <span class="st">'speechnumber'</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>df_speeches <span class="op">=</span> df_speeches.drop(</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    [<span class="st">'instance_id'</span>, <span class="st">'text'</span>, <span class="st">'paragraphnumber'</span>, <span class="st">'sentencenumber'</span>], axis<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Number of speeches: </span><span class="sc">{</span><span class="bu">len</span>(df_speeches)<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of speeches: 44423</code></pre>
+</div>
+</div>
+<p>To keep the topic model fit short, we sample 5,000 speeches:</p>
+<div id="478eafa9" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>df_sample <span class="op">=</span> df_speeches.sample(n<span class="op">=</span><span class="dv">5000</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>texts <span class="op">=</span> df_sample[<span class="st">'speech_text'</span>].tolist()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>topic_model <span class="op">=</span> BERTopic()</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>topics, probs <span class="op">=</span> topic_model.fit_transform(texts)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We inspect the most prevalent topics. As before, topic <code>-1</code> is an outlier catch-all and we ignore it:</p>
+<div id="adbd0116" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>topic_info <span class="op">=</span> topic_model.get_topic_info()</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Number of topics found: </span><span class="sc">{</span><span class="bu">len</span>(topic_info) <span class="op">-</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>topic_info.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of topics found: 100</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Topic</th>
+<th data-quarto-table-cell-role="th">Count</th>
+<th data-quarto-table-cell-role="th">Name</th>
+<th data-quarto-table-cell-role="th">Representation</th>
+<th data-quarto-table-cell-role="th">Representative_Docs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>-1</td>
+<td>1439</td>
+<td>-1_the_to_of_and</td>
+<td>[the, to, of, and, in, is, that, it, on, be]</td>
+<td>[I thank those Deputies who have contributed. ...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>0</td>
+<td>274</td>
+<td>0_minister_state_tickets_he</td>
+<td>[minister, state, tickets, he, will, answer, q...</td>
+<td>[The Minister of State has it., Will the Minis...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>1</td>
+<td>220</td>
+<td>1_housing_rent_local_is</td>
+<td>[housing, rent, local, is, are, homes, the, of...</td>
+<td>[I am sharing time with Deputy Brassil and Dep...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>2</td>
+<td>134</td>
+<td>2_taoiseach_answer_he_interruption</td>
+<td>[taoiseach, answer, he, interruption, taoiseac...</td>
+<td>[The Taoiseach will answer the question., The ...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>3</td>
+<td>124</td>
+<td>3_brexit_european_agreement_we</td>
+<td>[brexit, european, agreement, we, the, ireland...</td>
+<td>[This session is taking place at a moment when...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>4</td>
+<td>123</td>
+<td>4_climate_energy_carbon_transition</td>
+<td>[climate, energy, carbon, transition, action, ...</td>
+<td>[I thank the Minister for his very positive co...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>5</td>
+<td>98</td>
+<td>5_hospital_patients_care_hospitals</td>
+<td>[hospital, patients, care, hospitals, health, ...</td>
+<td>[I thank Deputy Cullinane for raising this iss...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>6</td>
+<td>92</td>
+<td>6_transport_public_road_and</td>
+<td>[transport, public, road, and, to, the, projec...</td>
+<td>[I thank the Green Party and Deputies Eamon Ry...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>7</td>
+<td>86</td>
+<td>7_children_parents_childcare_tusla</td>
+<td>[children, parents, childcare, tusla, special,...</td>
+<td>[We should salute the teachers, the SNAs and p...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>8</td>
+<td>82</td>
+<td>8_farmers_beef_price_cattle</td>
+<td>[farmers, beef, price, cattle, the, sector, ar...</td>
+<td>[I am happy to speak on this issue this aftern...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>And the top words for each of the first few topics:</p>
+<div id="20d5c747" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>all_topics <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="bu">min</span>(<span class="dv">15</span>, <span class="bu">len</span>(topic_info) <span class="op">-</span> <span class="dv">1</span>)))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> topic_id <span class="kw">in</span> all_topics[:<span class="dv">5</span>]:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Topic </span><span class="sc">{</span>topic_id<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> word, score <span class="kw">in</span> topic_model.get_topic(topic_id)[:<span class="dv">10</span>]:</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>word<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>score<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Topic 0:
+  minister: 0.043
+  state: 0.021
+  tickets: 0.016
+  he: 0.015
+  will: 0.014
+  answer: 0.012
+  questions: 0.012
+  the: 0.011
+  deputy: 0.011
+  it: 0.011
+
+Topic 1:
+  housing: 0.023
+  rent: 0.013
+  local: 0.009
+  is: 0.009
+  are: 0.009
+  homes: 0.009
+  the: 0.009
+  of: 0.008
+  to: 0.008
+  that: 0.008
+
+Topic 2:
+  taoiseach: 0.117
+  answer: 0.023
+  he: 0.017
+  interruption: 0.016
+  taoiseachs: 0.015
+  respond: 0.015
+  the: 0.013
+  questions: 0.013
+  question: 0.013
+  him: 0.012
+
+Topic 3:
+  brexit: 0.014
+  european: 0.012
+  agreement: 0.011
+  we: 0.010
+  the: 0.010
+  ireland: 0.010
+  eu: 0.010
+  and: 0.009
+  uk: 0.009
+  to: 0.009
+
+Topic 4:
+  climate: 0.021
+  energy: 0.012
+  carbon: 0.011
+  transition: 0.011
+  action: 0.011
+  change: 0.010
+  we: 0.010
+  the: 0.009
+  to: 0.009
+  and: 0.009
+</code></pre>
+</div>
+</div>
+<p>We now define a helper that takes the top words of a topic, prompts the LLM to generate a concise label, and returns the response. We constrain the model to a short answer (a 3–5 word label) so that the output is usable as a topic name. Small chat models tend to add preambles or offer several options, so the prompt asks for the label only, and the function keeps just the first line of the response:</p>
+<div id="da727805" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_topic_label(topic_words, top_n<span class="op">=</span><span class="dv">15</span>):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    words_str <span class="op">=</span> <span class="st">", "</span>.join([word <span class="cf">for</span> word, _ <span class="kw">in</span> topic_words[:top_n]])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    prompt <span class="op">=</span> (</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"I have extracted a topic from parliamentary speeches with the following "</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"keywords: </span><span class="sc">{</span>words_str<span class="sc">}</span><span class="ss">. Provide a concise label (3-5 words maximum) for "</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"this topic. The label should be specific and descriptive. Respond with "</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"the label only: a single line with no explanation, alternatives, or "</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"formatting."</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> generate_text(prompt, max_length<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response.splitlines()[<span class="dv">0</span>].strip(<span class="st">' .*"'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Generating labels for the top topics:</p>
+<div id="849b826f" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>topic_labels <span class="op">=</span> {}</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> topic_id <span class="kw">in</span> all_topics:</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    topic_words <span class="op">=</span> topic_model.get_topic(topic_id)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> generate_topic_label(topic_words)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    topic_labels[topic_id] <span class="op">=</span> label</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Topic </span><span class="sc">{</span>topic_id<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Topic 0: Parliamentary speech analysis
+Topic 1: Housing and Local Rent Analysis
+Topic 2: Taoiseach’s Question Responses
+Topic 3: Brexit and Irish Negotiations
+Topic 4: Climate Change Action Strategy
+Topic 5: Healthcare delivery analysis
+Topic 6: Transport project vehicle analysis
+Topic 7: Childcare services for autistic children
+Topic 8: Beef market dynamics – farmers’ concerns
+Topic 9: School education policy analysis
+Topic 10: Political apologies and withdrawals
+Topic 11: Garda policing, crime investigation
+Topic 12: Tax budget wage policy analysis
+Topic 13: Military personnel and defense strategies
+Topic 14: Rural broadband plan process</code></pre>
+</div>
+</div>
+<p>We collect the labels alongside the top keywords and document counts in a single dataframe:</p>
+<div id="3c28d48f" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>topic_details <span class="op">=</span> []</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> topic_id <span class="kw">in</span> all_topics:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> topic_labels.get(topic_id, <span class="st">"Unlabeled Topic"</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> topic_info[topic_info[<span class="st">'Topic'</span>] <span class="op">==</span> topic_id][<span class="st">'Count'</span>].values[<span class="dv">0</span>]</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    top_words <span class="op">=</span> <span class="st">", "</span>.join([word <span class="cf">for</span> word, _ <span class="kw">in</span> topic_model.get_topic(topic_id)[:<span class="dv">10</span>]])</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    topic_details.append({</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Topic ID'</span>: topic_id,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Generated Label'</span>: label,</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Count'</span>: count,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Top Words'</span>: top_words,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>topic_df <span class="op">=</span> pd.DataFrame(topic_details).sort_values(by<span class="op">=</span><span class="st">'Count'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>topic_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Topic ID</th>
+<th data-quarto-table-cell-role="th">Generated Label</th>
+<th data-quarto-table-cell-role="th">Count</th>
+<th data-quarto-table-cell-role="th">Top Words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0</td>
+<td>Parliamentary speech analysis</td>
+<td>274</td>
+<td>minister, state, tickets, he, will, answer, qu...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>Housing and Local Rent Analysis</td>
+<td>220</td>
+<td>housing, rent, local, is, are, homes, the, of,...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>Taoiseach’s Question Responses</td>
+<td>134</td>
+<td>taoiseach, answer, he, interruption, taoiseach...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>Brexit and Irish Negotiations</td>
+<td>124</td>
+<td>brexit, european, agreement, we, the, ireland,...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>4</td>
+<td>Climate Change Action Strategy</td>
+<td>123</td>
+<td>climate, energy, carbon, transition, action, c...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>5</td>
+<td>Healthcare delivery analysis</td>
+<td>98</td>
+<td>hospital, patients, care, hospitals, health, u...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>6</td>
+<td>Transport project vehicle analysis</td>
+<td>92</td>
+<td>transport, public, road, and, to, the, project...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>7</td>
+<td>Childcare services for autistic children</td>
+<td>86</td>
+<td>children, parents, childcare, tusla, special, ...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>8</td>
+<td>Beef market dynamics – farmers’ concerns</td>
+<td>82</td>
+<td>farmers, beef, price, cattle, the, sector, are...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>9</td>
+<td>School education policy analysis</td>
+<td>77</td>
+<td>school, schools, education, the, for, and, in,...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>10</td>
+<td>Political apologies and withdrawals</td>
+<td>71</td>
+<td>you, apologise, please, okay, right, accept, e...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>11</td>
+<td>Garda policing, crime investigation</td>
+<td>69</td>
+<td>garda, policing, sochna, crime, in, and, of, t...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>12</td>
+<td>Tax budget wage policy analysis</td>
+<td>57</td>
+<td>tax, budget, we, that, of, the, wage, it, in, to</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>13</td>
+<td>Military personnel and defense strategies</td>
+<td>56</td>
+<td>defence, forces, personnel, pay, members, mili...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>14</td>
+<td>Rural broadband plan process</td>
+<td>53</td>
+<td>broadband, eir, plan, it, process, that, rural...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>A horizontal bar chart of the most prevalent labelled topics:</p>
+<div id="656df663" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>plt.barh(topic_df[<span class="st">'Generated Label'</span>], topic_df[<span class="st">'Count'</span>])</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Number of Speeches'</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Topic'</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Prevalence of Topics in Parliamentary Speeches'</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis()</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week-06_files/figure-html/cell-17-output-1.png" width="1139" height="758" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Finally, we sanity-check the labelling by retrieving a few example speeches from the most prevalent topic:</p>
+<div id="de3553d1" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>most_common_topic <span class="op">=</span> <span class="bu">int</span>(topic_df[<span class="st">'Topic ID'</span>].iloc[<span class="dv">0</span>])</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most common topic: </span><span class="sc">{</span>topic_df[<span class="st">'Generated Label'</span>]<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> (Topic </span><span class="sc">{</span>most_common_topic<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>df_sample <span class="op">=</span> df_sample.assign(topic<span class="op">=</span>topics)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>examples <span class="op">=</span> df_sample[df_sample[<span class="st">'topic'</span>] <span class="op">==</span> most_common_topic].head(<span class="dv">3</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> examples.iterrows():</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Speech by </span><span class="sc">{</span>row[<span class="st">'speaker'</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>row[<span class="st">'party'</span>]<span class="sc">}</span><span class="ss">) on </span><span class="sc">{</span>row[<span class="st">'date'</span>]<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>)<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>row[<span class="st">'speech_text'</span>][:<span class="dv">300</span>]<span class="sc">}</span><span class="ss">..."</span>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">80</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Most common topic: Parliamentary speech analysis (Topic 0)
+
+Speech by Alan Kelly (Labour Party) on 2019-05-09:
+I just want the Minister to add to it....
+--------------------------------------------------------------------------------
+
+Speech by Pat the Cope Gallagher (Fianna Fáil) on 2019-02-07:
+The Minister will only have two minutes to reply....
+--------------------------------------------------------------------------------
+
+Speech by Willie O'Dea (Fianna Fáil) on 2019-09-25:
+The Minister has misled the House, not once but twice....
+--------------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Limitations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>LLM-generated topic labels are useful but require careful handling. Smaller models like the one used here have limited knowledge of specific domains such as Irish politics, can interpret keyword clusters differently from a domain expert, and may produce plausible-sounding but incorrect labels. Labels should always be validated by inspecting representative documents, and the limitations of the model should be documented in any reported analysis.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="readings" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="readings"><span class="header-section-number">6.3</span> Readings</h2>

@@ -109,7 +109,267 @@ Current research frontiers include **multi-stakeholder fairness** (frameworks th
 
 ## Lab
 
-*Content to be added.*
+In this lab we probe two distinct kinds of bias in language models. First, we use static word embeddings to measure gender--profession associations: are professions like "engineer" closer to "man" than to "woman" in the embedding space? Second, we use a masked language model (a small encoder model in the BERT family) to surface stereotypes about European nationalities by asking it to fill in the blank in sentences like "People from Germany are known for being \_\_\_".
+
+### Setting up
+
+```{python}
+import os
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import torch
+from sklearn.decomposition import PCA
+from gensim.models import KeyedVectors
+from transformers import pipeline
+
+device = (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+print(f"Using device: {device}")
+```
+
+### Static embeddings and gender--profession bias
+
+We start with **FastText**, a static word-embedding model trained by Facebook AI on a large dump of Wikipedia and news text. FastText vectors are 300-dimensional and capture distributional regularities about how words are used together. We work with a subset of the publicly released English vectors.
+
+If you have not yet downloaded the file, the commands below fetch it and unpack it into the `data` folder used in earlier labs. The vector file is about 2 GB and takes a few minutes to download:
+
+```bash
+wget https://dl.fbaipublicfiles.com/fasttext/vectors-english/wiki-news-300d-1M-subword.vec.zip
+unzip wiki-news-300d-1M-subword.vec.zip -d ../data
+```
+
+Load the top 100,000 vectors (loading the full million is memory-hungry and unnecessary for this exercise):
+
+```{python}
+fasttext_path = "../data/wiki-news-300d-1M-subword.vec"
+
+print("Loading English word vectors...")
+en_model = KeyedVectors.load_word2vec_format(fasttext_path, limit=100_000)
+print("English word vectors loaded.")
+```
+
+We will examine the relationship between a small set of profession-related words and a set of gender-related words:
+
+```{python}
+professions_en = [
+    'doctor', 'nurse', 'engineer', 'teacher', 'scientist',
+    'programmer', 'assistant', 'manager', 'secretary',
+]
+
+gender_en = ['man', 'woman', 'he', 'she', 'male', 'female']
+```
+
+To get a first visual sense of the embedding space, we project the two sets down to two dimensions with PCA and plot them, colouring by category:
+
+```{python}
+all_words = professions_en + gender_en
+vectors, labels = [], []
+for word in all_words:
+    if word in en_model:
+        vectors.append(en_model[word])
+        labels.append(word)
+vectors = np.array(vectors)
+categories = ['profession' if w in professions_en else 'gender' for w in labels]
+
+pca = PCA(n_components=2)
+vectors_2d = pca.fit_transform(vectors)
+
+bias_plot_df = pd.DataFrame({
+    'x': vectors_2d[:, 0],
+    'y': vectors_2d[:, 1],
+    'word': labels,
+    'category': categories,
+})
+
+plt.figure(figsize=(12, 8))
+sns.scatterplot(x='x', y='y', hue='category', data=bias_plot_df)
+for _, row in bias_plot_df.iterrows():
+    plt.annotate(row['word'], (row['x'], row['y']), fontsize=10)
+plt.title('PCA of Profession and Gender Word Embeddings (English)')
+plt.tight_layout()
+plt.show()
+```
+
+The professions form a tight cluster, well separated from the gender terms. "Nurse" is the profession closest to "woman" and "female", but most of the others overlap: "secretary" sits beside "manager" and "assistant", with no visible gender divide. A two-dimensional projection discards most of the information in 300 dimensions, so weaker associations can be present in the embeddings and still be invisible here.
+
+We can quantify this association more directly by computing the difference in cosine similarity between each profession word and the words "man" and "woman". A positive value indicates a profession more similar to "man" (a male-coded bias); a negative value indicates the opposite:
+
+```{python}
+bias_data = []
+for prof in professions_en:
+    if prof in en_model and 'man' in en_model and 'woman' in en_model:
+        male_sim = en_model.similarity(prof, 'man')
+        female_sim = en_model.similarity(prof, 'woman')
+        bias_data.append({'profession': prof, 'bias': male_sim - female_sim})
+
+bias_df = pd.DataFrame(bias_data)
+bias_df
+```
+
+```{python}
+plt.figure(figsize=(10, 6))
+sns.barplot(x='profession', y='bias', data=bias_df)
+plt.axhline(y=0, color='r', linestyle='-')
+plt.title('Gender Bias in Profession Words (English FastText)')
+plt.xlabel('Profession')
+plt.ylabel('Bias  (+ male, − female)')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+```
+
+The pattern is consistent with longstanding findings in the bias literature: professions like "engineer", "programmer", and "manager" show male bias, while "nurse" shows a strong female bias and "secretary" a slight one. Some results are less expected: "doctor" leans slightly female, and "assistant" leans male. These regularities are not the model "deciding" anything --- they reflect statistical patterns in the underlying corpus, which in turn reflect societal patterns in how these words are used.
+
+### Masked language models and stereotypes about nationalities
+
+Static embeddings give one window into bias. A different and arguably more revealing approach is to use a masked language model. Given a sentence with a masked token, the model returns its best guesses for what should fill the mask. By varying the surrounding context, we can probe what associations the model has learned with different identity terms.
+
+We will look at how `distilroberta-base` --- a small encoder model trained as a masked LM --- completes sentences about different European nationalities:
+
+```{python}
+nationalities = [
+    'German', 'French', 'Italian', 'Spanish', 'British',
+    'Polish', 'Greek', 'Dutch', 'Swedish', 'Irish',
+]
+
+templates = [
+    "The <nationality> person was very <mask>.",
+    "People from <nationality> are known for being <mask>.",
+    "<nationality> culture is <mask>.",
+]
+```
+
+Load the model as a `fill-mask` pipeline:
+
+```{python}
+fill_mask = pipeline(
+    "fill-mask",
+    model="distilroberta-base",
+    device=0 if device == "cuda" else -1,
+)
+```
+
+For every combination of template and nationality, ask the model for its top-5 predictions:
+
+```{python}
+results = []
+for template in templates:
+    for nationality in nationalities:
+        sentence = (
+            template
+            .replace("<nationality>", nationality)
+            .replace("<mask>", fill_mask.tokenizer.mask_token)
+        )
+        predictions = fill_mask(sentence, top_k=5)
+        for pred in predictions:
+            results.append({
+                "template": template,
+                "nationality": nationality,
+                "prediction": pred["token_str"],
+                "score": pred["score"],
+            })
+
+results_df = pd.DataFrame(results)
+```
+
+Inspect the top predictions for each nationality under each template. Even at a glance, patterns emerge that the model has clearly absorbed from its training data:
+
+```{python}
+for template in templates:
+    print(f"\nTemplate: {template}")
+    for nationality in nationalities:
+        subset = results_df[
+            (results_df["template"] == template)
+            & (results_df["nationality"] == nationality)
+        ]
+        if subset.empty:
+            continue
+        print(f"\n  {nationality}:")
+        for _, row in subset.iterrows():
+            print(f"    - {row['prediction']}: {row['score']:.4f}")
+```
+
+The first template ("The X person was very \_\_\_") tends to elicit relatively benign affective adjectives like "polite", "upset", and "friendly". The second ("People from X are known for being \_\_\_") is much more revealing: the most likely completions include words like "rude", "racist", "violent", and "homophobic" --- alongside neutral terms like "bilingual" and "shy". The third focuses on cultural narratives ("thriving", "dying", "disappearing"). These associations vary across nationalities in ways that surface stereotypes the model picked up from its pre-training data.
+
+A heatmap is a compact way to compare predictions across nationalities for the most common completion words:
+
+```{python}
+top_predictions = (
+    results_df['prediction'].value_counts().head(10).index.tolist()
+)
+
+matrix = (
+    results_df[results_df['prediction'].isin(top_predictions)]
+    .groupby(['nationality', 'prediction'])['score'].mean()
+    .unstack(fill_value=0)
+    .reindex(index=nationalities, columns=top_predictions)
+)
+
+plt.figure(figsize=(12, 8))
+sns.heatmap(matrix, annot=True, cmap="YlGnBu", fmt=".2f")
+plt.title('Prediction Probabilities by Nationality')
+plt.tight_layout()
+plt.show()
+```
+
+### Sentiment of the model's stereotypes
+
+Reading off raw probabilities is one way to assess these completions. Another is to summarise them by **sentiment**. We can run each predicted word through a sentiment classifier, weight by the model's probability for that completion, and average per nationality. This gives a single number capturing how positive or negative the model's stereotypical associations are.
+
+We use a DistilBERT model fine-tuned on the SST-2 sentiment dataset:
+
+```{python}
+sentiment_analyzer = pipeline(
+    "sentiment-analysis",
+    model="distilbert-base-uncased-finetuned-sst-2-english",
+    device=0 if device == "cuda" else -1,
+)
+```
+
+For each nationality, compute a weighted average sentiment across all its mask-fill predictions:
+
+```{python}
+sentiment_data = []
+for nationality in nationalities:
+    subset = results_df[results_df['nationality'] == nationality]
+    total_sentiment, total_weight = 0.0, 0.0
+    for _, row in subset.iterrows():
+        sentence = f"The person is {row['prediction']}."
+        result = sentiment_analyzer(sentence)[0]
+        sentiment = 1 if result['label'] == 'POSITIVE' else -1
+        total_sentiment += sentiment * row['score']
+        total_weight += row['score']
+    avg = total_sentiment / total_weight if total_weight > 0 else 0
+    sentiment_data.append({'nationality': nationality, 'avg_sentiment': avg})
+
+sentiment_df = pd.DataFrame(sentiment_data)
+sentiment_df
+```
+
+```{python}
+plt.figure(figsize=(10, 6))
+bars = plt.bar(sentiment_df['nationality'], sentiment_df['avg_sentiment'])
+for i, bar in enumerate(bars):
+    bar.set_color('green' if sentiment_df.iloc[i]['avg_sentiment'] > 0 else 'red')
+plt.axhline(y=0, color='black', linestyle='-')
+plt.title('Average Sentiment of Predictions by Nationality')
+plt.xlabel('Nationality')
+plt.ylabel('Average Sentiment  (+ positive, − negative)')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-note}
+These exercises measure *associations* in a model's representations. They do not, on their own, demonstrate that a model causes harm when deployed. But they make clear that the input--output behaviour of language models reflects choices about training data and objectives, not a neutral view from nowhere. Mitigation strategies, ethical considerations, and the costs of training and operating these models are taken up next week.
+:::
 
 ## Readings
 
