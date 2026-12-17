@@ -4,7 +4,7 @@ aliases:
 title: "What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science"
 date: "2026"
 date-format: "YYYY"
-paper-status: "Conditionally accepted"
+paper-status: "Accepted pending replication"
 journ: "Political Analysis"
 wplink: "https://arxiv.org/abs/2603.26898"
 # codelink: "https://github.com/"

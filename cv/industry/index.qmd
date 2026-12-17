@@ -73,7 +73,7 @@ Researcher in climate politics, political communication and public opinion, comp
 ::: {.cv-entry position="PhD Researcher, School of Politics & International Relations" date="since September 2023"}
 - **Climate survey in Ireland:** Designed and ran a pre-registered experiment with a nationally representative sample of **around 1,700 adults**, testing whether climate messages shift support for climate policy. Built the survey and hosted it on AWS, wrote the data protection impact assessment, secured ethics and data protection approval, and delivered it within a budget of **around €15,000**.
 - **Climate debate in the European Parliament:** Analysed **over 35,000 speeches** to identify what leads politicians to present climate change as close to home. A second study, linking speeches to weather and disaster records, ruled out large shifts after nearby extreme weather.
-- **Efficient, reliable use of AI:** Led a five-person study developing a strategy for selecting LLM configurations with limited resources. Conditionally accepted by *Political Analysis*, a leading political methods journal.
+- **Efficient, reliable use of AI:** Led a five-person study developing a strategy for selecting LLM configurations with limited resources. Accepted pending replication at *Political Analysis*, a leading political methods journal.
 - **Funding and leadership:** Attracted **over €217,000** in scholarships, fellowships and grants. Managed teams of research assistants on two projects. One of four UCD Earth Institute Climate Fellows, and the only PhD researcher; completed media training.
 :::
 
@@ -135,7 +135,7 @@ Researcher in climate politics, political communication and public opinion, comp
 
 ***LLMs for Social Scientists*** (in development, 2026). Online textbook on using large language models in research, covering validation, bias and methods for images, audio and video, with hands-on Python labs. [[Read online](https://lorcanmclaren.com/llms-for-social-scientists/)]
 
-**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Conditionally accepted, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
+**McLaren, L.**, Cross, J.P., Krakowska, Z., Rauner, R. and Schoonvelde, M. 'What to Compare and When to Stop: LLM Pipelines for Text Annotation in Political Science'. *Accepted pending replication, Political Analysis.* [[Preprint, earlier version](https://arxiv.org/abs/2603.26898)]
 
 **McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
 :::
