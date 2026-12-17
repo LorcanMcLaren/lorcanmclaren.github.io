@@ -74,16 +74,6 @@ by cv.lua (in this folder). Building blocks:
 - **Advisor:** Dr. Carl Vogel
 :::
 
-## Working Papers
-
-::: {.cv-pubs}
-**McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
-
-**McLaren, L.** 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
-
-**McLaren, L.** and Cross, J.P. 'Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland'. *Pre-registered survey experiment.*
-:::
-
 ## Peer-Reviewed Publications
 
 ::: {.cv-pubs}
@@ -92,6 +82,16 @@ by cv.lua (in this folder). Building blocks:
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'A Heuristic Method for Automatic Gaze Detection in Constrained Multi-Modal Dialogue Corpora', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 55–60.
 
 **McLaren, L.**, Koutsombogera, M. and Vogel, C. (2020) 'Gaze, Dominance and Dialogue Role in the MULTISIMO Corpus', in *2020 11th IEEE International Conference on Cognitive Infocommunications*, pp. 83–88.
+:::
+
+## Working Papers
+
+::: {.cv-pubs}
+**McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
+
+**McLaren, L.** 'When Climate Change Hits Home: Extreme Weather and Climate Rhetoric in the European Parliament'.
+
+**McLaren, L.** and Cross, J.P. 'Near or Distant? Elite Climate Rhetoric and Public Opinion in Ireland'. *Pre-registered survey experiment.*
 :::
 
 ## Research Experience
