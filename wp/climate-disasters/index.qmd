@@ -1,7 +1,7 @@
 ---
 aliases:
   - /wp/climate-disasters.html  # old address, redirects here
-title: "Extreme weather does little to change parliamentary environmental rhetoric"
+title: "Extreme Weather Does Little to Change Parliamentary Environmental Rhetoric"
 order: 3
 paper-status: "Under Review"
 # wplink: "../../files/climate-disasters.pdf"

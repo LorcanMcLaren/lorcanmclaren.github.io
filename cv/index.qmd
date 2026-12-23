@@ -89,9 +89,9 @@ by cv.lua (in this folder). Building blocks:
 ## Working Papers
 
 ::: {.cv-pubs}
-**McLaren, L.** 'Here and Now or There and Then? The Psychological Distance of Climate Change in Parliamentary Speech'. *Under review.*
+**McLaren, L.** 'Here and Now or There and Then? Psychological Distance and Environmental Harm in Parliamentary Speech'. *Under review.*
 
-**McLaren, L.** 'Extreme weather does little to change parliamentary environmental rhetoric'. *Under review.*
+**McLaren, L.** 'Extreme Weather Does Little to Change Parliamentary Environmental Rhetoric'. *Under review.*
 
 **McLaren, L.** and Cross, J.P. 'Closer and More Convincing? Proximity and the Limits of Elite Rhetoric'. *Draft available.*
 :::
